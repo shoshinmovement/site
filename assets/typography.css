@@ -405,7 +405,11 @@ figcaption, .type-caption{
 }
 .coaching-ratio span { font-size: var(--type-small); line-height: var(--leading-ui); }
 .coaching-band .solo-offer .coaching-ratio strong { font-size: calc(.86 * var(--type-ratio)); line-height: 1.163; }
-.coaching-band .training-offer > h3 + p { text-wrap: pretty; }
+.coaching-band .training-offer > h3 + p { text-wrap: pretty; line-height: var(--leading-compact); }
+@media (max-width: 760px) {
+  .training-offer { --type-ratio: 38px; }
+  .coaching-band .training-offer > h3 + p { line-height: var(--leading-ui); }
+}
 .app-benefits, .coaching-steps p {
   font-size: var(--type-small); line-height: var(--leading-compact); text-wrap: pretty;
 }

@@ -51,42 +51,31 @@
   .home-page .coaching-band {
     background: radial-gradient(ellipse at 78% 0,#30383d,transparent 66%),linear-gradient(110deg,#202327,#111315);
   }
-  .home-page .coaching-band .training-offer { position: relative; isolation: isolate; }
-  .home-page .coaching-band .training-offer > .coaching-ratio { width: 100%; max-width: none; }
+  .training-offer { position: relative; isolation: isolate; }
   .coaching-ratio i { color: var(--blue); margin-inline: .02em; }
   .ratio-map { display: block; width: clamp(75px,8vw,116px); flex-shrink: 0; margin-left: auto; }
+  .coaching-band .ratio-map { width: clamp(54px, 5vw, 76px); }
   .ratio-map circle { fill: #24282c; transform-box: fill-box; transform-origin: center; }
   .ratio-map .coach-dot { stroke: var(--blue); fill: var(--blue); }
-  .coaching-band .training-offer::before, .coaching-band .training-offer::after {
-    content: ""; position: absolute; pointer-events: none; top: -1px; left: 0; right: 0; z-index: -1;
+  .training-offer::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border-radius: inherit; opacity: 0;
+    background: radial-gradient(ellipse 70% 80% at var(--light-x,60%) var(--light-y,12%), rgb(56 181 255 / 10%), transparent);
   }
-  /* Fade only the open sides. Interior edges meet the column dividers. */
-  .coaching-band .training-offer:first-child { --fade-left: 12%; }
-  .coaching-band .training-offer:last-child { --fade-right: 12%; }
+  .training-offer:focus-within { border-color: var(--blue); }
+  @media (hover: hover) {
+    .training-offer:hover { border-color: rgb(56 181 255 / 60%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .training-offer { transition: border-color var(--respond); }
+    .training-offer::before { transition: opacity var(--respond); }
+    .training-offer:focus-within::before { opacity: 1; }
+    @media (hover: hover) {
+      .training-offer:hover::before { opacity: 1; }
+    }
+  }
   @media (max-width: 760px) {
-    .coaching-band .training-offer { --fade-left: 12%; --fade-right: 12%; }
-  }
-  .coaching-band .training-offer::before {
-    bottom: 0; opacity: 0;
-    mask-image: linear-gradient(to right, transparent, black var(--fade-left, 0%), black calc(100% - var(--fade-right, 0%)), transparent);
-    background: radial-gradient(ellipse 60% 76% at var(--light-x,60%) var(--light-y,12%), rgb(56 181 255 / 14%), transparent);
-    transition: opacity .4s;
-  }
-  .coaching-band .training-offer::after {
-    height: 2px; transform-origin: left; transform: scaleX(0);
-    background: var(--blue);
-    transition: transform .46s var(--ease-out);
-  }
-  .coaching-band .training-offer:focus-within::before { opacity: 1; }
-  .coaching-band .training-offer:focus-within::after { transform: scaleX(1); }
-  @media (hover:hover) {
-    .coaching-band .training-offer:hover::before { opacity: 1; }
-    .coaching-band .training-offer:hover::after { transform: scaleX(1); }
-  }
-  .coaching-band .ratio-map { width: clamp(64px, 6.4vw, 104px); }
-  @media (max-width: 760px) {
-    .coaching-band .ratio-map { width: 64px; }
-    .home-page .coaching-band .training-offer > .coaching-ratio { gap: 10px; }
+    .coaching-band .ratio-map { width: 48px; }
   }
 
   /* One full-width closing composition on the homepage and About. */
@@ -204,7 +193,7 @@
   }
   #hero-title span:last-child { animation-delay: 125ms; }
   .experience-strip.entered .experience-word { animation: slice-type .75s .1s var(--ease-out) backwards; }
-  .training-offers.entered { animation: open-rule .75s var(--ease-out); }
+  .training-offers.entered .training-offer { animation: offer-border .75s var(--ease-out); }
   .coaching-ratio:not(.entered) .ratio-map path { animation: none; }
   .coaching-ratio.entered .ratio-map circle { animation: node-pop .56s .26s var(--spring) backwards; }
   .coaching-ratio.entered .ratio-map circle:last-child { animation-delay: .06s; }
@@ -252,7 +241,7 @@
   from { clip-path: polygon(-3% -20%,12% -20%,0 115%,-3% 115%); transform: translateX(-.12em); }
   to { clip-path: polygon(-3% -20%,125% -20%,108% 115%,-3% 115%); }
 }
-@keyframes open-rule { from { border-color: var(--blue); } }
+@keyframes offer-border { from { border-color: rgb(56 181 255 / 42%); } }
 @keyframes ratio-turn { from { opacity: .3; transform: perspective(300px) rotateX(-75deg) translateY(.24em); } }
 @keyframes node-pop { from { transform: scale(0); } }
 @keyframes menu-arrive { from { opacity: .45; transform: translateY(-9px); } }
