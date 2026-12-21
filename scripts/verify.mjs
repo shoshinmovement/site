@@ -28,10 +28,18 @@ for (const [name, source] of pages) {
   assert(source.includes('src="assets/signature.js"') && source.includes('href="assets/signature.css"'));
   assert(source.includes('href="assets/motion.css"'), name + ': shared motion system');
   const header = source.split('</header>')[0];
-  const dock = header.match(/<nav class="quick-dock"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
   const prefix = name === 'index.html' ? '' : 'index.html';
-  assert.deepEqual([...dock.matchAll(/<a href="([^"]+)"/g)].map(link => link[1]),
-    [prefix + '#disciplines', prefix + '#testimonials'], name + ': dock destinations');
+  const nav = header.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+  assert.equal((header.match(/<nav\b/g) || []).length, 1, name + ': single navigation in header');
+  const menuLinks = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*><svg [^>]*aria-hidden="true"[^>]*><use href="assets\/icons\.svg#([^"]+)"><\/use><\/svg>([^<]+)<\/a>/g)];
+  assert.deepEqual(menuLinks.map(link => link.slice(1)), [
+    [prefix + '#disciplines', 'training-styles', 'The Training'],
+    [prefix + '#training', 'coaching-options', 'How It Works'],
+    [prefix + '#coach', 'person-one', 'Meet Dave'],
+    [prefix + '#testimonials', 'client-reviews', 'Reviews'],
+    [prefix + '#location', 'pin', 'Location'],
+    ['about.html', 'history', 'Our Story']
+  ], name + ': section links and mobile menu icons');
   assert.equal((header.match(/\bdata-enquiry\b/g) || []).length, 1, name + ': one shared header enquiry');
   for (const helper of ['panel-transition', 'photo-transition']) {
     const src = 'src="assets/' + helper + '.js" defer';
@@ -135,13 +143,9 @@ else {
   assert(html.includes('src="assets/reviews.js" defer'));
   assert(html.includes('assets/icons.svg#client-reviews') && html.includes('</svg>Client reviews</p>'));
   assert.doesNotMatch(html, /featured reviews from Shoshin/);
-  assert.match(html, /id="testimonials-title">[^<]+<span>Real progress<\/span><\/h2>\s*<p class="review-context type-small">Experiences shared by members of Shoshin Movement's former Cairns studios\.<\/p>/);
+  assert.match(html, /id="testimonials-title">Real people\. <span>Real progress\.<\/span><\/h2>\s*<p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios\.<\/span><span class="review-context-compact">Reviews from our former Cairns studios\.<\/span><\/p>/);
   assert(html.indexOf('id="featured-review"') < html.indexOf('class="review-filters"'));
   assert.doesNotMatch(html, /featured client reviews|review-progress-label/);
-  for (const [file, page] of pages) {
-    const target = file === 'index.html' ? '#testimonials' : 'index.html#testimonials';
-    assert(page.split('</header>')[0].includes('href="' + target + '">Reviews</a>'), 'Main Reviews link on ' + file);
-  }
   const chips = [...html.matchAll(/name="review-topic" value="([^"]+)"[^>]*><span>([^<]+) <small aria-hidden="true">(\d+)<\/small>/g)];
   const labels = {
     "all": "All reviews",
@@ -173,7 +177,7 @@ else {
     assert.equal(card.includes('<details class="review-more"'), Boolean(item.passage));
     if (item.passage) assert(item.passage.includes(item.quote) && card.replaceAll('\r\n', '\n').includes(escape(item.passage)));
     assert(card.includes('data-topics="' + item.topics.join(' ') + '"'));
-    assert(card.includes(escape(item.author)) && card.includes(escape(item.quote)));
+    assert(card.includes(escape(item.displayName ?? item.author)) && card.includes(escape(item.quote)));
     assert(card.includes('alt="' + item.platform + '"') && card.includes('href="' + escape(item.sourceURL) + '"'));
     if (item.date) assert(card.includes('datetime="' + item.date + '"'));
     assert.equal((card.match(/★/g) || []).length, item.rating ?? 0, 'Show only recorded stars for ' + item.author);
@@ -256,7 +260,7 @@ for (const [slot, image] of Object.entries(homeImages)) {
 const galleryAssets = new Set(manifest.flatMap(photo => [photo.src, photo.thumbnail]));
 assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero missing from studio galleries');
 galleryAssets.add(homeImages.hero.src);
-const profile = pages.get('about.html').match(/<section [^>]*id="david"[^>]*>([\s\S]*?)<\/section>/)[1];
+const profile = pages.get('about.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.equal((profile.match(/<img\b/g) || []).length, 2);
 assert(profile.includes('src="assets/images/coaching/dave-squat-500.webp"'));
 assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
@@ -519,11 +523,11 @@ for (const [, album, collection] of galleries) {
     assert(tile.includes(`alt="${escape(photo.alt)}"`), 'Incorrect alt text for ' + photo.id);
   });
 }
-for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'david']) assert(pageIDs.get('about.html').includes(id));
+for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'dave']) assert(pageIDs.get('about.html').includes(id));
 assert(about.indexOf('id="beginnings"') < about.indexOf('id="first-studio"'));
 assert(about.indexOf('id="first-studio"') < about.indexOf('id="grafton"'));
 assert(about.indexOf('id="grafton"') < about.indexOf('id="next-chapter"'));
-const storyOrder = ['top','philosophy-title','history-title','grafton','next-chapter','david','credentials-title','contact'];
+const storyOrder = ['top','philosophy-title','history-title','grafton','next-chapter','dave','credentials-title','contact'];
 for (const [index,id] of storyOrder.entries()) {
   assert(about.includes('id="' + id + '"'));
   if (index) assert(about.indexOf('id="' + storyOrder[index-1] + '"') < about.indexOf('id="' + id + '"'));

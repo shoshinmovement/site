@@ -118,8 +118,6 @@
     margin-top: clamp(26px, 2.4vw, 40px);
     gap: 48px; padding: 16px 24px; min-height: 60px;
     border-radius: 12px;
-    background: #146ca4 var(--action-gradient) center / 100% 100% no-repeat border-box;
-    text-shadow: none;
     box-shadow: inset 0 0 0 1px #b5dfff25, 0 5px 16px -6px #030e1b88;
   }
   .brand-conversion .conversion-action .button:is(:hover,:focus-visible) {
@@ -178,6 +176,21 @@
     }
     .brand-conversion .conversion-heading, .brand-conversion .conversion-action { width: 100%; }
   }
+}
+
+/* Orbit the artwork inside Holly's fixed cut-out. The opposite rotations
+   keep the mark upright, independent of the pointer and scroll translate. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .balance-sweep {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: balance-orbit 10s linear -1s infinite paused;
+  }
+  .balance-lines.playing .balance-sweep { animation-play-state: running; }
+}
+@keyframes balance-orbit {
+  from { transform: rotate(0turn) translateX(3.8%) rotate(0turn); }
+  to   { transform: rotate(1turn) translateX(3.8%) rotate(-1turn); }
 }
 
 @media screen and (prefers-reduced-motion:no-preference) {

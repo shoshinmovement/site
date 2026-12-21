@@ -14,8 +14,7 @@ photography comes from the three journey-frame elements in enquiry-dialog.html.
 1. Your goals — six photographic choices and four additional interests.
    Choose several, select “I’m not sure yet” or continue without choosing.
 2. Your coaching — Semi-Private Training (up to three clients), Private
-   Training, Custom Program Design, a combination of coaching and independent
-   training, or “I’m not sure yet”. The last option is the default. Its existing
+   Training, Custom Program Design, or “I’m not sure yet”. The last option is the default. Its existing
    Web3Forms value is “Not sure yet”. The three service links preselect the
    matching radio button. Keep data-format and the radio values in sync.
 3. Let’s connect — review and edit selections, then enter a name, email

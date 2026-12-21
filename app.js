@@ -4,15 +4,14 @@
   // Shared compact header and reading progress on both pages.
   const header = document.querySelector('.site-header');
   const progress = document.querySelector('.reading-progress');
-  const dock = document.querySelector('.quick-dock');
   if (header) {
     let scheduled = false;
     const updateScroll = () => {
       const y = Math.max(0, window.scrollY);
       const length = document.documentElement.scrollHeight - window.innerHeight;
-      // A small dead zone stops the dock flickering on scroll bounce.
+      // A small dead zone stops the header flickering on scroll bounce.
       const compact = y > (header.classList.contains('compact') ? 42 : 84);
-      header.classList.toggle('compact', compact || !!dock?.contains(document.activeElement));
+      header.classList.toggle('compact', compact);
       if (progress) progress.style.transform = 'scaleX(' + (length > 0 ? Math.min(y / length, 1) : 0) + ')';
       scheduled = false;
     };
@@ -23,7 +22,6 @@
     };
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
-    dock?.addEventListener('focusout', scheduleUpdate);
     if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
     updateScroll();
   }
@@ -66,7 +64,6 @@
     }
   };
   navigation.addEventListener('click', followSection);
-  dock?.addEventListener('click', followSection);
   document.addEventListener('click', event => {
     if (menu.getAttribute('aria-expanded') === 'true' && !event.target.closest('.main-nav, .menu-toggle')) closeMenu();
   });
@@ -158,7 +155,7 @@
   if ('IntersectionObserver' in window) {
     // Keep the activation point below the sticky bar even in landscape, and
     // near the start of each destination on tall screens.
-    const links = [...document.querySelectorAll('.main-nav a[href^="#"], .quick-dock a[href^="#"]')];
+    const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
     if (links.length) {
       const sections = new Map(links.map(link => [document.querySelector(link.hash), link.hash]));
       let current;

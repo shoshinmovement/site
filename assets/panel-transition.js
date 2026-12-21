@@ -15,7 +15,7 @@
     };
   }
 
-  // Capture first, before the training explorer closes or the dock retracts.
+  // Capture first, before the training explorer closes.
   let launch;
   document.addEventListener('click', event => {
     const link = event.target.closest('[data-enquiry]');

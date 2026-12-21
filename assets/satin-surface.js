@@ -204,10 +204,11 @@
 
     function update() {
       const canMove = !still.matches && !failed;
-      const animate = canMove && visible && !document.hidden && !document.querySelector('dialog[open]');
+      const active = !still.matches && visible && !document.hidden && !document.querySelector('dialog[open]');
       if (!wall) mark.classList.toggle('preparing', canMove && !uniforms);
-      mark.classList.toggle('playing', animate);
-      if (!animate) {
+      // The wall's CSS orbit also works with the fallback artwork when WebGL is unavailable.
+      mark.classList.toggle('playing', active && (wall || !failed));
+      if (!active || failed) {
         cancelAnimationFrame(frame);
         frame = null;
         last = 0;
@@ -227,7 +228,7 @@
         mark.classList.remove('preparing');
         if (!uniforms) {
           failed = true;
-          mark.classList.remove('playing');
+          if (!wall) mark.classList.remove('playing');
           return;
         }
       }

@@ -10,8 +10,7 @@ const interests = [...JSON.parse(await readFile(path.join(root, 'content/trainin
   .filter(item => !(contactSettings.excludedInterestIds || []).includes(item.id))
   .sort((a,b) => Number(b.id === contactSettings.firstInterestId) - Number(a.id === contactSettings.firstInterestId));
 
-const formats = ['Semi-Private Training', 'Private Training', 'Custom Program Design',
-  'A combination of coaching and independent training', 'Not sure yet'];
+const formats = ['Semi-Private Training', 'Private Training', 'Custom Program Design', 'Not sure yet'];
 
 // The controller follows DOM order, so check the actual generated steps on both pages.
 for (const page of ['index.html', 'about.html']) {
@@ -111,10 +110,6 @@ for (const format of formats) {
   await flow.trigger.fire('click');
   await flow.next.fire('click');
   const options = flow.fields.filter(f => f.name === 'format');
-  if (format === formats[3]) {
-    for (const option of options) option.checked = option.value === format;
-    await flow.form.fire('change', {target: options[3]});
-  }
   assert.deepEqual(options.filter(o => o.checked).map(o => o.value), [format]);
   await flow.next.fire('click');
   assert.equal(flow.edit[1].parts.strong.textContent, format === 'Not sure yet' ? 'I’m not sure yet' : format);

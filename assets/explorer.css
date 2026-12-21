@@ -17,7 +17,7 @@
 #mobility-and-flexibility .discipline-media img { object-position: center 80%; }
 #prehab-and-joint-strength .discipline-media img { object-position: center 74%; }
 .home-page .disciplines-section .discipline-copy { padding: 17px 2px 20px; }
-.discipline-copy h3 { margin-bottom: 8px; }
+.discipline-copy h3 { margin-bottom: var(--card-heading-gap); }
 .discipline-copy p { max-width: 54ch; }
 
 .discipline-open {
@@ -109,7 +109,7 @@
 .explorer-captions { display: grid; grid-template-columns: minmax(0, 1fr); }
 .explorer-captions > div { grid-area: 1 / 1; }
 .explorer-captions > [aria-hidden] { visibility: hidden; }
-.explorer-info p { margin: 10px 0 0; max-width: 56ch; color: var(--muted); }
+.explorer-info p { margin: var(--subheading-gap) 0 0; max-width: 56ch; color: var(--muted); }
 .explorer-controls { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
 .explorer-position { min-width: 6ch; text-align: center; }
 .explorer-actions { display: grid; gap: 16px; }

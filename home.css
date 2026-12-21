@@ -183,7 +183,7 @@
 
 .home-page .training-options .training-offer{background:#fff}
 
-.home-page .training-location h2{margin-bottom:22px}
+.home-page .training-location h2{margin-bottom:var(--heading-gap)}
 .home-page .training-location address{padding-left:16px;border-left:3px solid var(--blue)}
 
 /* Keep the full handstand visible and let wrapped copy increase the height. */
@@ -276,7 +276,7 @@
 /* One service comparison, with equal columns and no nested cards. */
 .home-page .coaching-band{width:100%;padding-block:clamp(56px,6vw,88px);background:var(--surface-contrast);color:#fff;--muted:#c9ccca;--line:#ffffff30}
 .home-page .coaching-band .editorial-heading{display:block;margin-bottom:36px}
-.coaching-band .editorial-heading>p{max-width:850px;margin-top:24px}
+.coaching-band .editorial-heading>p{max-width:850px;margin-top:var(--heading-gap)}
 
 .coaching-band .editorial-heading .eyebrow{color:var(--muted);margin-bottom:18px}
 .home-page .coaching-band .training-offers {
@@ -294,7 +294,7 @@
 }
 .coaching-band .coaching-ratio strong { flex-shrink: 0; color: #fff; }
 .coaching-band .coaching-ratio span { color: var(--muted); max-width: 16ch; }
-.home-page .coaching-band .training-offer h3 { margin: 0 0 8px; }
+.home-page .coaching-band .training-offer h3 { margin: 0 0 var(--card-heading-gap); }
 .home-page .coaching-band .training-offer > p:not(.coaching-ratio) { color: var(--muted); margin: 0 0 12px; max-width: 60ch; }
 @media (min-width: 761px) {
   /* Give each hover surface half the gutter without moving the text. */
@@ -369,7 +369,7 @@
 }
 .approach-text { color: var(--muted); max-width: 600px; }
 .approach-opening { container-type: inline-size; }
-.approach-opening h2 { margin: 16px 0 18px; color: var(--ink); }
+.approach-opening h2 { margin: 16px 0 var(--heading-gap); color: var(--ink); }
 .approach-detail, .approach-detail p + p { margin-top: 14px; }
 .approach-place, .approach-detail .approach-summary { color: var(--ink); }
 .approach-detail .approach-summary { margin-top: 20px; }
@@ -386,7 +386,7 @@
     gap: 18px;
   }
   .approach-text { display: contents; }
-  .approach-opening h2 { margin: 14px 0 16px; }
+  .approach-opening h2 { margin-top: 14px; }
   .approach-detail { margin: 0; }
   .approach-detail .text-link { margin-top: 10px; }
 }
@@ -418,7 +418,7 @@
   .home-page .disciplines-section .discipline-media { background: #dadcd9; }
   .home-page #main > .coaching-band {
     margin-top: var(--panel-gap);
-    padding-block: var(--panel-gap);
+    padding-block: clamp(48px, 28px + 3.25vw, 80px);
   }
   @media (max-width: 1050px) {
     .disciplines-section .editorial-heading {
@@ -548,7 +548,7 @@
   align-items: end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 28px;
+  gap: var(--subheading-gap) 28px;
   margin-bottom: 24px;
 }
 .faq-heading .eyebrow { color: var(--muted); margin-bottom: 12px; }
@@ -607,7 +607,7 @@
 }
 @container (max-width: 37rem) {
   .faq-heading { display: block; margin-bottom: 14px; }
-  .faq-contact { margin-top: 8px; gap: 0 8px; }
+  .faq-contact { margin-top: var(--subheading-gap); gap: 0 8px; }
   .practical-faq details > p { padding-right: 0; }
 }
 @media (forced-colors: active) {
@@ -617,7 +617,6 @@
 /* How It Works — primary formats, independent training and shared support */
 @media screen {
   .home-page .coaching-band .editorial-heading { margin-bottom: 26px; }
-  .coaching-band .editorial-heading > p { margin-top: 12px; }
   .coaching-steps p, .connected-copy h3 + p { margin: 0; color: var(--muted); }
 
   .connected-training {
@@ -626,7 +625,7 @@
     padding-block: clamp(32px, 3.25vw, 54px);
   }
   .connected-copy .eyebrow { margin: 0 0 13px; color: var(--muted); }
-  .connected-copy h3 { margin: 0 0 12px; }
+  .connected-copy h3 { margin: 0 0 var(--subheading-gap); }
   .connected-copy h3 + p { max-width: 59ch; }
   .app-benefits { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 8px; }
   .app-benefits li { display: flex; gap: 12px; align-items: center; }
@@ -661,7 +660,7 @@
     content: ""; position: absolute; left: 0; top: -4px;
     width: 7px; height: 7px; background: var(--blue); border-radius: 50%;
   }
-  .coaching-steps h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 7px; }
+  .coaching-steps h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--card-heading-gap); }
   .coaching-steps h3 span { color: var(--blue); }
 }
 @media (max-width: 760px) {
@@ -672,7 +671,7 @@
   .connected-training { grid-template-columns: minmax(0,1fr) 40%; gap: 15px; }
 }
 @media (max-width: 600px) {
-  .connected-training { grid-template-columns: minmax(0,1fr) 43%; gap: 12px 8px; }
+  .connected-training { grid-template-columns: minmax(0,1fr) 43%; gap: var(--subheading-gap) 8px; }
   .connected-copy { display: contents; }
   .connected-copy > :is(.eyebrow, h3, p) { grid-column: 1 / -1; margin: 0; }
   .connected-copy .eyebrow, .connected-copy h3 { margin: 0; }

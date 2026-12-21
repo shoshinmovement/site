@@ -137,7 +137,7 @@ figcaption, .type-caption{
 .conversion-grid > div > p:not(.eyebrow) { font-size: var(--type-body); line-height: var(--leading-body); }
 
 /* 5. Navigation, links, buttons and form controls */
-.main-nav a, .quick-dock a, .menu-toggle { font-size: var(--type-nav); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
+.main-nav a, .menu-toggle { font-size: var(--type-nav); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
 .button, .text-link, .footer-top nav, .lightbox button {
   font-size: var(--type-button);
   font-weight: var(--weight-ui);
@@ -169,6 +169,7 @@ figcaption, .type-caption{
   text-wrap: balance;
 }
 .journey-frame p { font-size: clamp(1.8rem, 14cqi, 3.55rem); line-height: 1.02; }
+.journey-frame:first-child p { font-size: min(14cqi, 6.5vh); }
 .journey-frame small {
   font: var(--weight-ui) var(--type-nav)/1.4 var(--font-body);
   text-transform: uppercase; letter-spacing: .1em;
@@ -213,7 +214,7 @@ figcaption, .type-caption{
 .experience-strip p { font-size: var(--type-stat-caption); font-weight: var(--weight-ui); line-height: 1.65; text-wrap: balance; }
 
 /* 7. Review display, quotation and controls */
-.review-heading h2 { font-size: clamp(2.6875rem, 4.35vw, 4.375rem); line-height: 1.02; }
+.review-heading h2 { font-size: min(9.2cqi, 4.375rem); line-height: 1.02; }
 .hero-reviews, .review-filters, .review-more summary, .review-read, .review-card-footer a,
 .review-reader-body a {
   font-size: var(--type-button);
@@ -246,7 +247,7 @@ figcaption, .type-caption{
 .review-reader-body blockquote { font-size: clamp(1.0625rem, 1.45vw, 1.25rem); line-height: 1.65; }
 .review-reader-header h3 { font-size: var(--type-h4); }
 @media (max-width: 750px) {
-  .review-heading h2 { font-size: clamp(2.25rem, 9.6vw, 2.8125rem); }
+  .review-heading h2 { font-size: min(9.2cqi, 2.8125rem); }
   .review-spotlight .review-copy { font-size: clamp(1rem, 4.25vw, 1.125rem); line-height: 1.45; }
 }
 

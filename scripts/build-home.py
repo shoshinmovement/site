@@ -112,7 +112,7 @@ for index, review in enumerate(reviews):
     assert review.get('placement') in ['coach', 'progress'], 'Identify the review theme'
     placement = 'all'
     esc = html.escape
-    author = review['author']
+    author = review.get('displayName', review['author'])
     card_id = f'review-{placement}-{len(review_cards[placement]) + 1}'
     stamp = ''
     if review.get('date'):
@@ -235,8 +235,8 @@ def testimonial_section(placement):
       <div class="review-lead">
         <header class="review-heading">
           <p class="eyebrow">{site_icon('client-reviews')}Client reviews</p>
-          <h2 id="testimonials-title">Real people <span>Real progress</span></h2>
-          <p class="review-context type-small">Experiences shared by members of Shoshin Movement's former Cairns studios.</p>
+          <h2 id="testimonials-title">Real people. <span>Real progress.</span></h2>
+          <p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios.</span><span class="review-context-compact">Reviews from our former Cairns studios.</span></p>
         </header>
         <div class="review-spotlight" id="featured-review" role="region" aria-label="Featured review">
           <svg class="review-mark" width="56" height="40" viewBox="0 0 56 40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 40V23L13 0h12l-9 20h7v20Z"/><path d="M30 40V23L43 0h12l-9 20h7v20Z"/></svg>

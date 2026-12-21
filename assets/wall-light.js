@@ -11,13 +11,13 @@
     section: svg.closest('.hero-stage'),
     paint({ time, follow, x, y, arm, lightAt }) {
       scroll += (Math.min(1, Math.max(0, scrollY / innerHeight)) - scroll) * follow;
-      const shift = 'translate(' + (x * 3).toFixed(2) + ' ' + (y * 1.5 + scroll * 2.5).toFixed(2) + ')';
-      if (sweep.getAttribute('transform') !== shift) sweep.setAttribute('transform', shift);
+      const shift = (x * 3).toFixed(2) + 'px ' + (y * 1.5 + scroll * 2.5).toFixed(2) + 'px';
+      if (sweep.style.translate !== shift) sweep.style.translate = shift;
       for (let i = 0; i < 3; i++) arm(i, 1.32, lightAt(i, time));
     },
     reset() {
       scroll = 0;
-      sweep.removeAttribute('transform');
+      sweep.style.removeProperty('translate');
     }
   });
 })();
