@@ -119,7 +119,7 @@
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.addEventListener('click', event => {
       event.preventDefault();
-      opener = document.activeElement?.matches?.('.discipline-open') ? document.activeElement : trigger;
+      opener = trigger;
       const resume = sending || unreadOutcome;
       unreadOutcome = false;
       if (!resume) {

@@ -13,8 +13,7 @@ if first_interest:
     assert any(item['id'] == first_interest for item in interests), 'First interest must exist'
     interests.sort(key=lambda item: item['id'] != first_interest)
 assert len({item['id'] for item in interests}) == len(interests), 'Interest IDs must be unique'
-# Keep the general strength label in the form and Web3Forms payload. The
-# explorer uses the corresponding homepage ID when opening an enquiry.
+# Match each enquiry goal to its training photo, including the general strength alias.
 photos = {settings.get('disciplineAliases', {}).get(item['id'], item['id']): item for item in disciplines}
 gallery = {item['src']: item for item in read_json('content/gallery.json')}
 tiles, extras = [], []

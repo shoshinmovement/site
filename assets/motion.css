@@ -80,7 +80,6 @@
   }
   .text-link:hover { border-color: currentColor; }
 
-  /* The gallery control and training explorer share the same expand arrows. */
   .collection-more::before {
     content: "";
     width: 22px;
@@ -89,42 +88,6 @@
     mask: url('expand.svg') center / contain no-repeat;
   }
   .collection-more:is(:hover,:focus-visible)::before { background: var(--blue); }
-  .discipline-open::before,
-  .discipline-open::after {
-    content: "";
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 42px;
-    height: 42px;
-    pointer-events: none;
-    border-radius: 50%;
-    transition: transform var(--settle) var(--ease-out), background-color var(--respond);
-  }
-  .discipline-open::before {
-    z-index: 2;
-    background-color: var(--white);
-    mask: url('expand.svg') center / 22px no-repeat;
-  }
-  .discipline-open::after {
-    z-index: 1;
-    background-color: var(--surface-contrast);
-  }
-  @media (max-width:600px) {
-    .discipline-open::before,
-    .discipline-open::after {
-      width: 34px; height: 34px; top: 8px; right: 8px;
-    }
-    .discipline-open::before { mask-size: 19px; }
-  }
-  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .discipline-open:hover::before { transform: scale(1.2); }
-    .discipline-open:hover::after { transform: scale(1.08); }
-  }
-  @media (forced-colors:active) {
-    .discipline-open::before { forced-color-adjust: none; background: ButtonText; }
-    .discipline-open::after { forced-color-adjust: none; background: ButtonFace; border: 1px solid ButtonText; }
-  }
   .lightbox figure { touch-action: pan-y pinch-zoom; }
   .lightbox, .enquiry-dialog { overscroll-behavior: contain; }
   .lightbox #lightbox-image { width: 100%; height: min(65dvh,760px); }
@@ -248,11 +211,6 @@
   .hero-reviews > span:last-child { transition: transform var(--settle) var(--spring); }
   .hero-reviews:is(:hover,:focus-visible) > span:last-child { transform: translateY(3px); }
   .menu-toggle:active, .hero-reviews:active { transform: scale(.97); transition-duration: var(--press); }
-  .discipline-open:active::before {
-    transform: scale(.9);
-    transition-duration: var(--press);
-  }
-  .discipline-open:focus-visible::after { background-color: var(--blue-ink); }
   .practical-faq summary > span { transition: var(--control-transition); }
   .practical-faq summary:active > span { transform: scale(.9); transition-duration: var(--press); }
 }

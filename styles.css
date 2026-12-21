@@ -31,6 +31,7 @@
   --shadow-float:0 10px 28px -10px #10192330,0 2px 6px #10192309;
   --shadow-panel:0 26px 90px #0a111947,0 8px 26px #0a111918;
   --backdrop:rgb(12 16 20 / 76%);
+  --action-label-shadow:0 1px 2px #00365ac9,0 0 4px #00365a70;
   --action-gradient:linear-gradient(180deg,var(--blue) 42%,#239ee9);
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
@@ -45,7 +46,6 @@
 *,:before,:after{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);}body.modal-open{overflow:hidden}[hidden]{display:none!important}::selection{background:var(--blue);color:var(--ink)}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:5px}a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue-ink);outline-offset:5px}h1,h2,h3,p,figure{margin:0}p+p{margin-top:18px}main{overflow:clip}.wrap{width:min(var(--max),calc(100% - var(--gutter)*2));margin-inline:auto}.section{padding-block:var(--space)}
 .button{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;max-width:100%;min-height:54px;padding:15px 23px;border:1px solid transparent;border-radius:var(--radius-control);text-decoration:none;transition:background .2s,transform .2s}.button:hover{transform:translateY(-2px)}.button-small{min-height:44px;padding:11px 20px;gap:22px}.text-link{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;max-width:100%;text-decoration:none;min-height:44px}.text-link{border-bottom:1px solid var(--blue);padding-block:10px}.text-link:hover{color:var(--blue-ink)}.skip-link{position:fixed;left:20px;top:12px;z-index:300;background:#fff;padding:12px 20px;transform:translateY(-180%)}.skip-link:focus{transform:none}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
-/* Native training explorer. */
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 /* Footer */
 .site-footer{padding:0 4px 30px}.footer-top{display:flex;justify-content:space-between;align-items:start;gap:40px;padding-bottom:45px}.footer-top>p{color:var(--muted)}.footer-top nav{display:flex;flex-wrap:wrap;gap:22px;max-width:480px}.footer-top nav a{text-decoration:none;min-height:35px}.footer-top nav a:hover{color:var(--blue)}.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;align-items:start;color:var(--muted)}.footer-bottom p{margin:0}.footer-credit{white-space:nowrap}.footer-credit a{text-underline-offset:.2em}.footer-bottom>a{text-decoration:none}
@@ -86,8 +86,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 }
 .venue-logo-link:focus-visible { outline: 2px solid white; outline-offset: 5px; }
 @media (hover: none) {
-  .venue-video-overlay { inset: 12px 12px auto auto; width: 140px; display: block; background: none; }
-  .venue-logo-link { width: 100%; max-width: none; padding: 8px; }
+  .venue-video-overlay { background: none; }
+  .venue-logo-link { width: 140px; padding: 8px; }
 }
 
 /* Archive viewer. */
@@ -111,11 +111,11 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 /* The accent outlines selected controls. */
 .site-footer :is(.footer-top nav,.footer-bottom) a:hover{color:var(--blue)}
 /* Neutral foundations with the wordmark accent for links and actions. */
-/* Charcoal labels keep the wordmark blue legible throughout the gradient. */
 .button{
   background:var(--blue) var(--action-gradient) top / 100% 100% no-repeat border-box;
-  color:var(--ink);
+  color:var(--white);
 }
+.button:not(.story-link,.enquiry-back,.collection-more){text-shadow:var(--action-label-shadow)}
 .button:hover{background-size:100% 130%}
 .button:active{background-position:bottom;background-size:100% 120%}
 main p a:not(.button,.text-link){

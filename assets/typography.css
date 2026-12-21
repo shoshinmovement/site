@@ -200,6 +200,10 @@ figcaption, .type-caption{
 @media (max-width: 365px) {
   .goal-tiles strong, .enquiry-navigation .button, .journey-unsure { font-size: var(--type-button); }
 }
+/* Keep accessible descriptions without painting fallback text over loading photos. */
+.studio-gallery img, .lightbox #lightbox-image {
+  font-size: 0; color: transparent;
+}
 .lightbox-header { font-size: var(--type-small); font-weight: var(--weight-ui); line-height: 1.6; }
 
 /* 6. Experience figures: shared size, including the word Thousands */
@@ -302,7 +306,16 @@ figcaption, .type-caption{
 #approach-title { font-size: clamp(1.75rem, 10.1cqi, var(--type-h2)); }
 @media (max-width: 600px) {
   .approach-text p:not(.eyebrow, .approach-summary) { line-height: 1.58; }
-  .approach-summary { font-size: clamp(1.125rem, 4.55vw, var(--type-lead)); text-wrap: balance; }
+}
+@media (max-width: 900px) {
+  .approach-detail { container-type: inline-size; }
+  .approach-summary {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    font-size: clamp(.6875rem, 3.96cqi, var(--type-lead));
+    text-wrap: balance;
+  }
+  .approach-summary span { display: inline; }
 }
 .coaching-band .editorial-heading > p, .coaching-ratio span { text-wrap: balance; }
 .hero-offering {
@@ -316,8 +329,10 @@ figcaption, .type-caption{
   .hero-separator { display: none; }
   .hero-place { display: block; white-space: normal; }
 }
-@media (max-width: 355px) {
-  .hero-offering { font-size: var(--type-eyebrow); letter-spacing: 0; }
+@media (max-width: 600px) {
+  .hero-offering { font-size: clamp(.75rem, 3.4vw, var(--type-hero-eyebrow)); letter-spacing: 0; line-height: 1.35; }
+  .hero-service-line { font-size: clamp(1rem, 4.1vw, 1.125rem); line-height: 1.45; text-wrap: pretty; }
+  .experience-strip p { line-height: 1.45; }
 }
 
 /* Preserve the heading face and weight through the individual ratio glyphs. */

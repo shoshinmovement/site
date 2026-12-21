@@ -135,11 +135,13 @@
 .home-page .discipline-copy{display:flex;flex-direction:column;padding:20px 0 0}
 @media(max-width:1050px) and (min-width:851px){.home-page .performance-hero-copy{width:60%}.hero-backdrop img{left:0;mask-image:none}}
 @media(max-width:850px){
- .home-page .hero-backdrop{height:clamp(260px,52vw,430px)}
+ .home-page .hero-stage { --photo-height: clamp(164px, 52vw, 410px); }
+ .home-page .hero-backdrop { height: var(--photo-height); }
  .hero-backdrop img{left:0;object-position:center;mask-image:none}
- .home-page .hero-stage:before{background:linear-gradient(180deg,#252a2e70 0%,#252a2e0d 110px,#2b2f3226 calc(clamp(260px,52vw,430px) - 80px),var(--surface-contrast) clamp(260px,52vw,430px))}
- 
- .home-page .performance-hero-grid{padding-top:clamp(240px,50vw,410px)}
+ .home-page .hero-stage:before {
+   background: var(--location-shade, none), linear-gradient(180deg, #252a2e70, #252a2e0d 90px,
+     #2b2f3226 calc(var(--photo-height) - 60px), var(--surface-contrast) var(--photo-height));
+ }
  .home-page .performance-hero-copy{width:100%;max-width:620px}
  
 }
@@ -165,8 +167,8 @@
 .experience-strip strong { display: block; }
 .experience-strip p { margin-top: 12px; }
 @media (max-width: 600px) {
-  .experience-strip > div { padding: 18px 1.6vw; }
-  .experience-strip p { margin-top: 10px; }
+  .experience-strip > div { padding: 14px 1.6vw; }
+  .experience-strip p { margin-top: 6px; }
 }
 
 /* Keep the principal section and service titles on one desktop line. */
@@ -200,7 +202,7 @@
  .hero-stage .primary-actions { margin-right: calc(var(--action-inset) - var(--hero-inset)); }
 }
 @media(max-width:850px){.hero-stage{padding:28px}}
-@media(max-width:600px){.hero-stage{padding:24px 20px}}
+
 
 /* Editorial homepage: open chapters, consistent photographs, focused services. */
 .home-page .open-section{width:min(var(--max),calc(100% - var(--gutter)*2));margin:var(--home-section-gap) auto;padding:0;border:0;border-radius:0;background:transparent}
@@ -218,20 +220,38 @@
 .home-page .performance-hero-grid{padding-top:12px}
 
 @media(max-width:850px){
- .home-page .hero-backdrop{height:clamp(205px,52vw,410px)}
- .home-page .hero-stage:before{background:linear-gradient(180deg,#252a2e70 0%,#252a2e0d 100px,#2b2f3226 calc(clamp(205px,52vw,410px) - 70px),var(--surface-contrast) clamp(205px,52vw,410px))}
  .home-page .performance-hero-grid{padding-top:clamp(195px,50vw,395px)}
- 
- 
 }
 @media(max-width:600px){
  .home-page .discipline-grid{gap:16px 12px}
  .home-page .disciplines-section .discipline-copy{padding:16px 14px}
  .home-page .disciplines-section .discipline-card{border-radius:16px}
  
- .home-page .performance-hero .primary-actions{gap:14px}
- .home-page .performance-hero .button{gap:16px;padding-inline:16px}
- .home-page .performance-hero .text-link{gap:12px}
+ .home-page .hero-stage { padding: 0 clamp(14px, 4.6vw, 20px) 20px; }
+ .home-page .hero-offering { gap: 6px; }
+ .home-page .hero-service-line { margin-top: 14px; }
+ .home-page .performance-hero .primary-actions { margin-top: 20px; gap: clamp(12px, 4vw, 22px); }
+ .home-page .performance-hero .button { min-height: 46px; padding: 10px clamp(10px, 3.6vw, 16px); gap: 10px; }
+ .home-page .performance-hero .text-link { gap: 6px; }
+}
+@media screen and (max-width: 600px) {
+ /* Reserve the photo height in flow so larger text can still push the headline down. */
+ .home-page .hero-stage {
+   --location-shade: radial-gradient(ellipse 72% calc(var(--photo-height) * .62) at 12% 0%,
+     #10161bed, #10161b91 51%, transparent);
+ }
+ .home-page .performance-hero-grid { padding-top: 0; }
+ .home-page .hero-offering {
+   min-height: calc(var(--photo-height) + 5px);
+   max-width: 16em;
+   padding-block: clamp(10px, 3.5vw, 20px);
+   margin-bottom: 0;
+   text-shadow: 0 1px 4px #10151acc;
+ }
+}
+@media (max-width: 350px) {
+ .home-page .performance-hero .primary-actions { gap: 10px; }
+ .home-page .performance-hero .button { padding-inline: 8px; gap: 6px; }
 }
 @media print{.home-page .open-section{margin-block:30px}}
 
@@ -691,3 +711,35 @@
   @keyframes phone-settle { from { transform: translateY(13px) rotate(-3deg); opacity: .45; } }
 }
 @media print { .app-preview { display: none; } }
+
+/* Training photographs and responsive framing. */
+.home-page .discipline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(26px, 2.6vw, 40px) clamp(14px, 1.4vw, 22px);
+  --frame-height: clamp(178px, 17vw, 268px);
+}
+
+.home-page .disciplines-section .discipline-media {
+  height: var(--frame-height);
+  aspect-ratio: auto;
+  border-radius: var(--radius-control);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 23px), calc(100% - 23px) 100%, 0 100%);
+}
+/* Keep the handstand bases, splits and wrist stretch in the wide frames. */
+#handstands-and-handbalancing .discipline-media img { object-position: center 87%; }
+#mobility-and-flexibility .discipline-media img { object-position: center 80%; }
+#prehab-and-joint-strength .discipline-media img { object-position: center 74%; }
+.home-page .disciplines-section .discipline-copy { padding: 17px 2px 20px; }
+.discipline-copy h3 { margin-bottom: var(--card-heading-gap); }
+.discipline-copy p { max-width: 54ch; }
+
+@media (max-width: 960px) {
+  .home-page .discipline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); --frame-height: 26vw; }
+}
+@media (max-width: 560px) {
+  .home-page .discipline-grid { grid-template-columns: minmax(0, 1fr); --frame-height: auto; }
+  .home-page .disciplines-section .discipline-media { aspect-ratio: 1.65; }
+  .home-page .disciplines-section .discipline-copy { padding: 14px 0 16px; }
+}

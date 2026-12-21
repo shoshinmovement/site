@@ -280,10 +280,13 @@
   .header-actions .button-dark { padding-inline: 8px; }
 }
 
-/* Give people who request stronger contrast a solid ink/blue pairing. */
+/* Use a solid, deeper blue when stronger contrast is requested. */
 @media (prefers-contrast: more) {
-  .button:not(.story-link,.enquiry-back,.collection-more) {
-    color: var(--ink); text-shadow: none; background: var(--blue);
+  .button:not(.story-link,.enquiry-back,.collection-more),
+  .review-options input:checked + span,
+  .review-controls button:is(:hover,:focus-visible):enabled,
+  .review-reader-header button:is(:hover,:focus-visible) {
+    color: var(--white); text-shadow: none; background: var(--blue-ink);
   }
   .site-header a.story-link, .site-header .main-nav a,
   .about-page .studio-timeline a, main p a:not(.button,.text-link),

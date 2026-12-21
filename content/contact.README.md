@@ -26,9 +26,9 @@ Reopening starts at Your goals and keeps unsent details in the current document.
 If the dialog closed during submission, reopening shows its status or the
 result, including any error. Each question takes focus as its step opens.
 Tab and Shift+Tab remain in the dialog. Escape returns to the opener.
-The training viewer adds the visible discipline to the draft. The strength
-alias in contact.json maps to Strength, fitness & wellbeing. All three service links preselect their
-format on step two. All contextual choices remain editable.
+The strength alias in contact.json maps to Strength, fitness & wellbeing.
+All three service links preselect their format on step two. Visitors can
+change that selection.
 
 The JSON POST contains name, email, phone, selected format, every selected
 interest, session size, optional availability and optional message, plus the public access

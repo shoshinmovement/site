@@ -15,7 +15,7 @@
     };
   }
 
-  // Capture first, before the training explorer closes.
+  // Capture the trigger bounds before the enquiry dialog opens.
   let launch;
   document.addEventListener('click', event => {
     const link = event.target.closest('[data-enquiry]');

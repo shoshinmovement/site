@@ -174,7 +174,7 @@
     }
 
     let onscreen = false, hovering = false, paused = false, drag, dragged = false;
-    let frame, last, timer, hold = true;
+    let frame, last;
     function tick(now) {
       const delta = last ? Math.min(now - last, 50) : 0;
       last = now;
@@ -182,14 +182,11 @@
       frame = requestAnimationFrame(tick);
     }
     function schedule() {
-      clearTimeout(timer);
       cancelAnimationFrame(frame);
       last = 0;
       if (!onscreen || panel.hidden || paused || reduced.matches || document.hidden ||
           hovering || drag || gallery.querySelector(':focus-visible') || document.querySelector('dialog[open]')) return;
-      if (hold) {
-        timer = setTimeout(() => { hold = false; schedule(); }, 2000);
-      } else frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }
     function playback() {
       toggle.hidden = reduced.matches;
@@ -200,7 +197,6 @@
     }
     toggle.addEventListener('click', () => {
       paused = !paused;
-      hold = false;
       playback();
     });
     reduced.addEventListener('change', () => {
@@ -214,7 +210,6 @@
     new MutationObserver(() => {
       if (panel.hidden) {
         hovering = false;
-        hold = true;
         rows.forEach(row => place(row, 0));
       }
       schedule();

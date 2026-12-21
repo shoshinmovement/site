@@ -77,8 +77,7 @@ for area in areas:
                  f'<div class="discipline-media"><img src="{area["src"]}" width="{area["width"]}" '
                  f'height="{area["height"]}" alt="{esc(area["alt"], quote=True)}" loading="lazy" decoding="async"{responsive}></div>'
                  f'<div class="discipline-copy"><h3 id="style-{area["id"]}">{esc(area["label"])}</h3>'
-                 f'<p>{esc(area["copy"])}</p></div>'
-                 f'<button class="discipline-open" type="button" data-interest="{esc(area["id"])}" aria-haspopup="dialog" aria-label="Explore {esc(area["label"])}" hidden></button></article>')
+                 f'<p>{esc(area["copy"])}</p></div></article>')
 
 reviews = read_json('content/testimonials.json')
 topics = {

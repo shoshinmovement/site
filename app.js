@@ -198,7 +198,7 @@
 
   // Fade the new photograph only when it has loaded. Rapid navigation
   // cancels the previous fade without delaying controls or alt text.
-  document.querySelectorAll('.explorer-image, #lightbox-image').forEach(image => {
+  document.querySelectorAll('#lightbox-image').forEach(image => {
     const viewer = image.closest('dialog');
     // A pinch is an explicit request for detail. Keep the full original as src.
     image.addEventListener('touchstart', event => {

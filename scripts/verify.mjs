@@ -10,17 +10,22 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = new Map(await Promise.all(['index.html', 'about.html'].map(async name => [name, await readFile(path.join(root, name), 'utf8')])));
 const html = pages.get('index.html');
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-const stylesheets = await Promise.all(['styles.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/explorer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
+const stylesheets = await Promise.all(['styles.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
 const css = stylesheets.map(sheet => sheet.source).join('\n');
 const script = await readFile(path.join(root, 'app.js'), 'utf8');
 const manifest = JSON.parse(await readFile(path.join(root, 'content/gallery.json'), 'utf8'));
 new vm.Script(script);
-for (const asset of ['signature', 'satin-surface', 'wall-light', 'contact-light', 'explorer', 'chapters', 'reviews', 'approach', 'photo-transition', 'panel-transition']) {
+for (const asset of ['signature', 'satin-surface', 'wall-light', 'contact-light', 'chapters', 'reviews', 'approach', 'photo-transition', 'panel-transition']) {
   const file = 'assets/' + asset + '.js';
   new vm.Script(await readFile(path.join(root, file), 'utf8'), {filename: file});
 }
-assert.equal((html.match(/class="discipline-open"/g) || []).length, 6, 'All six training photos have an explorer action');
-assert(html.includes('src="assets/explorer.js"') && html.includes('href="assets/reviews.css"'));
+const trainingCards = html.match(/<article class="discipline-card"[^>]*>[\s\S]*?<\/article>/g) || [];
+assert.equal(trainingCards.length, 6);
+for (const card of trainingCards) {
+  assert.match(card, /<div class="discipline-media"><img [^>]*alt="[^"]+"/);
+  assert.doesNotMatch(card, /<(?:a|button)\b|aria-haspopup|tabindex|onclick/, 'Training cards are informational');
+}
+assert(html.includes('href="assets/reviews.css"'));
 assert(pages.get('about.html').includes('src="assets/chapters.js"'));
 const pageIDs = new Map([...pages].map(([name, source]) => [name, [...source.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])]));
 for (const [name, source] of pages) {
@@ -275,7 +280,7 @@ assert(!html.includes('data-booking='), 'Only the enquiry flow should be present
 assert.match(html, /Up to three clients/);
 for (const area of JSON.parse(await readFile(path.join(root, 'content/training.json'), 'utf8'))) {
   await access(path.join(root, area.src));
-  assert(html.includes('data-interest="' + area.id + '"'), 'Enquiry context for ' + area.id);
+  assert(html.includes('data-discipline="' + area.id + '"'), 'Enquiry choice for ' + area.id);
   assert(pageIDs.get('index.html').includes(area.anchor), 'Missing discipline destination: ' + area.anchor);
   assert(html.includes('id="style-' + area.id + '"'), 'Each informational training card has a labelled heading');
 }
