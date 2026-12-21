@@ -539,6 +539,8 @@ for (const [index,id] of storyOrder.entries()) {
   assert(about.includes('id="' + id + '"'));
   if (index) assert(about.indexOf('id="' + storyOrder[index-1] + '"') < about.indexOf('id="' + id + '"'));
 }
+const storyHero = about.match(/<section class="about-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert(storyHero?.includes('class="archive-mosaic"') && !storyHero.includes('<a '), 'Static About mosaic');
 assert(!about.includes('class="chapter-feature"'));
 assert.equal((about.match(/class="studio-timeline"/g) || []).length, 1);
 const journey = about.match(/<nav class="studio-timeline"[^>]*>([\s\S]+?)<\/nav>/)[1];

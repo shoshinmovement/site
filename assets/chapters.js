@@ -68,12 +68,17 @@
 
   function select(index, focusTab) {
     if (!tabs[index]) return;
+    const bar = timeline.getBoundingClientRect();
+    // A pinned tab can be far from the start of the visible chapter.
+    // Return to the heading before changing the height of the stage.
+    if (stage.getBoundingClientRect().top < bar.bottom || bar.top < 0) {
+      stage.scrollIntoView({block: 'start', behavior: 'instant'});
+    } else if (bar.top > innerHeight * .43) {
+      archive.scrollIntoView({block: 'start'});
+    }
     if (index !== active) {
       showChapter(index, true);
       history.pushState(null, '', tabs[index].hash);
-      if (timeline.getBoundingClientRect().top > innerHeight * .43) {
-        archive.scrollIntoView({block:'start'});
-      }
     }
     if (focusTab) tabs[index].focus({preventScroll:true});
   }
@@ -128,6 +133,7 @@
   function offsetPanels() {
     const offset = stage.getBoundingClientRect().top - archive.getBoundingClientRect().top;
     stage.style.setProperty('--studio-offset', offset + 'px');
+    stage.style.setProperty('--timeline-height', timeline.offsetHeight + 'px');
   }
   offsetPanels();
   if ('ResizeObserver' in window) {
