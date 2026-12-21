@@ -64,7 +64,7 @@ for (const [name, source] of pages) {
       assert.match(match[0], /\bheight="\d+"/);
     }
   }
-  const socialImage = source.match(/property="og:image" content="https:\/\/www\.shmv\.com\.au\/([^"]+)"/)?.[1];
+  const socialImage = source.match(/property="og:image" content="https:\/\/shmv\.com\.au\/([^"]+)"/)?.[1];
   assert(socialImage && source.includes('property="og:image:alt"'));
   await access(path.join(root, socialImage));
   const canonical = source.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
