@@ -72,7 +72,7 @@ def site_icon(name):
 tiles = []
 for area in areas:
     esc = html.escape
-    responsive = responsive_attrs(area, area['width'], 'auto, min(46vw, 710px)')
+    responsive = responsive_attrs(area, area['width'], 'auto, (max-width: 850px) 46vw, min(30vw, 466px)')
     tiles.append(f'<article class="discipline-card" id="{esc(area["anchor"], quote=True)}" aria-labelledby="style-{area["id"]}">'
                  f'<div class="discipline-media"><img src="{area["src"]}" width="{area["width"]}" '
                  f'height="{area["height"]}" alt="{esc(area["alt"], quote=True)}" loading="lazy" decoding="async"{responsive}></div>'
