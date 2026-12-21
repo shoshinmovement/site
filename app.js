@@ -192,7 +192,7 @@
         if (target.id === 'experience') target.querySelectorAll('strong:not(.experience-word)').forEach(rollNumber);
       }
     }, { rootMargin: '0px 0px -20px', threshold: .08 });
-    document.querySelectorAll('#experience, .discipline-media, .coaching-ratio, .training-offers, .app-preview, .coaching-steps, .coach-feature figure, .review-mark, .venue-video-frame, .profile-image, .brand-conversion')
+    document.querySelectorAll('#experience, .discipline-media, .coaching-ratio, .training-offers, .app-preview, .coaching-steps, .coach-feature figure, .venue-video-frame, .profile-image, .brand-conversion')
       .forEach(element => arrivals.observe(element));
   }
 

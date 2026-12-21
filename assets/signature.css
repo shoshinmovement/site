@@ -202,7 +202,6 @@
     transform-origin: left bottom;
     animation: rise-line .72s var(--ease-out) backwards;
   }
-  #hero-title span:nth-of-type(2) { animation-delay: 65ms; }
   #hero-title span:last-child { animation-delay: 125ms; }
   .experience-strip.entered .experience-word { animation: slice-type .75s .1s var(--ease-out) backwards; }
   .training-offers.entered { animation: open-rule .75s var(--ease-out); }

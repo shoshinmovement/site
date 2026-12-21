@@ -38,7 +38,6 @@
       "strength",
       "mobility"
     ],
-    "spotlight": "strength",
     "passage": "No matter your age or level of fitness anyone can benefit from the individualised training programs that Shoshin Movement Systems offers. Personally I have regained mobility and strength that i thought was lost forever. In fact I now feel physically more like a 40 something year old than someone approaching 70. I can highly recommended Shoshin to anyone who values good health and mobility."
   },
   {
@@ -60,7 +59,6 @@
       "skills",
       "beginners"
     ],
-    "spotlight": "skills",
     "passage": "I can't recommend Dave enough. I came to the classes with no handstand at all, and after one year achieved a one minute handstand, as well as a number of shapes and good progress towards a press. Most importantly i feel like I have a solid understanding of how I got there, and how to continue my training on my own now that I have moved interstate."
   },
   {
@@ -82,7 +80,6 @@
       "beginners",
       "skills"
     ],
-    "spotlight": "beginners",
     "passage": "I started from absolute zero and can't believe how far I've come. It is so rewarding to see your progress and achieve goals that seemed impossible. I have significantly improved my strength and flexibility, and learned a lot about my body and how to use it."
   },
   {
@@ -104,7 +101,6 @@
       "expertise",
       "beginners"
     ],
-    "spotlight": "expertise",
     "passage": "Dave is extremely knowledgeable and knows exactly what modifications are appropriate for all bodies to get benefit from the movement.\nThe class sizes are capped to a reasonable number, Dave and Will are experts at seeing everything from across the room so that each class almost feels like a private session."
   },
   {
@@ -125,8 +121,7 @@
     "topics": [
       "mobility",
       "community"
-    ],
-    "spotlight": "all"
+    ]
   },
   {
     "author": "Brian Ross",
@@ -349,7 +344,6 @@
       "beginners",
       "community"
     ],
-    "spotlight": "community",
     "passage": "Very welcoming, non-intimidating environment. The established members are warm and friendly. The coaches are a world of knowledge and experience."
   },
   {
@@ -472,7 +466,6 @@
       "mobility",
       "strength"
     ],
-    "spotlight": "mobility",
     "passage": "Shoshin Movement is what 'fitness' should be about. The combination of play, movement, mobility and strength in a functional manner provides the right stimulus to the body. Great location. Great variety of classes. Friendly community."
   },
   {

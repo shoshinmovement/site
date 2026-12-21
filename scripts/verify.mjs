@@ -44,7 +44,9 @@ for (const [name, source] of pages) {
     [prefix + '#testimonials', 'client-reviews', 'Reviews'],
     [prefix + '#location', 'pin', 'Location'],
     ['about.html', 'history', 'Our Story']
-  ], name + ': section links and mobile menu icons');
+  ], name + ': section links and navigation icons');
+  assert(header.includes('<div class="header-actions">' + menuLinks.at(-1)[0]),
+    name + ': Our Story uses the same history icon in the header and phone menu');
   assert.equal((header.match(/\bdata-enquiry\b/g) || []).length, 1, name + ': one shared header enquiry');
   for (const helper of ['panel-transition', 'photo-transition']) {
     const src = 'src="assets/' + helper + '.js" defer';
@@ -127,14 +129,14 @@ assert(!/Lora|Georgia|serif|italic|cursive/i.test(css.replaceAll('sans-serif', '
 assert(!html.includes('id="history"') && !html.includes('id="gallery"'), 'Full story and archive belong on About');
 assert(pages.get('about.html').includes('id="gallery"'));
 assert(!pages.get('about.html').includes('about-section-nav'));
-for (const phrase of ['Strength &amp; Fitness', 'Gymnastics &amp; Calisthenics', 'Handstands &amp; Handbalancing', 'Mobility &amp; Flexibility', 'Movement &amp; Coordination', 'Joint Strength &amp; Prehab']) assert(html.includes(phrase), 'Missing training area: ' + phrase);
+for (const phrase of ['Strength &amp; Fitness', 'Gymnastics &amp; Calisthenics', 'Handbalancing', 'Mobility &amp; Flexibility', 'Movement &amp; Coordination', 'Joint Strength &amp; Prehab']) assert(html.includes(phrase), 'Missing training area: ' + phrase);
 assert.match(html, /twelve years/i);
 assert.match(html, /"foundingDate":\s*"2014"/);
 assert(html.includes('data-coaching-since="2010"'));
 for (const source of pages.values()) {
   const footer = source.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert(footer?.includes('id="copyright-year"') && footer.includes('href="#top"'));
-  assert.doesNotMatch(footer, /Established 2014|Coaching since 2010/i);
+  assert.doesNotMatch(footer, /Established 2014|Coaching since 2010|href="[^"]*#contact"/i);
 }
 assert(html.indexOf('id="semi-private" aria-labelledby') < html.indexOf('id="private" aria-labelledby'), 'Lead with Semi-Private Training');
 for (const id of ['experience', 'approach', 'training', 'disciplines', 'coach', 'testimonials', 'location', 'questions', 'contact']) assert(pageIDs.get('index.html').includes(id));
@@ -150,7 +152,8 @@ else {
   assert.doesNotMatch(html, /featured reviews from Shoshin/);
   assert.match(html, /id="testimonials-title">Real people\. <span>Real progress\.<\/span><\/h2>\s*<\/header>/);
   assert.match(html, /<div class="review-controls" hidden>[\s\S]*?<\/button>\s*<\/div>\s*<p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios\.<\/span><span class="review-context-compact">Reviews from our former Cairns studios\.<\/span><\/p>/);
-  assert(html.indexOf('id="featured-review"') < html.indexOf('class="review-filters"'));
+  assert.doesNotMatch(html, /featured-review|review-spotlight|review-autoplay|data-spotlight/);
+  assert(html.includes('aria-controls="testimonials-track"'));
   assert.doesNotMatch(html, /featured client reviews|review-progress-label/);
   const chips = [...html.matchAll(/name="review-topic" value="([^"]+)"[^>]*><span>([^<]+) <small aria-hidden="true">(\d+)<\/small>/g)];
   const labels = {
@@ -169,26 +172,24 @@ else {
     assert.equal(label, escape(labels[key]));
     const eligible = testimonials.filter(review => key === 'all' || review.topics.includes(key));
     assert.equal(+count, eligible.length);
-    assert.equal(eligible.filter(review => review.spotlight === key).length, 1);
+    assert(eligible.length > 0);
   }
   const cards = html.match(/<article class="review-card"[\s\S]*?<\/article>/g) || [];
   assert.equal(cards.length, testimonials.length);
-  const indices = cards.map(card => Number(card.match(/data-index="(\d+)"/)[1]));
-  assert.equal(new Set(indices).size, testimonials.length);
-  assert.equal(testimonials[indices[0]].spotlight, 'all');
-  assert.deepEqual(indices.slice(1), indices.slice(1).sort((a,b) => a-b));
   cards.forEach((card,i) => {
-    const item = testimonials[indices[i]];
-    assert(card.includes('data-spotlight="' + (item.spotlight || '') + '"'));
+    const item = testimonials[i];
     assert.equal(card.includes('<details class="review-more"'), Boolean(item.passage));
     if (item.passage) assert(item.passage.includes(item.quote) && card.replaceAll('\r\n', '\n').includes(escape(item.passage)));
     assert(card.includes('data-topics="' + item.topics.join(' ') + '"'));
     assert(card.includes(escape(item.displayName ?? item.author)) && card.includes(escape(item.quote)));
     assert(card.includes('alt="' + item.platform + '"') && card.includes('href="' + escape(item.sourceURL) + '"'));
     if (item.date) assert(card.includes('datetime="' + item.date + '"'));
-    assert.equal((card.match(/★/g) || []).length, item.rating ?? 0, 'Show only recorded stars for ' + item.author);
+    const recommendation = item.platform === 'Facebook' && item.rating === null && item.recommended === true;
+    assert(item.rating === 5 || recommendation);
+    assert.equal((card.match(/★/g) || []).length, 5);
     assert.equal(card.includes('aria-label="5 out of 5 stars"'), item.rating === 5);
-    assert.equal(card.includes('<span class="review-recommendation">Recommended</span>'), item.platform === 'Facebook' && item.rating === null && item.recommended === true);
+    assert.equal(card.includes('aria-label="Facebook recommendation"'), recommendation);
+    assert(!card.includes('review-recommendation') && !card.includes('<sup>'));
   });
 }
 

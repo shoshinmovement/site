@@ -128,16 +128,11 @@
   @starting-style { dialog[open]::backdrop { opacity: 0; } }
   .hero-offering{ animation: arrive var(--reveal) 70ms var(--ease-out) backwards; }
 
-  /* Keep copy still. Give the discipline images a diagonal reveal that
-     follows their clipped corner, leaving the expand controls available. */
+  /* Stagger each pair of training photographs. */
   .discipline-media.entered img { animation: cut-frame var(--reveal) var(--ease-out) backwards; }
-  .discipline-card:nth-child(3n + 2) .discipline-media.entered img { animation-delay: 46ms; }
-  .discipline-card:nth-child(3n) .discipline-media.entered img { animation-delay: 92ms; }
-  .discipline-card:focus-within .discipline-media.entered img { animation: none; }
+  .discipline-card:nth-child(even) .discipline-media.entered img { animation-delay: 46ms; }
 
   .coach-feature figure.entered img { animation: portrait-settle .85s var(--ease-out); transform-origin: 50% 34%; }
-  .review-mark.entered path { transform-box: fill-box; transform-origin: 45% 90%; animation: punctuation var(--settle) var(--spring) backwards; }
-  .review-mark.entered path + path { animation-delay: 90ms; }
   .venue-video-frame.entered .venue-logo-overlay { animation: venue-focus .72s var(--ease-out); }
   .coaching-ratio.entered span {
     animation: arrive var(--settle) 75ms var(--ease-out) backwards;
@@ -167,7 +162,6 @@
   to { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); opacity: 1; }
 }
 @keyframes portrait-settle { from { transform: scale(1.048); opacity: .84; } }
-@keyframes punctuation { from { opacity: .3; transform: scale(.72) rotate(-6deg); } }
 @keyframes venue-focus { from { opacity: .2; transform: scale(.94); } }
 @keyframes arrive { from { opacity: .66; transform: translateY(9px); } }
 @keyframes mark { from { opacity: .55; transform: translateX(-12px); } }

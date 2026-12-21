@@ -72,7 +72,7 @@ def site_icon(name):
 tiles = []
 for area in areas:
     esc = html.escape
-    responsive = responsive_attrs(area, area['width'], 'auto, (max-width:560px) 92vw, (max-width:960px) 45vw, min(38vw, 600px)')
+    responsive = responsive_attrs(area, area['width'], 'auto, min(46vw, 710px)')
     tiles.append(f'<article class="discipline-card" id="{esc(area["anchor"], quote=True)}" aria-labelledby="style-{area["id"]}">'
                  f'<div class="discipline-media"><img src="{area["src"]}" width="{area["width"]}" '
                  f'height="{area["height"]}" alt="{esc(area["alt"], quote=True)}" loading="lazy" decoding="async"{responsive}></div>'
@@ -122,7 +122,7 @@ for index, review in enumerate(reviews):
     else:
         assert (platform == 'Facebook' and review['rating'] is None and review.get('recommended') is True), \
             'Only five-star reviews or explicit Facebook recommendations without a rating'
-        rating = '<span class="review-recommendation">Recommended</span>'
+        rating = '<span class="review-stars" role="img" aria-label="Facebook recommendation">★★★★★</span>'
     ending = '…' if review.get('excerpt') and review['quote'][-1] not in '.!?…' else ''
     copy = '<blockquote class="review-copy"><p>' + esc(review['quote']) + ending + '</p></blockquote>'
     badge = f'<img class="review-platform" src="assets/{icon}" width="24" height="24" alt="{platform}">'
@@ -131,10 +131,8 @@ for index, review in enumerate(reviews):
         assert review['quote'] in passage and passage != review['quote'], 'The longer passage must include the original excerpt'
         more = (f'<details class="review-more"><summary>Read more</summary>'
                 f'<p>{esc(passage)}</p></details>')
-    spotlight = review.get('spotlight', '')
-    assert not spotlight or spotlight in tags or spotlight == 'all'
     review_cards[placement].append(
-        f'<article class="review-card" data-topics="{topic_list}" data-index="{index}" data-spotlight="{spotlight}" aria-labelledby="{card_id}">'
+        f'<article class="review-card" data-topics="{topic_list}" aria-labelledby="{card_id}">'
         f'<div class="review-card-header">{badge}'
         f'<div class="review-person"><strong id="{card_id}">{esc(author)}</strong>{stamp}</div>'
         f'{rating}</div>{copy}'
@@ -225,30 +223,19 @@ def testimonial_section(placement):
     cards = review_cards[placement]
     if not cards:
         return '<section id="testimonials" hidden></section>'
-    for key in ('all', *topics):
-        assert sum(r.get('spotlight') == key for r in reviews) == 1, f'Choose one featured review for {key}'
-    feature = next(i for i, r in enumerate(reviews) if r.get('spotlight') == 'all')
-    others = ''.join(card for i, card in enumerate(cards) if i != feature)
     return f'''<section class="section testimonials-section review-carousel review-band" data-review-carousel id="testimonials" aria-labelledby="testimonials-title">
     <div class="wrap">
-      <div class="review-lead">
-        <header class="review-heading">
-          <p class="eyebrow">{site_icon('client-reviews')}Client reviews</p>
-          <h2 id="testimonials-title">Real people. <span>Real progress.</span></h2>
-        </header>
-        <div class="review-spotlight" id="featured-review" role="region" aria-label="Featured review">
-          <svg class="review-mark" width="56" height="40" viewBox="0 0 56 40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 40V23L13 0h12l-9 20h7v20Z"/><path d="M30 40V23L43 0h12l-9 20h7v20Z"/></svg>
-          {cards[feature]}
-        </div>
-      </div>
-      {review_filters('featured-review testimonials-track')}
-      <div class="review-track" id="testimonials-track" role="region" aria-label="More client reviews" aria-roledescription="carousel" tabindex="0">{others}</div>
+      <header class="review-heading">
+        <p class="eyebrow">{site_icon('client-reviews')}Client reviews</p>
+        <h2 id="testimonials-title">Real people. <span>Real progress.</span></h2>
+      </header>
+      {review_filters('testimonials-track')}
+      <div class="review-track" id="testimonials-track" role="region" aria-label="Client reviews" aria-roledescription="carousel" tabindex="0">{''.join(cards)}</div>
       <div class="review-controls" hidden>
         <div class="review-rail" aria-hidden="true"><span></span></div>
         <span class="review-position" aria-live="polite" aria-atomic="true"></span>
         <button type="button" class="review-prev" aria-label="Previous reviews" aria-controls="testimonials-track">{previous_icon}</button>
         <button type="button" class="review-next" aria-label="Next reviews" aria-controls="testimonials-track">{next_icon}</button>
-        <button type="button" class="review-autoplay" aria-label="Pause automatic reviews" title="Pause automatic reviews" aria-controls="testimonials-track"><span data-review-pause>{pause_icon}</span><span data-review-play hidden>{play_icon}</span></button>
       </div>
       <p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios.</span><span class="review-context-compact">Reviews from our former Cairns studios.</span></p>
     </div>

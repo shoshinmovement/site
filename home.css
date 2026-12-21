@@ -25,7 +25,7 @@
 .semi-private-offer>.button:hover{background:#deedff}
 
 .disciplines-section{background:#fff}
-.discipline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 23px}
+.discipline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 23px}
 .discipline-card{display:flex;flex-direction:column;text-decoration:none;min-width:0;position:relative;}
 .discipline-media{background:#ecefec;height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:5px}
 .discipline-media img{width:100%;height:100%;object-fit:contain;filter:none}
@@ -54,14 +54,14 @@
  .performance-hero-grid{gap:30px}.training-offer{padding:30px}.discipline-grid{gap:27px 19px}.discipline-media{height:220px}.coach-feature-grid{gap:38px}
 }
 @media(max-width:850px){
- .performance-hero{padding-block:12px 45px}.performance-hero-grid{grid-template-columns:1fr 1fr;align-items:start;padding-top:35px;gap:28px}.primary-actions{gap:12px 22px}.performance-hero .button,.performance-hero .text-link{gap:20px}.editorial-heading{gap:30px}.editorial-heading>p{max-width:250px}.training-offers{grid-template-columns:1fr 1fr;gap:15px}.training-offer{padding:25px}.training-offer>.text-link{gap:20px}.discipline-grid{grid-template-columns:1fr 1fr}.discipline-media{height:240px}.coach-feature-grid{grid-template-columns:.9fr 1.1fr;gap:32px}
+ .performance-hero{padding-block:12px 45px}.performance-hero-grid{grid-template-columns:1fr 1fr;align-items:start;padding-top:35px;gap:28px}.primary-actions{gap:12px 22px}.performance-hero .button,.performance-hero .text-link{gap:20px}.editorial-heading{gap:30px}.editorial-heading>p{max-width:250px}.training-offers{grid-template-columns:1fr 1fr;gap:15px}.training-offer{padding:25px}.training-offer>.text-link{gap:20px}.discipline-media{height:240px}.coach-feature-grid{grid-template-columns:.9fr 1.1fr;gap:32px}
 }
 @media(max-width:600px){
  .home-page .section{padding-block:62px}.performance-hero{padding-block:10px 35px}.performance-hero-grid{grid-template-columns:1fr;gap:29px;padding-top:28px}.primary-actions{gap:16px 25px}.performance-hero .button,.performance-hero .text-link{gap:24px}.editorial-heading{flex-direction:column;align-items:start;gap:22px;margin-bottom:28px}.editorial-heading .eyebrow{margin-bottom:20px}.editorial-heading>p{max-width:none}.training-offers{grid-template-columns:1fr;gap:18px}.training-offer{padding:28px 25px;border-radius:6px}.training-offer h3{margin-bottom:23px}.training-offer>.text-link{gap:24px}.discipline-grid{gap:25px 12px}.discipline-media{height:160px;border-radius:3px}.discipline-copy{padding:16px 0 34px}.discipline-copy h3{margin-bottom:12px;}.coach-feature-grid{grid-template-columns:1fr;gap:28px}.coach-feature figure{max-width:500px}.coach-feature-copy>.eyebrow{margin-bottom:22px}.coach-feature-copy h2{margin-bottom:24px}.venue-copy>.eyebrow{margin-bottom:22px}.venue-copy h2{margin-bottom:24px}.venue-actions{gap:15px 22px}.venue-actions .button,.venue-actions .text-link{gap:20px}.home-page .site-footer{padding-top:34px}
 }
-@media(max-width:360px){.primary-actions{gap:14px 20px}.discipline-grid{grid-template-columns:1fr}.discipline-media{height:220px}.discipline-copy{padding-right:30px;padding-bottom:22px}.training-offer{padding-inline:23px}}
+@media(max-width:360px){.primary-actions{gap:14px 20px}.discipline-media{height:220px}.discipline-copy{padding-right:30px;padding-bottom:22px}.training-offer{padding-inline:23px}}
 @media(prefers-reduced-motion:reduce){.discipline-card{transition:none}}
-@media print{.discipline-grid{grid-template-columns:repeat(3,1fr)}.discipline-card,.training-offer{break-inside:avoid}}
+@media print{.discipline-card,.training-offer{break-inside:avoid}}
 
 /* A guided homepage: training, coach, proof, formats, practice and enquiry. */
 
@@ -112,7 +112,6 @@
  
  .home-page .training-location{padding:20px;gap:24px;margin-top:38px}
 }
-@media(max-width:380px){.home-page .discipline-grid{grid-template-columns:1fr}.home-page .discipline-media{height:200px}}
 
 /* Holly's approved photograph fills the rounded hero; copy remains real text. */
 .home-page .performance-hero.home-panel{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#f8f8f6;border-color:var(--line);color:#fff}
@@ -140,7 +139,7 @@
  .hero-backdrop img{left:0;object-position:center;mask-image:none}
  .home-page .hero-stage:before {
    background: var(--location-shade, none), linear-gradient(180deg, #252a2e70, #252a2e0d 90px,
-     #2b2f3226 calc(var(--photo-height) - 60px), var(--surface-contrast) var(--photo-height));
+     #2b2f3226 calc(var(--photo-height) - 60px), var(--surface-contrast) calc(var(--photo-height) + var(--photo-offset, 0px)));
  }
  .home-page .performance-hero-copy{width:100%;max-width:620px}
  
@@ -229,7 +228,7 @@
  
  .home-page .hero-stage { padding: 0 clamp(14px, 4.6vw, 20px) 20px; }
  .home-page .hero-offering { gap: 6px; }
- .home-page .hero-service-line { margin-top: 14px; }
+ .home-page .hero-service-line { margin-top: 14px; max-width: none; }
  .home-page .performance-hero .primary-actions { margin-top: 20px; gap: clamp(12px, 4vw, 22px); }
  .home-page .performance-hero .button { min-height: 46px; padding: 10px clamp(10px, 3.6vw, 16px); gap: 10px; }
  .home-page .performance-hero .text-link { gap: 6px; }
@@ -237,14 +236,14 @@
 @media screen and (max-width: 600px) {
  /* Reserve the photo height in flow so larger text can still push the headline down. */
  .home-page .hero-stage {
-   --location-shade: radial-gradient(ellipse 72% calc(var(--photo-height) * .62) at 12% 0%,
-     #10161bed, #10161b91 51%, transparent);
+   --photo-offset: 8px;
+   --location-shade: linear-gradient(180deg, #10161b var(--photo-offset), #10161b85 1.65rem, transparent 4rem);
  }
+ .home-page .hero-backdrop { top: var(--photo-offset); }
  .home-page .performance-hero-grid { padding-top: 0; }
  .home-page .hero-offering {
-   min-height: calc(var(--photo-height) + 5px);
-   max-width: 16em;
-   padding-block: clamp(10px, 3.5vw, 20px);
+   min-height: calc(var(--photo-height) + var(--photo-offset) + 5px);
+   padding-block: clamp(8px, 2.6vw, 16px);
    margin-bottom: 0;
    text-shadow: 0 1px 4px #10151acc;
  }
@@ -714,16 +713,11 @@
 
 /* Training photographs and responsive framing. */
 .home-page .discipline-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: clamp(26px, 2.6vw, 40px) clamp(14px, 1.4vw, 22px);
-  --frame-height: clamp(178px, 17vw, 268px);
+  gap: clamp(22px, 2.6vw, 40px) clamp(12px, 1.4vw, 22px);
 }
-
 .home-page .disciplines-section .discipline-media {
-  height: var(--frame-height);
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 1.85;
   border-radius: var(--radius-control);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 23px), calc(100% - 23px) 100%, 0 100%);
 }
@@ -732,14 +726,10 @@
 #mobility-and-flexibility .discipline-media img { object-position: center 80%; }
 #prehab-and-joint-strength .discipline-media img { object-position: center 74%; }
 .home-page .disciplines-section .discipline-copy { padding: 17px 2px 20px; }
-.discipline-copy h3 { margin-bottom: var(--card-heading-gap); }
+.discipline-copy h3 { margin-bottom: 5px; }
 .discipline-copy p { max-width: 54ch; }
 
-@media (max-width: 960px) {
-  .home-page .discipline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); --frame-height: 26vw; }
-}
-@media (max-width: 560px) {
-  .home-page .discipline-grid { grid-template-columns: minmax(0, 1fr); --frame-height: auto; }
-  .home-page .disciplines-section .discipline-media { aspect-ratio: 1.65; }
+@media (max-width: 600px) {
+  .home-page .disciplines-section .discipline-media { aspect-ratio: 1.25; }
   .home-page .disciplines-section .discipline-copy { padding: 14px 0 16px; }
 }

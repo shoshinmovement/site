@@ -53,7 +53,7 @@
   --leading-ui: 1.5;
   --tracking-heading: -.025em;
   --weight-body: 400;
-  --weight-hero-copy: 500;
+  --weight-hero-copy: var(--weight-body);
   --weight-heading: 600;
   --weight-ui: 600;
 }
@@ -78,6 +78,10 @@ h1, h2, h3, h4, .type-h1, .type-h2, .type-h3, .type-h4 {
 h1, .type-h1 { font-size: var(--type-h1); font-weight: 400; line-height: 1.02; }
 h1 span, .type-h1 span { font-weight: var(--weight-heading); }
 .performance-hero h1 { font-size: var(--type-hero); }
+@media (max-width: 850px) {
+  .performance-hero-copy { container-type: inline-size; }
+  .performance-hero h1 { font-size: clamp(1.375rem, 9.65cqi, 3.5rem); }
+}
 h2, .type-h2 { font-size: var(--type-h2); }
 h3, .type-h3 { font-size: var(--type-h3); }
 h4, .type-h4 { font-size: var(--type-h4); }
@@ -126,6 +130,10 @@ figcaption, .type-caption{
 .discipline-copy h3 {
   font-size: var(--type-h4);
   line-height: 1.18;
+}
+@media (max-width: 600px) {
+  .discipline-copy h3 { font-size: clamp(1rem, 4.8vw, 1.3125rem); text-wrap: balance; }
+  .discipline-copy p { font-size: .875rem; line-height: 1.5; }
 }
 .coach-experience{
   font-size: var(--type-lead);
@@ -230,33 +238,17 @@ figcaption, .type-caption{
 .review-options label { font-weight: 500; }
 .review-picker select { font: inherit; font-weight: 500; font-size: 1rem; }
 .review-person strong { font-size: var(--type-body); line-height: 1.35; font-weight: var(--weight-ui); }
-.review-person time, .review-position, .review-options small, .review-recommendation {
+.review-person time, .review-position, .review-options small {
   font-size: var(--type-caption);
   line-height: 1.5;
 }
 .review-position, .review-options small { font-variant-numeric: tabular-nums; }
 .review-stars { font-size: clamp(1.1875rem, 1.5vw, 1.3125rem); line-height: 1; letter-spacing: .05em; }
 .review-copy, .review-more p { font-size: clamp(.9375rem, 1.09vw, 1.0625rem); line-height: 1.6; text-wrap: pretty; }
-.review-spotlight .review-copy {
-  font-size: clamp(1.125rem, 1.58vw, 1.5625rem);
-  line-height: 1.47;
-  font-weight: 450;
-  letter-spacing: -.016em;
-  text-wrap: balance;
-}
-.review-spotlight .review-person strong { font-size: var(--type-small); }
-.review-spotlight .review-stars { font-size: .9375rem; letter-spacing: .02em; }
-.review-spotlight .review-card-footer { line-height: 1.35; }
-.review-spotlight .review-card-footer :is(a,button,summary) { font-weight: 500; }
 .review-reader-body blockquote { font-size: clamp(1.0625rem, 1.45vw, 1.25rem); line-height: 1.65; }
 .review-reader-header h3 { font-size: var(--type-h4); }
 @media (max-width: 750px) {
   .review-heading h2 { font-size: min(9.2cqi, 2.8125rem); }
-  .review-spotlight .review-copy { font-size: clamp(1rem, 4.25vw, 1.125rem); line-height: 1.45; }
-}
-
-@media (max-width: 359px) {
-  .review-spotlight .review-card-footer :is(a,button,summary) { font-size: var(--type-caption); }
 }
 
 /* 8. Responsive scale; component styles do not override these sizes */
@@ -270,7 +262,6 @@ figcaption, .type-caption{
 }
 @media (max-width: 600px) {
   :root {
-    --type-hero: clamp(35px, 9.25vw, 52px);
     --type-h1: clamp(38px, 10.5vw, 60px);
     --type-h2: clamp(30px, 8.5vw, 42px);
     --type-h3: clamp(24px, 6.5vw, 32px);
@@ -291,9 +282,9 @@ figcaption, .type-caption{
 .coaching-ratio span{font-size:var(--type-small);line-height:1.5}
 
 /* Editorial labels and service ratios support the shared heading hierarchy. */
-:root{--type-ratio:clamp(56px,6vw,84px)}
+:root{--type-ratio:clamp(44px,4.75vw,66px)}
 .coaching-band .eyebrow,.home-page .disciplines-section .eyebrow,.home-page .coach-feature-copy>.eyebrow,.home-page .venue-copy>.eyebrow,.home-page .practical-faq .eyebrow,.brand-conversion .eyebrow{letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:600px){:root{--type-ratio:56px}}
+@media(max-width:600px){:root{--type-ratio:44px}}
 
 /* Homepage editorial details. */
 .approach-opening > .eyebrow { letter-spacing: .08em; text-transform: uppercase; }
@@ -325,13 +316,18 @@ figcaption, .type-caption{
 }
 .hero-place { white-space: nowrap; }
 /* When the location moves to its own line it needs no separator. */
-@container (max-width: 22em) {
+@container (max-width: 20em) {
   .hero-separator { display: none; }
   .hero-place { display: block; white-space: normal; }
 }
 @media (max-width: 600px) {
   .hero-offering { font-size: clamp(.75rem, 3.4vw, var(--type-hero-eyebrow)); letter-spacing: 0; line-height: 1.35; }
-  .hero-service-line { font-size: clamp(1rem, 4.1vw, 1.125rem); line-height: 1.45; text-wrap: pretty; }
+  .hero-service-line {
+    font-size: clamp(1rem, 4.1vw, 1.125rem);
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    text-wrap: wrap;
+  }
   .experience-strip p { line-height: 1.45; }
 }
 

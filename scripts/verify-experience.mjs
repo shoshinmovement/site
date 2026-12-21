@@ -193,7 +193,7 @@ assert.equal(b.requests[0].payload.availability,'Monday evenings\nSaturday morni
 assert.equal(b.requests[0].payload.message,'A test enquiry; no live submission.');
 assert.equal(b.field('availability').value,'');
 assert.equal(b.requests[0].payload.training_format,'Private Training');
-for(const name of ['Strength, fitness & wellbeing','Handstands & Handbalancing','Returning to Training After Injury'])assert(b.requests[0].payload.interests.includes(name),'All selected interests must be retained');
+for(const name of ['Strength, fitness & wellbeing','Handbalancing','Returning to Training After Injury'])assert(b.requests[0].payload.interests.includes(name),'All selected interests must be retained');
 assert.equal(b.requests[0].payload.session_size,'One client');
 assert.equal(b.form.resets,1);assert.equal(b.nodes['.enquiry-status'].dataset.state,'success');
 assert(!b.nodes.submit.disabled&&!b.form.parts['.enquiry-submit'].attributes.has('aria-busy'));assert.equal(b.nodes['#injury-guidance'].hidden,true);
