@@ -1,0 +1,126 @@
+{
+  "reviewedOn": "2026-12-21",
+  "images": [
+    {
+      "file": "images/coaching/dave-squat.jpg",
+      "source": "https://images.squarespace-cdn.com/content/v1/61da6b85d1c0c53ea8733539/42f9481e-1213-4ad7-9116-e89abe91f414/dave_squat.jpg",
+      "description": "Dave’s double-bodyweight back squat on the original Shoshin Movement About Dave page. Used at its original 500 by 363 pixels without recompression."
+    },
+    {
+      "file": "favicon.png",
+      "source": "monoweb/demos/shmv/assets/img/favicon.png",
+      "description": "Existing Shoshin favicon."
+    },
+    {
+      "file": "images/location/awake-logo-transparent.svg",
+      "source": "https://images.squarespace-cdn.com/content/v1/6207251fbe661101f5e27eae/29c4381f-ada6-4f74-bd76-0cf3a4c51cb3/AWAKE-06.png",
+      "description": "Original Awake brand artwork embedded unchanged in an SVG. A declarative alpha filter removes the black background at render time. No lettering was redrawn. Displayed over the venue photo with a compact top-right overlay on touch screens."
+    }
+  ],
+  "fonts": [
+    {
+      "file": "fonts/dm-sans-latin.woff2",
+      "source": "Dave Drums/main/assets/fonts/dm-sans-latin.woff2",
+      "licence": "fonts/DM-Sans-OFL.txt"
+    }
+  ],
+  "gallery": "The Fusion, McLeod Street and Grafton Street galleries use local WebP copies of the graded masters. The Fusion additions use the original Defined Neutral and filter recovery tools. Full frames are preserved without upscaling. See content/studio-selection.json for the selection and alt text, assets/images/archive/ for the web images and .local/studio-gallery-export.json for private source hashes.",
+  "currentWebsitePhotography": {
+    "source": "Approved edited masters indexed by content/photo-library.json",
+    "approach": "content/approach-gallery.json",
+    "portrait": "images/coaching/dave-img.webp",
+    "disciplines": "content/training.json",
+    "historicalArchive": "content/gallery.json",
+    "venue": {
+      "file": "images/location/awake-preston.webp"
+    },
+    "venueAddress": {
+      "source": "https://www.awakepreston.com.au/contact",
+      "verifiedOn": "2026-12-17"
+    },
+    "audit": "Private source hashes in .local/studio-gallery-export.json",
+    "hero": "images/coaching/holly-oahs-2560.webp"
+  },
+  "currentLogos": {
+    "source": "Owner-supplied PNG artwork added on 18 December 2026",
+    "lightSurfaces": "images/sm-logo-black.png",
+    "darkSurfaces": "images/sm-logo-white-768.webp",
+    "webWordmarks": [
+      "images/sm-logo-black-768.webp",
+      "images/sm-logo-white-768.webp"
+    ],
+    "usage": "Header and enquiry dialog. Lossless WebP encoding after resizing the supplied artwork to 768 × 103."
+  },
+  "brandPalette": {
+    "blue": "#38B5FF",
+    "source": "Dominant opaque blue sampled from owner-supplied sm-logo-black.png movement lettering",
+    "textBlue": "#006BA6",
+    "note": "Logo blue for accents, darker blue for text on light surfaces. Shared tokens in styles.css."
+  },
+  "homeHero": {
+    "file": "images/coaching/holly-oahs-2560.webp",
+    "smallFile": "images/coaching/holly-oahs-1280.webp",
+    "approvedMaster": "photos/grafton-st/holly-oahs-4k.jpg",
+    "selection": "Holly one-arm handstand, selected by owner",
+    "responsiveWidths": [
+      768,
+      1080,
+      1280,
+      1600,
+      2560
+    ],
+    "processing": "Full-frame resize from the approved sRGB source. No additional grading or content changes.",
+    "exportScript": "scripts/export-hero.py",
+    "audit": "Private hashes in .local/hero-export-audit.json"
+  },
+  "responsiveImages": {
+    "script": "scripts/export-responsive.py",
+    "audit": "Private master hashes, output paths, dimensions and sizes in .local/responsive-image-export.json",
+    "usage": "Full-frame WebP variants for the hero, training, introduction, story, studio chapters, gallery, enquiry, and wordmarks."
+  },
+  "currentPortrait": {
+    "web": "images/coaching/dave-img.webp",
+    "thumbnail": "images/coaching/dave-img-640.webp",
+    "usage": "Homepage and About coach profiles"
+  },
+  "testimonials": {
+    "configuration": "content/testimonials.json",
+    "type": "One carousel of archived Google reviews and owner-supplied Facebook recommendations",
+    "sourceArchives": [
+      "https://au.fitfit.fitness/en/i/919-shoshin-movement/",
+      "https://mappaus.com/shoshin-movement-i122610.html",
+      "https://www.facebook.com/shoshinmovement/reviews/?id=100063604482004&sk=reviews"
+    ],
+    "presentation": "Verbatim excerpts, dates, reviewer initials and platform links. Stars reflect individual ratings. Unrated Facebook recommendations carry a recommendation label.",
+    "evidence": "Private source snapshots and selection checks in .local/testimonials-research/"
+  },
+  "videos": [
+    {
+      "file": "../unused/awake-tour/assets/videos/awake-preston-gym-tour.mp4",
+      "status": "Held locally pending permission",
+      "source": "https://www.awakepreston.com.au/",
+      "section": "Our Mission, second video block",
+      "sourceAssetId": "6d97a1de-82d5-4247-b50a-f3a8883ec07b",
+      "sourcePlaylist": "https://video.squarespace-cdn.com/content/v1/6207251fbe661101f5e27eae/6d97a1de-82d5-4247-b50a-f3a8883ec07b/playlist.m3u8",
+      "posterSource": "../unused/awake-tour/content/source-images/awake-preston-video-poster.jpg",
+      "poster": "../unused/awake-tour/assets/images/location/awake-preston-video-poster-1280.webp",
+      "durationSeconds": 37.971305,
+      "width": 1920,
+      "height": 1080,
+      "processing": "Fast-start 1080p H.264 MP4 with no audio stream. Inline playback with native controls.",
+      "retrievedOn": "2026-12-18"
+    }
+  ],
+  "icons": {
+    "file": "icons.svg",
+    "trainingSet": "Tabler Icons / outline",
+    "repository": "https://github.com/tabler/tabler-icons",
+    "commit": "e38c1c2c9bce814509e68e0da4c02e1438d9231c",
+    "licence": "licenses/tabler-icons.txt",
+    "trainingSymbols": {
+      "training-strength": "icons/outline/barbell.svg",
+      "training-coordination": "icons/outline/route-2.svg"
+    },
+    "otherSymbols": "Existing local interface symbols retained unchanged."
+  }
+}

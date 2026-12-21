@@ -1,0 +1,479 @@
+{
+  "version": 2,
+  "working_space": "sRGB IEC61966-2.1, float32 processing",
+  "profiles": {
+    "A-clean-neutral": {
+      "label": "A · Clean Neutral",
+      "description": "Natural colour, balanced midtones, restrained saturation and open blacks. Recommended baseline.",
+      "saturation": 0.97,
+      "contrast": 0.055,
+      "warmth": 0.0,
+      "shadow_lift": 0.012,
+      "highlight_rolloff": 0.012,
+      "sharpen": 0.12
+    },
+    "B-soft-warm": {
+      "label": "B · Soft Warm",
+      "description": "A subtly warmer, softer editorial finish with slightly gentler contrast. Monochrome remains monochrome.",
+      "saturation": 0.96,
+      "contrast": 0.025,
+      "warmth": 0.008,
+      "shadow_lift": 0.018,
+      "highlight_rolloff": 0.017,
+      "sharpen": 0.1
+    },
+    "C-defined-neutral": {
+      "label": "C · Defined Neutral",
+      "description": "A little more tonal definition, controlled colour and deeper clean blacks, retaining shadow detail.",
+      "saturation": 0.94,
+      "contrast": 0.115,
+      "warmth": 0.0,
+      "shadow_lift": 0.005,
+      "highlight_rolloff": 0.01,
+      "sharpen": 0.14,
+      "tonal_consistency": {
+        "enabled": true,
+        "texture_std_min": 0.012,
+        "targets": {
+          "black": 0.025,
+          "shadow": 0.1,
+          "midtone": 0.46,
+          "highlight": 0.86,
+          "white": 0.965
+        },
+        "note": "Common finish with scene-aware midtone metering, bounded corrections and smooth monotone curves. Targets apply to tonal landmarks rather than forcing identical scene histograms."
+      }
+    }
+  },
+  "adaptive": {
+    "max_exposure_ev": 0.25,
+    "auto_wb_strength": 0.32,
+    "max_wb_gain": 1.06,
+    "target_midtone": 0.43,
+    "max_midtone_shift": 0.022,
+    "max_additional_saturation_reduction": 0.1
+  },
+  "approval": {
+    "approved": true,
+    "selected_profile": "C-defined-neutral",
+    "date_local": "2026-12-16",
+    "note": "User approved Defined Neutral and requested consistent contrast, highlights, brightness and shadows across the collection. Adaptive tonal matching authorized. No website replacement, commit or push authorized."
+  },
+  "overrides": {
+    "1 fusion/10393807_722843394431394_8549708598848502983_n.jpg": {
+      "note": "Baked-in split colour and faded contrast. Restrained rebalancing; warm light remains warm. Measured neutral references now reduce shadow/highlight colour bias separately; residual spatial casts remain flagged.",
+      "wb_disabled": true,
+      "neutral_reference_regions": [
+        [
+          0.74,
+          0.62,
+          0.8,
+          0.69
+        ],
+        [
+          0.13,
+          0.44,
+          0.24,
+          0.5
+        ],
+        [
+          0.75,
+          0.06,
+          0.95,
+          0.2
+        ]
+      ],
+      "neutral_chroma_curve": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.18914902210235596,
+          0.0024062753655016422,
+          -0.010142743587493896,
+          0.09338667243719101
+        ],
+        [
+          0.6576235294342041,
+          0.019783545285463333,
+          -0.0021772384643554688,
+          -0.03668704256415367
+        ],
+        [
+          0.8529584407806396,
+          0.0481606051325798,
+          -0.0037163682281970978,
+          -0.10499999672174454
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_source_sha256": "7d2ec081a1b48d95697ecbf02fc2faefba18dab135fd2dcbbbbe863a7870f1d8"
+    },
+    "1 fusion/10443429_726142800768120_4445235902656386010_n.jpg": {
+      "monochrome": true,
+      "note": "Visually identified sepia monochrome. Tint retained; no colour balancing, warming or saturation changes.",
+      "reference_source_sha256": "511a50ef33feb44f0aeb28aceab174d623d63861c33a53bb22c2fdced6205fc0"
+    },
+    "1 fusion/10801579_726142620768138_1072490641914125156_n.jpg": {
+      "saturation": 0.89,
+      "note": "Severe pre-existing cyan/green split cast and blocked corners. Partial correction only; cannot recover channel-clipped detail or undo the original vignette. Measured neutral references now reduce shadow/highlight colour bias separately; residual spatial casts remain flagged.",
+      "wb_disabled": true,
+      "neutral_reference_regions": [
+        [
+          0.245,
+          0.265,
+          0.3,
+          0.34
+        ],
+        [
+          0.06,
+          0.13,
+          0.14,
+          0.24
+        ],
+        [
+          0.58,
+          0.1,
+          0.71,
+          0.22
+        ]
+      ],
+      "neutral_chroma_curve": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.11878039687871933,
+          -0.09502431750297546,
+          0.021054118871688843,
+          0.07125019282102585
+        ],
+        [
+          0.5286023616790771,
+          -0.10499999672174454,
+          0.028987310826778412,
+          0.02203982323408127
+        ],
+        [
+          0.9592587947845459,
+          0.02318120002746582,
+          0.0012204170925542712,
+          -0.08034820854663849
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_source_sha256": "d343fbe5b5e46afef44de97601b8d2adc55a31484c2e90b92201a5443cf98db7"
+    },
+    "1 fusion/11108945_788396241209442_1452958263904421062_n.jpg": {
+      "note": "Neutral monochrome: tonal processing only. Already clipped highlights remain unrecoverable.",
+      "reference_source_sha256": "db4cccac4e72efd8e248ad7441c4279554594876583eecf625ec693a45daf4f8"
+    },
+    "1 fusion/11745313_831548436894222_4873106112784088792_n.jpg": {
+      "note": "Outdoor sunlight and shade. Keep natural light contrast; no vignette added or removed. Measured neutral references now reduce shadow/highlight colour bias separately; residual spatial casts remain flagged.",
+      "wb_disabled": true,
+      "neutral_reference_regions": [
+        [
+          0.045,
+          0.45,
+          0.14,
+          0.58
+        ],
+        [
+          0.8,
+          0.21,
+          0.88,
+          0.29
+        ]
+      ],
+      "neutral_chroma_curve": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.10775411874055862,
+          0.017095354851335287,
+          -0.015119912568479776,
+          0.09943615645170212
+        ],
+        [
+          0.48,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_source_sha256": "e8991d89746e6180d6190f7aa38a47e173df123925c3d0dc2f2cbec00b86a449"
+    },
+    "1 fusion/12924457_1576655389291468_3729305167830813425_n.jpg": {
+      "note": "Mixed cool shadows and magenta skin from an earlier edit. Gentle global correction; local cast differences need manual attention. Measured neutral references now reduce shadow/highlight colour bias separately; residual spatial casts remain flagged.",
+      "wb_disabled": true,
+      "neutral_reference_regions": [
+        [
+          0.72,
+          0.83,
+          0.79,
+          0.9
+        ],
+        [
+          0.8,
+          0.14,
+          0.95,
+          0.28
+        ],
+        [
+          0.835,
+          0.635,
+          0.92,
+          0.69
+        ]
+      ],
+      "neutral_chroma_curve": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.09877882152795792,
+          0.0747024342417717,
+          -0.03196423500776291,
+          0.0966632217168808
+        ],
+        [
+          0.6408227682113647,
+          -0.06089348718523979,
+          0.011263370513916016,
+          0.06773395836353302
+        ],
+        [
+          0.8606494665145874,
+          -0.0642058402299881,
+          0.02050003968179226,
+          -0.01400976162403822
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_source_sha256": "0d906a276143822b8a31b4041249bf071018eea24a1335c50a324fd6dd8f5992"
+    },
+    "1 fusion/giulia-muscleup.jpg": {
+      "wb_disabled": true,
+      "exposure_ev": 0.1,
+      "note": "Only 319 ? 400 pixels. No upscaling or sharpening; original detail and skin texture retained.",
+      "reference_source_sha256": "c88b0e1679a06f1a35619749a3a14e05e4720aa54554cb65c6ac13ab20822361"
+    },
+    "2 mcleod/11111.jpg": {
+      "wb_gains": [
+        1,
+        0.97,
+        1.04
+      ],
+      "note": "Small correction of green/yellow spill. Retain real surroundings and texture in bright skin.",
+      "reference_source_sha256": "a4022699da5aa9551dc640ed69a126dfa5355938876ec11af7a20d513cb1503e"
+    },
+    "2 mcleod/annina-chinup.jpg": {
+      "wb_disabled": true,
+      "note": "Large bright background deliberately retained. No attempt to force the whole-frame histogram toward mid-grey.",
+      "reference_source_sha256": "768274e76cf930eb98c427a9bb18a118c059b4ad6dd9115ed2b78e1930e83b8e"
+    },
+    "2 mcleod/group-horse.jpg": {
+      "note": "Mild correction of wall/lighting magenta. Keep the group's individual skin tones and coloured clothes.",
+      "reference_source_sha256": "11d8cf6660ebceaddeb3aa7c2236e139458a9985003f43ed5290fae0c8dcf78c"
+    },
+    "2 mcleod/holly-oahs-4k.jpg": {
+      "note": "Light refinement of the raised black point; cool studio character is retained.",
+      "reference_source_sha256": "df619097f2a342904128b981a73a42af531adbd8ef2d792366028903548698c3"
+    },
+    "2 mcleod/jo-crawl.jpg": {
+      "monochrome": true,
+      "note": "Visually identified tinted monochrome. Preserve cool tint; only luminance and tonal detail are refined.",
+      "reference_source_sha256": "b622bd568c8b23eae931820cc114670a0c8616ac2085bdff6b6dbbfe991c9848"
+    },
+    "3 grafton/20230318_122431.jpg": {
+      "note": "Small neutral-balance correction and shadow refinement. Clipped ceiling-light detail cannot be recovered.",
+      "reference_source_sha256": "4a2a0ada2579568b07503b2d81ad800bc507e15803537b1a24383c2e559343b6"
+    },
+    "3 grafton/20240429_170424.jpg": {
+      "note": "Full 9248 ? 4164 master. Restrained luma sharpening only; no change to proportions or scene geometry.",
+      "reference_source_sha256": "9a7546b57aca0ba4f5cd361f0baa0e7916d7b29ea1753d1f10c44657072a078f"
+    },
+    "dave_10-2017.jpg": {
+      "wb_disabled": true,
+      "note": "Already balanced portrait. Preserve skin colour, refine tonal separation and keep logo and background intact.",
+      "reference_source_sha256": "b3936f5826b12ce6b3608de21128aae3ca0924c162192e6bdd2f3f389a2d69c2"
+    },
+    "1 fusion/11150753_799468190102247_3598761352187438111_n.jpg": {
+      "wb_gains": [
+        1.013296365737915,
+        0.9940209984779358,
+        1.0200746059417725
+      ],
+      "reference_source_sha256": "ec5a22c05fbfa19f0d85ce9448c1bb6bf631fe71a8e9db8645802e1610dd7fb6",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "1 fusion/12669493_914248048624260_5024640093406137050_n.jpg": {
+      "wb_gains": [
+        0.9985430836677551,
+        0.9985430836677551,
+        1.018721580505371
+      ],
+      "reference_source_sha256": "61f5081ca72adc9ba1f67461e582fbb8d29f59080f4f6fde69c7c3eb76f3c9b5",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "2 mcleod/66023057_2137023863254615_2146437952312442880_n.jpg": {
+      "wb_gains": [
+        1.0056747198104858,
+        0.9985954165458679,
+        0.9972039461135864
+      ],
+      "reference_source_sha256": "6dffb85afd8c4fbdd27be0351b348ef1daf210855b7777c40a2f5f902febb650",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "3 grafton/120634884_2494724447484553_5785134017462239135_n.jpg": {
+      "wb_gains": [
+        0.9997797012329102,
+        0.9997797012329102,
+        1.0028313398361206
+      ],
+      "reference_source_sha256": "680eabcf9baffd2ced3345f7a0a26d33124fba23c5456c15db1f054e19096553",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "3 grafton/132588361_2559893120967685_199831189813110402_n.jpg": {
+      "wb_gains": [
+        1.001369833946228,
+        0.9998976588249207,
+        0.996979832649231
+      ],
+      "reference_source_sha256": "e3e9554c448adf87a0ec468f4298038b75c9cd409c5723e05cda55fa6e3c4971",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "3 grafton/185236347_2651201228503540_494622682707278117_n.jpg": {
+      "wb_gains": [
+        0.9998951554298401,
+        0.9998951554298401,
+        1.001347303390503
+      ],
+      "reference_source_sha256": "edea7226560fdaeaefef57b0b971ef2571adbe47de8cfe62fbc84f274bd1f078",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "3 grafton/66023057_2137023863254615_2146437952312442880_n.jpg": {
+      "wb_gains": [
+        1.0056747198104858,
+        0.9985954165458679,
+        0.9972039461135864
+      ],
+      "reference_source_sha256": "6dffb85afd8c4fbdd27be0351b348ef1daf210855b7777c40a2f5f902febb650",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "3 grafton/84430479_2395257224097943_6078167881130967040_n (1).jpg": {
+      "wb_gains": [
+        1.0023982524871826,
+        0.9990450143814087,
+        1.0023982524871826
+      ],
+      "reference_source_sha256": "563a03b5087c7a086859d09a768aef1c8d5a22319a229ae3f6698a7afae9e794",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    },
+    "3 grafton/PSX_20220916_181537.jpg": {
+      "wb_gains": [
+        0.9987525343894958,
+        1.000203013420105,
+        1.0016621351242065
+      ],
+      "reference_source_sha256": "f13016f591e93fcc66a93a4de4e866bff5b4ed004b77459936ac73465539ce96",
+      "note": "Final visual QA: near-neutral bright wall reference used; midtone flooring/colour spill excluded from white-balance evidence."
+    }
+  },
+  "selection": [
+    {
+      "id": "003",
+      "reason": "Early gym action: faded, warm highlights and cool shadows from a baked-in vintage edit."
+    },
+    {
+      "id": "007",
+      "reason": "Sepia monochrome: preserve the existing tint and refine luminance separately."
+    },
+    {
+      "id": "009",
+      "reason": "Strong green/cyan legacy filter, extreme contrast and pre-existing channel clipping."
+    },
+    {
+      "id": "018",
+      "reason": "Neutral black-and-white: retain neutral monochrome, open lower tones and soften highlights."
+    },
+    {
+      "id": "030",
+      "reason": "Outdoor resistance sprint: sunlight, purple shadows, saturated clothing and dark skin detail."
+    },
+    {
+      "id": "047",
+      "reason": "Indoor partner movement: mixed cool/magenta colour, haze and uneven lighting."
+    },
+    {
+      "id": "053",
+      "reason": "Very low-resolution portrait/action: dim gym light, warm skin and limited detail."
+    },
+    {
+      "id": "055",
+      "reason": "Close portrait of an older athlete: bright skin and green/yellow surroundings."
+    },
+    {
+      "id": "067",
+      "reason": "High-resolution studio action against a large bright neutral background."
+    },
+    {
+      "id": "077",
+      "reason": "Group portrait/action with varied skin tones, pastel wall and magenta bias."
+    },
+    {
+      "id": "088",
+      "reason": "High-resolution handbalance: cool muted colour and a lifted black point."
+    },
+    {
+      "id": "096",
+      "reason": "Cool-tinted monochrome: retain its subtle tint and refine only tonal balance."
+    },
+    {
+      "id": "158",
+      "reason": "Recent indoor group photograph: mixed light, deeper shadows and clipped ceiling lights."
+    },
+    {
+      "id": "166",
+      "reason": "38-megapixel recent strength panorama: neutral walls, dark equipment and fine detail."
+    },
+    {
+      "id": "243",
+      "reason": "Brand portrait: skin colour, neutral wall, dark clothing and mixed indoor light."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+[
+  [
+    {"photo": "approach-rope-row", "ratio": 1.32, "focus": [45, 50]},
+    {"photo": "smv-158", "ratio": 1.84},
+    {"photo": "approach-strength", "ratio": 1.68, "focus": [41, 50]},
+    {"photo": "smv-107", "ratio": 1.08, "focus": [50, 30]},
+    {"photo": "smv-443", "ratio": 1.34},
+    {"photo": "smv-077", "ratio": 1.45},
+    {"photo": "smv-435", "ratio": 1.04},
+    {"photo": "smv-178", "ratio": 1.45},
+    {"photo": "smv-051", "ratio": 0.98},
+    {"photo": "smv-091", "ratio": 1.32},
+    {"photo": "smv-217", "ratio": 1.56},
+    {"photo": "smv-198", "ratio": 1.03, "focus": [46, 50]},
+    {"photo": "smv-064", "ratio": 1.05, "focus": [50, 78]}
+  ],
+  [
+    {"photo": "approach-movement", "ratio": 1.52, "focus": [42, 32]},
+    {"photo": "approach-coaching", "ratio": 1.04, "focus": [46, 50]},
+    {"photo": "smv-285", "ratio": 1.5},
+    {"photo": "smv-074", "ratio": 1.5},
+    {"photo": "smv-188", "ratio": 1.12, "focus": [41, 50]},
+    {"photo": "smv-253", "ratio": 1.64},
+    {"photo": "smv-096", "ratio": 1.35, "focus": [66, 50]},
+    {"photo": "smv-204", "ratio": 1.25},
+    {"photo": "smv-094", "ratio": 1.8},
+    {"photo": "smv-386", "ratio": 1.04},
+    {"photo": "smv-129", "ratio": 0.9, "focus": [54, 50]},
+    {"photo": "smv-269", "ratio": 1.06, "focus": [50, 25]}
+  ]
+]

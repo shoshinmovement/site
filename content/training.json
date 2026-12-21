@@ -1,0 +1,74 @@
+[
+  {
+    "id": "strength",
+    "label": "Strength & Fitness",
+    "alt": "A woman finishing a barbell deadlift beside a man performing a back squat",
+    "copy": "Get stronger, build muscle and improve fitness",
+    "src": "assets/images/archive/grafton-st/smv-260.webp",
+    "responsiveWidths": [
+      1080
+    ],
+    "width": 1920,
+    "height": 1227,
+    "anchor": "strength-training"
+  },
+  {
+    "id": "gymnastics",
+    "label": "Gymnastics & Calisthenics",
+    "alt": "A member holding a wide-leg L-sit on gymnastics rings",
+    "copy": "Develop bodyweight strength and control",
+    "src": "assets/images/archive/grafton-st/smv-229.webp",
+    "responsiveWidths": [
+      1080
+    ],
+    "width": 1920,
+    "height": 1421,
+    "anchor": "calisthenics"
+  },
+  {
+    "id": "handstands",
+    "label": "Handstands & Handbalancing",
+    "alt": "Four members practising handstands side by side along the studio wall",
+    "copy": "Learn to balance on your hands",
+    "src": "assets/images/archive/grafton-st/smv-194.webp",
+    "width": 960,
+    "height": 829,
+    "anchor": "handstands-and-handbalancing"
+  },
+  {
+    "id": "mobility",
+    "label": "Mobility & Flexibility",
+    "alt": "Giulia smiling as she holds the middle splits at the McLeod Street studio",
+    "copy": "Move more freely and improve your range of motion",
+    "src": "assets/images/archive/mcleod-st/smv-074.webp",
+    "responsiveWidths": [
+      1080
+    ],
+    "width": 1500,
+    "height": 1000,
+    "anchor": "mobility-and-flexibility"
+  },
+  {
+    "id": "movement",
+    "label": "Movement & Coordination",
+    "alt": "Four members balancing on a narrow rail at different squat depths",
+    "copy": "Improve balance, coordination and body awareness",
+    "src": "assets/images/archive/grafton-st/smv-117.webp",
+    "responsiveWidths": [
+      1080
+    ],
+    "width": 1920,
+    "height": 1060,
+    "anchor": "movement-coaching"
+  },
+  {
+    "id": "prehab",
+    "label": "Joint Strength & Prehab",
+    "alt": "A man kneeling with his fingers pointing back towards his knees to stretch his wrists",
+    "copy": "Build joint strength and stability through controlled movement",
+    "src": "assets/images/archive/grafton-st/smv-216.webp",
+    "width": 1080,
+    "height": 1080,
+    "anchor": "prehab-and-joint-strength"
+  }
+]

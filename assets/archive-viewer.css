@@ -1,0 +1,74 @@
+/* The image has a stable stage even as its aspect ratio changes. The
+   adjacent controls always stay within thumb reach, including landscape. */
+@media screen {
+  .lightbox[open] {
+    --edge: clamp(12px, 2vw, 24px);
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto 44px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title title count close"
+      "image image image image"
+      "prev  rail  rail  next";
+    gap: clamp(8px, 1.3vw, 16px);
+    align-items: center;
+    width: calc(100% - 24px);
+    height: min(94dvh, 980px, 95vw + 140px);
+    padding: 12px var(--edge) 16px;
+    margin: auto;
+    color: var(--white);
+    background: linear-gradient(125deg, #1c2329, #101418 72%);
+    border-color: #ffffff29;
+  }
+  .lightbox::backdrop { background: rgb(10 13 16 / 89%); }
+  .lightbox-header, .lightbox-footer { display: contents; }
+  #lightbox-title { grid-area: title; }
+  #lightbox-count {
+    grid-area: count; color: #d1d8df; white-space: nowrap;
+  }
+  .lightbox-close { grid-area: close; }
+  .lightbox-prev { grid-area: prev; }
+  .lightbox-next { grid-area: next; }
+  .lightbox button {
+    width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+    border-radius: 50%; background: #ffffff10; color: var(--white);
+  }
+  .lightbox button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .lightbox button:disabled { opacity: .34; }
+  .lightbox button svg { display: block; width: 21px; height: 21px; }
+  .lightbox .lightbox-close span { color: inherit; }
+  .lightbox figure { grid-area: image; height: 100%; min-height: 0; min-width: 0; margin: 0; }
+  .lightbox #lightbox-image {
+    width: 100%; height: 100%; max-height: none; min-height: 0; object-fit: contain;
+    user-select: none; cursor: grab;
+  }
+  .lightbox #lightbox-image:active { cursor: grabbing; }
+  .lightbox-strip {
+    grid-area: rail; position: relative; display: flex; gap: 6px;
+    min-width: 0; justify-content: safe center; padding: 4px;
+    overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .lightbox-strip::-webkit-scrollbar { display: none; }
+  .lightbox-strip button {
+    display: block; flex: 1 0 44px; max-width: 72px; height: clamp(44px, 5vw, 56px);
+    padding: 2px; border: 2px solid transparent; border-radius: 9px;
+    background: transparent; opacity: .65;
+  }
+  .lightbox-strip button img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+  .lightbox-strip button[aria-current] { border-color: var(--blue); opacity: 1; }
+  .lightbox-strip button:focus-visible { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .lightbox button:hover:not(:disabled) { color: var(--blue); background: #ffffff1c; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox-strip button { transition: var(--control-transition), opacity var(--respond); }
+  }
+  @media (max-height: 500px), (max-width: 600px) {
+    .lightbox[open] { gap: 8px; padding-block: 6px 8px; }
+    .lightbox-strip { gap: 3px; }
+  }
+  @media (forced-colors: active) {
+    .lightbox-strip button[aria-current] { border-color: Highlight; }
+    .lightbox-strip button { opacity: 1; }
+  }
+}

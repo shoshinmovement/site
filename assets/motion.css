@@ -1,0 +1,267 @@
+/* Shared interaction language. All content is visible in its resting state. */
+:root {
+  --spring: cubic-bezier(.2,.96,.28,1.22);
+  --press: 110ms;
+  --respond: 190ms;
+  --settle: 320ms;
+  /* The shared-element helpers read these two durations in milliseconds. */
+  --morph-in: 420ms;
+  --morph-out: 260ms;
+  --reveal: 560ms;
+  --ease-out: cubic-bezier(.22,.8,.24,1);
+  --ease-glide: cubic-bezier(.4,0,.16,1);
+  --control-transition: color var(--respond), background-color var(--respond),
+    border-color var(--respond), box-shadow var(--respond), transform var(--respond) var(--ease-out);
+}
+
+@media screen {
+  html { scrollbar-gutter: stable; }
+  .menu-toggle { transition: var(--control-transition); }
+  .menu-toggle span::before, .menu-toggle span::after { transition: transform var(--respond) var(--ease-out); }
+  .site-header .brand-logo { transform-origin: left; transition: transform var(--settle) var(--ease-out); }
+  .main-nav a { position: relative; transition: var(--control-transition); }
+  .main-nav a[aria-current] { box-shadow: none; }
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 0;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--settle) var(--ease-out);
+  }
+  .main-nav a[aria-current]::after { transform: scaleX(1); }
+  .enquiry-close span, .lightbox-close span {
+    transition: transform var(--settle) var(--ease-out);
+  }
+  @media (min-width:1051px) {
+    .site-header.compact .brand-logo { transform: scale(.95); }
+    .main-nav a:not([aria-current]):hover::after { transform: scaleX(1); background: var(--blue); }
+  }
+  @media (max-width:1050px) {
+    .site-header:has(.menu-toggle:not([hidden])) .main-nav {
+      transform-origin: top right;
+      transition: opacity var(--respond), transform var(--respond) var(--ease-out), display var(--respond) allow-discrete;
+    }
+    .site-header:has(.menu-toggle:not([hidden])) .main-nav:not(.is-open) {
+      opacity: 0; transform: translateY(-6px) scale(.99); pointer-events: none;
+    }
+    .main-nav a::after { display: none; }
+    @starting-style {
+      .site-header .main-nav.is-open { opacity: 0; transform: translateY(-6px) scale(.99); }
+    }
+  }
+
+  /* Light catches the top edge of the coaching band and the closing statement. */
+  .home-page .coaching-band, .home-page .brand-conversion {
+    background-image: radial-gradient(ellipse at 13% 0%, #ffffff09, transparent 63%),
+      linear-gradient(115deg, transparent 38%, #0003);
+  }
+  .home-page .brand-conversion { background-color: #1c1e20; }
+  .button, .text-link, .collection-more, .lightbox button,
+  .review-controls button, .enquiry-close, .practical-faq summary,
+  .contact-field input, .enquiry-dialog textarea {
+    transition: var(--control-transition);
+  }
+  .button { transition: var(--control-transition), background-size var(--respond) var(--ease-out); }
+  :is(.button,.text-link,.chapter-next) > span[aria-hidden], .review-controls svg {
+    display: inline-block;
+    transition: transform var(--respond) var(--ease-out);
+  }
+  .enquiry-back { --nudge: -3px; }
+  .hero-stage .primary-actions .button { --nudge: 0; --drop: 2px; }
+  .hero-stage .text-link, .training-offer .text-link, .conversion-action .button { --drop: -2px; }
+  :is(.button,.text-link,.chapter-next):focus-visible > span[aria-hidden] {
+    transform: translate(var(--nudge,3px),var(--drop,0));
+  }
+  :is(.hero-stage,.coaching-band,.brand-conversion,.site-footer) :focus-visible {
+    outline-color: var(--blue);
+  }
+  .text-link:hover { border-color: currentColor; }
+
+  /* The gallery control and training explorer share the same expand arrows. */
+  .collection-more::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: var(--blue-ink);
+    mask: url('expand.svg') center / contain no-repeat;
+  }
+  .collection-more:is(:hover,:focus-visible)::before { background: var(--blue); }
+  .discipline-open::before,
+  .discipline-open::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    pointer-events: none;
+    border-radius: 50%;
+    transition: transform var(--settle) var(--ease-out), background-color var(--respond);
+  }
+  .discipline-open::before {
+    z-index: 2;
+    background-color: var(--white);
+    mask: url('expand.svg') center / 22px no-repeat;
+  }
+  .discipline-open::after {
+    z-index: 1;
+    background-color: var(--surface-contrast);
+  }
+  @media (max-width:600px) {
+    .discipline-open::before,
+    .discipline-open::after {
+      width: 34px; height: 34px; top: 8px; right: 8px;
+    }
+    .discipline-open::before { mask-size: 19px; }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .discipline-open:hover::before { transform: scale(1.2); }
+    .discipline-open:hover::after { transform: scale(1.08); }
+  }
+  @media (forced-colors:active) {
+    .discipline-open::before { forced-color-adjust: none; background: ButtonText; }
+    .discipline-open::after { forced-color-adjust: none; background: ButtonFace; border: 1px solid ButtonText; }
+  }
+  .lightbox figure { touch-action: pan-y pinch-zoom; }
+  .lightbox, .enquiry-dialog { overscroll-behavior: contain; }
+  .lightbox #lightbox-image { width: 100%; height: min(65dvh,760px); }
+  @media (max-width:600px) {
+    /* Keep the controls in place as the aspect ratio changes. */
+    .lightbox #lightbox-image { height: min(60dvh, 100vw, calc(94dvh - 165px)); }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :is(.button,.text-link,.chapter-next):hover:not(:disabled) > span[aria-hidden] {
+      transform: translate(var(--nudge,3px),var(--drop,0));
+    }
+    .button:hover:not(:disabled) { box-shadow: 0 5px 15px -6px #0004; transform: translateY(-1px); }
+    .lightbox button:hover:not(:disabled), .enquiry-close:hover { background: var(--ink); color: var(--blue); }
+    .enquiry-close:hover span, .lightbox-close:hover span { transform: rotate(12deg); }
+    .review-prev:hover:enabled svg { transform: translateX(-2px); }
+    .review-next:hover:enabled svg { transform: translateX(2px); }
+    .practical-faq summary:hover > span, .practical-faq summary:focus-visible > span { background: var(--ink); color: white; }
+  }
+  :is(.button,.text-link,.review-controls button,.lightbox button,.enquiry-close,.collection-more):active:not(:disabled) {
+    transition-duration: var(--press);
+    transform: scale(.975);
+    box-shadow: none;
+  }
+  @media (forced-colors:active) {
+    .main-nav a[aria-current] { text-decoration: underline; }
+    .enquiry-dialog :is(.contact-field input,textarea):focus { outline-color: Highlight; }
+  }
+}
+
+.stat-window { display: block; position: relative; overflow: hidden; }
+.stat-track { display: block; }
+.stat-track [aria-hidden] { position: absolute; bottom: 100%; inset-inline: 0; white-space: pre; }
+
+/* Dialogs stay in the native top layer, with a reversible backdrop. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  dialog[open]::backdrop { transition: opacity var(--morph-out) var(--ease-out); }
+  dialog:is(.panel-return,.photo-closing,.is-closing)::backdrop { opacity: 0; }
+  @starting-style { dialog[open]::backdrop { opacity: 0; } }
+  .hero-offering{ animation: arrive var(--reveal) 70ms var(--ease-out) backwards; }
+
+  /* Keep copy still. Give the discipline images a diagonal reveal that
+     follows their clipped corner, leaving the expand controls available. */
+  .discipline-media.entered img { animation: cut-frame var(--reveal) var(--ease-out) backwards; }
+  .discipline-card:nth-child(3n + 2) .discipline-media.entered img { animation-delay: 46ms; }
+  .discipline-card:nth-child(3n) .discipline-media.entered img { animation-delay: 92ms; }
+  .discipline-card:focus-within .discipline-media.entered img { animation: none; }
+
+  .coach-feature figure.entered img { animation: portrait-settle .85s var(--ease-out); transform-origin: 50% 34%; }
+  .review-mark.entered path { transform-box: fill-box; transform-origin: 45% 90%; animation: punctuation var(--settle) var(--spring) backwards; }
+  .review-mark.entered path + path { animation-delay: 90ms; }
+  .venue-video-frame.entered .venue-logo-overlay { animation: venue-focus .72s var(--ease-out); }
+  .coaching-ratio.entered span {
+    animation: arrive var(--settle) 75ms var(--ease-out) backwards;
+  }
+  .stat-track { animation: roll var(--reveal) var(--ease-out); }
+  .enquiry-dialog[open] [data-enquiry-step]:not([hidden]) { animation: change-step var(--settle) var(--ease-out); }
+  form[data-direction="back"] { --step-offset: -5%; }
+  .enquiry-dialog [aria-busy] button[type="submit"]::after { animation: send .8s linear infinite; }
+  .enquiry-dialog .field-error, .enquiry-status:not(:empty), #injury-guidance:not([hidden]) {
+    animation: arrive var(--respond) var(--ease-out);
+  }
+  .practical-faq summary > span::after { transition: transform var(--settle) var(--ease-out); }
+  .practical-faq details[open] > p { animation: arrive var(--settle) var(--ease-out); }
+  @supports (interpolate-size: allow-keywords) {
+    .practical-faq details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size var(--respond) var(--ease-glide), content-visibility var(--respond) allow-discrete;
+    }
+    .practical-faq details[open]::details-content { block-size: auto; }
+  }
+}
+
+@keyframes cut-frame {
+  from { clip-path: polygon(0 0, 90% 0, 70% 100%, 0 100%); opacity: .52; }
+  to { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes portrait-settle { from { transform: scale(1.048); opacity: .84; } }
+@keyframes punctuation { from { opacity: .3; transform: scale(.72) rotate(-6deg); } }
+@keyframes venue-focus { from { opacity: .2; transform: scale(.94); } }
+@keyframes arrive { from { opacity: .66; transform: translateY(9px); } }
+@keyframes mark { from { opacity: .55; transform: translateX(-12px); } }
+@keyframes roll { from { transform: translateY(300%); } }
+@keyframes change-step { from { opacity: .5; transform: translateX(var(--step-offset,5%)); } }
+@keyframes send { to { transform: rotate(1turn); } }
+
+/* The header stays registered across documents. Browsers without native
+   navigation transitions use the ordinary links with no routing script. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.page-ready { scroll-behavior: smooth; }
+  /* Only group the bar while taking snapshots. A permanently named
+     ancestor would isolate its glass from the photos underneath. */
+  :root:active-view-transition .site-header { view-transition-name: navigation; --glass: #fff; }
+  ::view-transition-group(navigation) { z-index: 1; animation-duration: var(--settle); animation-timing-function: var(--ease-out); }
+  ::view-transition-old(navigation), ::view-transition-new(navigation) { animation-duration: var(--respond); }
+  ::view-transition-group(root) { animation-duration: var(--settle); }
+  ::view-transition-old(root) { animation: page-out var(--settle) var(--ease-glide) both; }
+  ::view-transition-new(root) { animation: page-in var(--settle) var(--ease-out) both; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+}
+@keyframes page-out { to { opacity: .65; } }
+@keyframes page-in {
+  from { clip-path: polygon(0 0, 24% 0, 0 100%, 0 100%); opacity: .68; }
+  to { clip-path: polygon(0 0, 124% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+
+/* Interactions never move the hit area of a link or icon-only control. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(.primary-actions,.conversion-action) a.button > [aria-hidden] {
+    translate: var(--pull-x, 0) var(--pull-y, 0);
+    transition: translate var(--settle) var(--spring), transform var(--settle) var(--ease-out);
+  }
+  :is(.primary-actions,.conversion-action) a.button:hover > [aria-hidden] {
+    transition-duration: var(--respond);
+  }
+  .header-actions .button-dark { --drop: -2px; }
+  .site-footer a, main p a:not(.button), .practical-faq details {
+    transition: color var(--respond), border-color var(--respond), text-decoration-color var(--respond);
+  }
+  .hero-reviews > span:last-child { transition: transform var(--settle) var(--spring); }
+  .hero-reviews:is(:hover,:focus-visible) > span:last-child { transform: translateY(3px); }
+  .menu-toggle:active, .hero-reviews:active { transform: scale(.97); transition-duration: var(--press); }
+  .discipline-open:active::before {
+    transform: scale(.9);
+    transition-duration: var(--press);
+  }
+  .discipline-open:focus-visible::after { background-color: var(--blue-ink); }
+  .practical-faq summary > span { transition: var(--control-transition); }
+  .practical-faq summary:active > span { transform: scale(.9); transition-duration: var(--press); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .button:hover, .button:active, .text-link:active, .site-header.compact .brand-logo,
+  .review-controls button:active, .enquiry-close:active, .lightbox button:active, .collection-more:active,
+  .review-controls button:hover svg, .lightbox button:hover span,
+  .enquiry-close:hover span, :is(.button,.text-link,.chapter-next) > span[aria-hidden] {
+    transform: none !important;
+  }
+}

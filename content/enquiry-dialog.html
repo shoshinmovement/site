@@ -1,0 +1,105 @@
+<dialog class="enquiry-dialog" aria-label="Training enquiry">
+  <div class="enquiry-shell">
+    <div class="enquiry-scene" aria-hidden="true">
+      <div class="journey-frame">
+        <img src="assets/images/archive/fusion/smv-406.webp" srcset="assets/images/archive/fusion/smv-406-thumb.webp 640w, assets/images/archive/fusion/smv-406.webp 1080w" sizes="min(724px, calc(100vh - 48px))" width="1080" height="1080" alt="" loading="lazy" decoding="async">
+        <p>Stronger<br>More flexible<br><span>More capable</span></p>
+      </div>
+      <div class="journey-frame">
+        <img src="assets/images/archive/grafton-st/smv-223.webp" srcset="assets/images/archive/grafton-st/smv-223-1080.webp 1080w, assets/images/archive/grafton-st/smv-223.webp 1920w" sizes="(max-height: 600px) 1080px, 1480px" width="1920" height="933" alt="" loading="lazy" decoding="async">
+        <p>Find your<br><span>way to train</span></p>
+      </div>
+      <div class="journey-frame">
+        <img src="assets/images/coaching/dave-img-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+        <p><small>Your coach</small>Dave D’Amore</p>
+      </div>
+      <img class="journey-wordmark" src="assets/images/sm-logo-white-768.webp" width="768" height="103" loading="lazy" decoding="async" alt="">
+    </div>
+    <div class="enquiry-content">
+      <div class="enquiry-header">
+        <img src="assets/images/sm-logo-black-768.webp" width="768" height="103" loading="lazy" decoding="async" alt="Shoshin Movement">
+        <button class="enquiry-close" type="button" aria-label="Close training enquiry">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="{{ACCESS_KEY}}">
+        <input type="hidden" name="subject" value="{{SUBJECT}}">
+        <input type="hidden" name="from_name" value="{{FROM_NAME}}">
+        <input type="checkbox" name="botcheck" tabindex="-1" hidden aria-hidden="true">
+        <ol class="enquiry-progress" role="list" aria-label="Enquiry steps" hidden>
+          <li data-step-indicator><span>01</span> Your goals</li>
+          <li data-step-indicator><span>02</span> Your coaching</li>
+          <li data-step-indicator><span>03</span> Let’s connect</li>
+        </ol>
+        <div class="enquiry-scroll">
+          <fieldset data-enquiry-step>
+            <legend tabindex="-1" autofocus><span class="step-context">Step 1 of 3. </span>What would you like to work on?</legend>
+            <div class="goal-hint"><p>Choose as many as you like.</p><span data-count aria-live="polite" aria-atomic="true"></span></div>
+            <div class="goal-tiles">
+              {{TILES}}
+            </div>
+            <div class="goal-extras">
+              {{EXTRAS}}
+            </div>
+            <p class="enquiry-help" id="injury-guidance" hidden>Dave can adapt your training to guidance from your treating practitioner. Please leave out medical details.</p>
+          </fieldset>
+          <fieldset data-enquiry-step>
+            <legend tabindex="-1"><span class="step-context">Step 2 of 3. </span>How would you like to train?</legend>
+            <p class="enquiry-help">Every option includes a personalised program and training app access.</p>
+            <div class="format-options">
+              <label class="journey-choice"><input type="radio" name="format" value="Semi-Private Training">
+                <span>{{SEMI_MAP}}<span><strong>Semi-Private Training</strong>One coach. Up to three clients.</span><i aria-hidden="true"></i></span>
+              </label>
+              <label class="journey-choice"><input type="radio" name="format" value="Private Training">
+                <span>{{PRIVATE_MAP}}<span><strong>Private Training</strong>One coach. One client.</span><i aria-hidden="true"></i></span>
+              </label>
+              <label class="journey-choice"><input type="radio" name="format" value="Custom Program Design">
+                <span>{{SOLO_MAP}}<span><strong>Custom Program Design</strong>Train on your own schedule.</span><i aria-hidden="true"></i></span>
+              </label>
+              <label class="journey-choice"><input type="radio" name="format" value="A combination of coaching and independent training">
+                <span><svg class="ratio-map" viewBox="0 0 116 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path pathLength="1" stroke="var(--blue)" d="M25 48 58 22l33 26-33 26Z"/><circle cx="25" cy="48" r="7"/><circle class="coach-dot" cx="58" cy="22" r="7"/><circle cx="91" cy="48" r="7"/><circle class="coach-dot" cx="58" cy="74" r="7"/></svg><span><strong>A combination of coaching and independent training</strong></span><i aria-hidden="true"></i></span>
+              </label>
+              <label class="journey-choice"><input type="radio" name="format" value="Not sure yet" checked>
+                <span><svg class="ratio-map" viewBox="0 0 116 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path pathLength="1" d="M54 57h-8l-15 11V57h-3q-9 0-9-9V25q0-9 9-9h39q9 0 9 9v12"/><path pathLength="1" stroke="var(--blue)" d="M64 37h26q8 0 8 8v19q0 8-8 8h-2v10L75 72H64q-8 0-8-8V45q0-8 8-8Z"/></svg><span><strong>I’m not sure yet</strong>Discuss the options with Dave.</span><i aria-hidden="true"></i></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset data-enquiry-step>
+            <legend tabindex="-1"><span class="step-context">Step 3 of 3. </span>Let’s get to know you</legend>
+            <div class="enquiry-review">
+              <button type="button" data-edit="0"><span>Goals</span><strong></strong><span>Edit</span></button>
+              <button type="button" data-edit="1"><span>Coaching</span><strong></strong><span>Edit</span></button>
+            </div>
+            <div class="contact-fields">
+              <div class="contact-field contact-field-name"><label for="enquiry-name">Your name</label><input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+              <div class="contact-field"><label for="enquiry-email">Email address</label><input id="enquiry-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" autocapitalize="none" spellcheck="false" required></div>
+              <div class="contact-field"><label for="enquiry-phone">Phone number</label><input id="enquiry-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" pattern=".*[0-9].*" required></div>
+              <div class="contact-field contact-field-availability"><label for="enquiry-availability">Availability <span>Optional</span></label><textarea id="enquiry-availability" name="availability" rows="1" placeholder="e.g. After 5 pm" maxlength="500"></textarea></div>
+              <div class="contact-field contact-field-message"><label for="enquiry-message">Message <span>Optional</span></label><textarea id="enquiry-message" name="message" rows="2" placeholder="Any questions about training?" maxlength="1200"></textarea></div>
+            </div>
+          </fieldset>
+          <p class="enquiry-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+        </div>
+        <div class="enquiry-navigation">
+          <label class="journey-choice journey-unsure"><input type="checkbox" data-unsure><span><i aria-hidden="true"></i>I’m not sure yet</span></label>
+          <div class="enquiry-step-actions" data-step-actions hidden>
+            <button class="button enquiry-back" type="button" data-step-back><span aria-hidden="true">←</span> Back</button>
+            <button class="button" type="button" data-step-next>Continue <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="enquiry-submit"><button class="button" type="submit">Send enquiry <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </form>
+      <div class="enquiry-complete" hidden>
+        <svg class="sent-mark" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+          <g class="sent-symbol" transform="translate(6 1) scale(.044)" stroke-width="144">{{SYMBOL}}</g>
+          <circle pathLength="1" cx="50" cy="50" r="42"/>
+          <path pathLength="1" d="m30 51 14 14 27-30"/>
+        </svg>
+        <h2 id="enquiry-title" tabindex="-1" aria-describedby="enquiry-follow-up">Your enquiry has been sent</h2>
+        <p id="enquiry-follow-up">Thanks for getting in touch. Dave will contact you to discuss your goals, training options and next steps.</p>
+        <button type="button" class="button" data-done>Done</button>
+      </div>
+    </div>
+  </div>
+</dialog>

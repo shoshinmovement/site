@@ -1,0 +1,61 @@
+{
+  "hero": {
+    "src": "assets/images/coaching/holly-oahs-2560.webp",
+    "responsiveWidths": [
+      768,
+      1080,
+      1600
+    ],
+    "thumbnail": "assets/images/coaching/holly-oahs-1280.webp",
+    "alt": "Holly balancing on one hand with her legs in a wide straddle at Grafton Street",
+    "temporary": false,
+    "sizes": "(max-width:600px) calc(100vw - 36px), (max-width:850px) calc(100vw - 52px), min(92vw, 1440px)",
+    "galleryId": "smv-088"
+  },
+  "coach": {
+    "src": "assets/images/coaching/dave-img.webp",
+    "thumbnail": "assets/images/coaching/dave-img-640.webp",
+    "sizes": "auto, (max-width:600px) calc(100vw - 36px), (max-width:767px) calc(100vw - 52px), min(44vw, 670px)",
+    "alt": "Dave D’Amore, founder and coach at Shoshin Movement, standing outdoors",
+    "temporary": false
+  },
+  "location": {
+    "src": "assets/images/location/awake-preston.webp",
+    "alt": "Squat racks, benches and free weights on the training floor at Awake Gym + Wellness in Preston",
+    "temporary": false
+  },
+  "approach-rope-row": {
+    "src": "assets/images/archive/grafton-st/smv-092.webp",
+    "responsiveWidths": [
+      1080
+    ],
+    "thumbnail": "assets/images/archive/grafton-st/smv-092-thumb.webp",
+    "sizes": "auto, (max-width: 600px) 46vw, min(24vw, 370px)",
+    "alt": "Holly performing a rope row with her feet supported on a box",
+    "temporary": false
+  },
+  "approach-strength": {
+    "src": "assets/images/archive/grafton-st/smv-167.webp",
+    "thumbnail": "assets/images/archive/grafton-st/smv-167-thumb.webp",
+    "sizes": "auto, (max-width: 600px) 46vw, min(24vw, 370px)",
+    "alt": "Two members practising weighted lunges side by side with kettlebells",
+    "temporary": false
+  },
+  "approach-movement": {
+    "src": "assets/images/archive/grafton-st/smv-235.webp",
+    "thumbnail": "assets/images/archive/grafton-st/smv-235-thumb.webp",
+    "sizes": "auto, (max-width: 600px) 46vw, min(24vw, 370px)",
+    "alt": "Shoshin members balancing dowels on their backs during a crawling drill in Cairns",
+    "temporary": false
+  },
+  "approach-coaching": {
+    "src": "assets/images/archive/grafton-st/smv-223.webp",
+    "responsiveWidths": [
+      1080
+    ],
+    "thumbnail": "assets/images/archive/grafton-st/smv-223-thumb.webp",
+    "sizes": "(max-width:600px) 72vw, (max-width:900px) 390px, min(38vw, 530px)",
+    "alt": "A coach steadying a member’s legs during handstand practice at the former Cairns studio",
+    "temporary": false
+  }
+}

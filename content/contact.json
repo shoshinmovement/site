@@ -1,0 +1,32 @@
+{
+  "accessKey": "9ef73b44-e545-47e8-b138-565b72ddde78",
+  "subject": "Training enquiry",
+  "fromName": "Shoshin Movement website",
+  "additionalInterests": [
+    {
+      "id": "general-wellbeing",
+      "label": "Strength, fitness & wellbeing"
+    },
+    {
+      "id": "return-after-injury",
+      "label": "Returning to Training After Injury"
+    },
+    {
+      "id": "weightlifting",
+      "label": "Weightlifting Technique"
+    },
+    {
+      "id": "kettlebells",
+      "label": "Kettlebell Training"
+    },
+    {
+      "id": "program-design",
+      "label": "Program Design"
+    }
+  ],
+  "disciplineAliases": { "strength": "general-wellbeing" },
+  "firstInterestId": "general-wellbeing",
+  "excludedInterestIds": [
+    "strength"
+  ]
+}

@@ -1,0 +1,566 @@
+// Dependency-free checks. This exercises DOM behaviour in a small test harness,
+// not a rendered browser, and must not be described as visual verification.
+import { readFile, access } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const pages = new Map(await Promise.all(['index.html', 'about.html'].map(async name => [name, await readFile(path.join(root, name), 'utf8')])));
+const html = pages.get('index.html');
+const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+const stylesheets = await Promise.all(['styles.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/explorer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
+const css = stylesheets.map(sheet => sheet.source).join('\n');
+const script = await readFile(path.join(root, 'app.js'), 'utf8');
+const manifest = JSON.parse(await readFile(path.join(root, 'content/gallery.json'), 'utf8'));
+new vm.Script(script);
+for (const asset of ['signature', 'satin-surface', 'wall-light', 'contact-light', 'explorer', 'chapters', 'reviews', 'approach', 'photo-transition', 'panel-transition']) {
+  const file = 'assets/' + asset + '.js';
+  new vm.Script(await readFile(path.join(root, file), 'utf8'), {filename: file});
+}
+assert.equal((html.match(/class="discipline-open"/g) || []).length, 6, 'All six training photos have an explorer action');
+assert(html.includes('src="assets/explorer.js"') && html.includes('href="assets/reviews.css"'));
+assert(pages.get('about.html').includes('src="assets/chapters.js"'));
+const pageIDs = new Map([...pages].map(([name, source]) => [name, [...source.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])]));
+for (const [name, source] of pages) {
+  const ids = pageIDs.get(name);
+  assert(source.includes('src="assets/signature.js"') && source.includes('href="assets/signature.css"'));
+  assert(source.includes('href="assets/motion.css"'), name + ': shared motion system');
+  const header = source.split('</header>')[0];
+  const dock = header.match(/<nav class="quick-dock"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+  const prefix = name === 'index.html' ? '' : 'index.html';
+  assert.deepEqual([...dock.matchAll(/<a href="([^"]+)"/g)].map(link => link[1]),
+    [prefix + '#disciplines', prefix + '#testimonials'], name + ': dock destinations');
+  assert.equal((header.match(/\bdata-enquiry\b/g) || []).length, 1, name + ': one shared header enquiry');
+  for (const helper of ['panel-transition', 'photo-transition']) {
+    const src = 'src="assets/' + helper + '.js" defer';
+    assert(header.includes(src) && header.indexOf(src) < header.indexOf('src="app.js"'), name + ': ' + helper + ' loads before the viewers');
+  }
+  assert.equal(ids.length, new Set(ids).size, name + ': duplicate IDs');
+  assert.equal((source.match(/<h1\b/g) || []).length, 1, name + ': exactly one h1');
+  assert.match(source, /lang="en-AU"/);
+  for (const match of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const target = match[1];
+    if (/^[a-z]+:/i.test(target)) continue;
+    const [file, fragment] = target.split('#');
+    const destination = file || name;
+    if (file) await access(path.join(root, file));
+    if (fragment && destination.endsWith('.svg')) {
+      const sprite = await readFile(path.join(root, destination), 'utf8');
+      assert(sprite.includes('id="' + fragment + '"'), name + ': missing SVG symbol ' + target);
+    } else if (fragment) assert(pageIDs.get(destination)?.includes(fragment), name + ': missing destination ' + target);
+  }
+  for (const match of source.matchAll(/\bsrcset="([^"]+)"/g)) {
+    for (const candidate of match[1].split(',')) await access(path.join(root, candidate.trim().split(/\s+/)[0]));
+  }
+  for (const match of source.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) {
+    for (const id of match[1].split(' ')) assert(ids.includes(id), name + ': missing ARIA target ' + id);
+  }
+  for (const match of source.matchAll(/<img\b[^>]+>/g)) {
+    assert.match(match[0], /\balt=/);
+    if (!match[0].includes('lightbox-image')) {
+      assert.match(match[0], /\bwidth="\d+"/);
+      assert.match(match[0], /\bheight="\d+"/);
+    }
+  }
+  const socialImage = source.match(/property="og:image" content="https:\/\/www\.shmv\.com\.au\/([^"]+)"/)?.[1];
+  assert(socialImage && source.includes('property="og:image:alt"'));
+  await access(path.join(root, socialImage));
+  const canonical = source.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert(canonical && sitemap.includes('<loc>' + canonical + '</loc>'), name + ': canonical URL missing from sitemap');
+  const graph = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const page = graph.find(node => node.url === canonical && ['WebPage', 'AboutPage'].includes(node['@type']));
+  assert(page, name + ': structured page URL must match canonical');
+  for (const ref of page.mainEntity) assert(graph.some(node => node['@id'] === ref['@id']), name + ': missing main entity');
+  const services = graph.filter(node => node['@type'] === 'Service');
+  assert.equal(services.length, name === 'index.html' ? 3 : 0, name + ': coaching formats belong on the homepage');
+  if (services.length) {
+    assert.deepEqual(services.map(s => s.name), ['Semi-Private Training', 'Private Training', 'Custom Program Design']);
+    assert.deepEqual(page.mainEntity.map(s => s['@id']), services.map(s => s['@id']));
+  }
+  assert.doesNotMatch(source, /two ways(?:<br>| )to train|both coaching formats|both options include|everfit|membership|pricing|training cost|current rates|payment structures/i);
+  for (const service of services) {
+    const fragment = new URL(service.url).hash.slice(1);
+    const article = source.match(/<article\b[^>]*>[\s\S]*?<\/article>/g).find(item => item.includes('id="' + fragment + '"'));
+    assert.equal(service.url, canonical + '#' + fragment);
+    assert(article?.includes('data-format="' + service.name + '"'), name + ': service must match enquiry option at #' + fragment);
+    assert.equal(service.provider['@id'], page.publisher['@id']);
+    if (service.name === 'Custom Program Design') {
+      assert(!service.availableChannel?.serviceLocation, 'Independent programs are not venue-only');
+      continue;
+    }
+    const venue = graph.find(node => node['@id'] === service.availableChannel.serviceLocation['@id']);
+    assert(venue?.address && source.includes(venue.address.streetAddress + ', ' + venue.address.addressLocality), name + ': venue address must match visible copy');
+  }
+  assert(!source.includes('theyogaschool.com.au'));
+  assert(!source.includes('82 Grafton') && !source.includes('Cairns QLD 4870'));
+  for (const form of source.matchAll(/<form\b[^>]+>/g)) {
+    assert.match(form[0], /action="https:\/\/api\.web3forms\.com\/submit"/);
+    assert.match(form[0], /method="POST"/);
+  }
+  assert(!source.includes('davdam@') && !source.includes('0432 326'), 'Resume contact details are not public website copy');
+  assert(!/\bgroups?\b/i.test(source), name + ': obsolete service wording, including alt text and metadata');
+  assert.match(source, /semi-private training/i, name + ': semi-private offer must be present');
+  assert.match(source, /Semi-Private Training<\/strong>One coach\. Up to three clients\./, name + ': semi-private capacity must be explicit');
+}
+for (const sheet of stylesheets) {
+  for (const match of sheet.source.matchAll(/url\('([^']+)'\)/g)) await access(path.resolve(root, path.dirname(sheet.name), match[1]));
+  if (sheet.name !== 'assets/typography.css') assert(!/(?:[;{])\s*(?:font(?:-[a-z-]+)?|line-height|letter-spacing|text-wrap)\s*:/i.test(sheet.source), 'Type styling belongs in assets/typography.css');
+}
+for (const source of pages.values()) assert(source.includes('href="assets/typography.css"'), 'Every page loads the shared type scale');
+assert.match(css, /prefers-reduced-motion/);
+assert(!/Lora|Georgia|serif|italic|cursive/i.test(css.replaceAll('sans-serif', 'sans').replaceAll('Sans-serif', 'sans')), 'Sans-serif styling only');
+assert(!html.includes('id="history"') && !html.includes('id="gallery"'), 'Full story and archive belong on About');
+assert(pages.get('about.html').includes('id="gallery"'));
+assert(!pages.get('about.html').includes('about-section-nav'));
+for (const phrase of ['Strength &amp; Fitness', 'Gymnastics &amp; Calisthenics', 'Handstands &amp; Handbalancing', 'Mobility &amp; Flexibility', 'Movement &amp; Coordination', 'Joint Strength &amp; Prehab']) assert(html.includes(phrase), 'Missing training area: ' + phrase);
+assert.match(html, /twelve years/i);
+assert.match(html, /"foundingDate":\s*"2014"/);
+assert(html.includes('data-coaching-since="2010"'));
+for (const source of pages.values()) {
+  const footer = source.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  assert(footer?.includes('id="copyright-year"') && footer.includes('href="#top"'));
+  assert.doesNotMatch(footer, /Established 2014|Coaching since 2010/i);
+}
+assert(html.indexOf('id="semi-private" aria-labelledby') < html.indexOf('id="private" aria-labelledby'), 'Lead with Semi-Private Training');
+for (const id of ['experience', 'approach', 'training', 'disciplines', 'coach', 'testimonials', 'location', 'questions', 'contact']) assert(pageIDs.get('index.html').includes(id));
+assert(!html.includes('class="focus-item"'), 'All disciplines must be visible without expanding accordions');
+assert.match(html.replace(/<[^>]*>/g, ''), /I offer private and semi-private personal training at Awake Gym \+ Wellness/);
+assert(html.includes('<address>458–462 High Street, Preston, VIC 3072</address>'));
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
+const testimonials = JSON.parse(await readFile(path.join(root, 'content/testimonials.json'), 'utf8'));
+if (!testimonials.length) assert.match(html, /id="testimonials"[^>]* hidden/);
+else {
+  assert(html.includes('src="assets/reviews.js" defer'));
+  assert(html.includes('assets/icons.svg#client-reviews') && html.includes('</svg>Client reviews</p>'));
+  assert.doesNotMatch(html, /featured reviews from Shoshin/);
+  assert.match(html, /id="testimonials-title">[^<]+<span>Real progress<\/span><\/h2>\s*<p class="review-context type-small">Experiences shared by members of Shoshin Movement's former Cairns studios\.<\/p>/);
+  assert(html.indexOf('id="featured-review"') < html.indexOf('class="review-filters"'));
+  assert.doesNotMatch(html, /featured client reviews|review-progress-label/);
+  for (const [file, page] of pages) {
+    const target = file === 'index.html' ? '#testimonials' : 'index.html#testimonials';
+    assert(page.split('</header>')[0].includes('href="' + target + '">Reviews</a>'), 'Main Reviews link on ' + file);
+  }
+  const chips = [...html.matchAll(/name="review-topic" value="([^"]+)"[^>]*><span>([^<]+) <small aria-hidden="true">(\d+)<\/small>/g)];
+  const labels = {
+    "all": "All reviews",
+    "expertise": "Coaching",
+    "strength": "Strength & fitness",
+    "mobility": "Mobility & flexibility",
+    "skills": "Skills",
+    "beginners": "Beginners",
+    "community": "Community"
+  };
+  assert.deepEqual(chips.map(([,key]) => key), Object.keys(labels));
+  const picker = html.match(/<select aria-label="Filter reviews by topic"[^>]*>(.*?)<\/select>/)?.[1];
+  assert.equal(picker, chips.map(([,key,label]) => '<option value="' + key + '">' + label + '</option>').join(''));
+  for (const [,key,label,count] of chips) {
+    assert.equal(label, escape(labels[key]));
+    const eligible = testimonials.filter(review => key === 'all' || review.topics.includes(key));
+    assert.equal(+count, eligible.length);
+    assert.equal(eligible.filter(review => review.spotlight === key).length, 1);
+  }
+  const cards = html.match(/<article class="review-card"[\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, testimonials.length);
+  const indices = cards.map(card => Number(card.match(/data-index="(\d+)"/)[1]));
+  assert.equal(new Set(indices).size, testimonials.length);
+  assert.equal(testimonials[indices[0]].spotlight, 'all');
+  assert.deepEqual(indices.slice(1), indices.slice(1).sort((a,b) => a-b));
+  cards.forEach((card,i) => {
+    const item = testimonials[indices[i]];
+    assert(card.includes('data-spotlight="' + (item.spotlight || '') + '"'));
+    assert.equal(card.includes('<details class="review-more"'), Boolean(item.passage));
+    if (item.passage) assert(item.passage.includes(item.quote) && card.replaceAll('\r\n', '\n').includes(escape(item.passage)));
+    assert(card.includes('data-topics="' + item.topics.join(' ') + '"'));
+    assert(card.includes(escape(item.author)) && card.includes(escape(item.quote)));
+    assert(card.includes('alt="' + item.platform + '"') && card.includes('href="' + escape(item.sourceURL) + '"'));
+    if (item.date) assert(card.includes('datetime="' + item.date + '"'));
+    assert.equal((card.match(/★/g) || []).length, item.rating ?? 0, 'Show only recorded stars for ' + item.author);
+    assert.equal(card.includes('aria-label="5 out of 5 stars"'), item.rating === 5);
+    assert.equal(card.includes('<span class="review-recommendation">Recommended</span>'), item.platform === 'Facebook' && item.rating === null && item.recommended === true);
+  });
+}
+
+const approach = html.match(/<section [^>]*id="approach"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert(approach?.includes('id="approach-title"'), 'Introduction needs a heading');
+assert(html.includes('href="#approach">Explore training'), 'Hero leads to the introduction');
+const geometry = html.match(/<g id="balance-trace">([\s\S]*?)<\/g>/)?.[1];
+assert.equal((geometry?.match(/<path pathLength="1"/g) || []).length, 3, 'Three shared Shoshin paths');
+const satin = html.indexOf('src="assets/satin-surface.js" defer');
+assert(satin >= 0 && ['wall-light', 'contact-light'].every(script =>
+  html.indexOf('src="assets/' + script + '.js" defer') > satin), 'Load the shared surface before both lighting controllers');
+assert(html.includes('preserveAspectRatio="xMidYMid slice"'));
+assert.match(html, /<g mask="url\(#balance-face\)"[^>]*>\s*<g class="wall-still">[\s\S]+?<\/g>\s*<foreignObject class="wall-surface"/, 'The still and moving wall artwork use the same logo mask');
+assert.match(html, /<g clip-path="url\(#balance-space\)">\s*<g class="balance-sweep">/, 'Keep all hero lighting inside the stationary silhouette');
+const approachPhotos = [...approach.matchAll(/<img data-photo-slot="approach-[^"]+"[^>]*>/g)].map(match => match[0]);
+const lanes = approach.split('class="approach-strip"').slice(1);
+assert.equal(lanes.length, 2);
+for (const lane of lanes) {
+  const count = (lane.match(/class="approach-frame"/g) || []).length;
+  assert(count >= 6, 'At least six photographs per lane');
+}
+const frames = [...approach.matchAll(/class="approach-frame" href="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(frames).size, approachPhotos.length);
+assert(approach.includes('id="story"') && !html.includes('class="section origin-feature'), 'Old story links reach the combined introduction');
+assert(approach.includes('href="about.html">Discover the Shoshin story'));
+assert(approach.includes('former Cairns studios') && approach.includes('Preston, Melbourne'));
+assert(frames[0].endsWith('/smv-092.webp') && frames.includes('assets/images/archive/grafton-st/smv-158.webp'), 'Holly opens the introduction and the juggling photograph is included');
+assert(frames.every(src => manifest.some(photo => photo.src === src)));
+assert(approach.includes('data-playback') && approach.includes('<dialog class="approach-viewer"'));
+assert(html.includes('src="assets/approach.js"') && html.includes('href="assets/approach.css"'));
+for (const photo of approachPhotos) {
+  assert(photo.includes('loading="lazy"') && photo.includes('srcset=') && / alt="[^"]+"/.test(photo), 'Introduction image needs responsive sources and alt text');
+}
+
+const faq = html.match(/<section\b[^>]*id="questions"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+const faqLists = faq.split(/<div\b[^>]*class="[^"]*\bpractical-faq-list\b[^"]*"[^>]*>/).slice(1);
+assert.deepEqual(faqLists.map(list => (list.match(/<details\b/g) || []).length), [3, 3], 'Three training questions and three practical questions');
+const faqQuestions = [...faq.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>(.*?)<\/summary>/gs)]
+  .map(([, text]) => text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim());
+assert.equal(faqQuestions.length, 6, 'Each FAQ needs a native summary');
+assert.equal(faqQuestions[0], 'Do I need any training experience?');
+assert.equal(new Set(faqQuestions).size, faqQuestions.length, 'FAQ questions must be unique');
+const faqLinks = [...faq.matchAll(/<a\b([^>]*\bdata-enquiry\b[^>]*)>(.*?)<\/a>/gs)];
+assert(faq.includes('or returning to training after an injury, your program'), 'Keep the injury reference in plain text');
+assert(faqLinks.some(([, , text]) => text.includes('Ask Dave directly')), 'Preserve the direct FAQ enquiry');
+
+assert(faqQuestions.includes('Can I combine independent training with coached sessions?'));
+assert.match(faq, /don’t need to join the gym/);
+assert.match(html, /All three coaching options include a personalised training program and access to the training app/);
+assert.match(pages.get('about.html'), /Through Private Training, Semi-Private Training and Custom Program Design/);
+const flow = ['experience', 'approach', 'disciplines', 'training', 'coach', 'testimonials', 'location', 'questions', 'contact'];
+for (let i = 1; i < flow.length; i++) assert(html.indexOf('id="' + flow[i - 1] + '"') < html.indexOf('id="' + flow[i] + '"'), 'Homepage reading order: ' + flow[i]);
+for (const source of pages.values()) {
+  assert.match(source, /data-coaching-since="2010"/);
+  assert.match(source, /one-arm handstand/);
+  if (source === html) {
+    assert.match(approach, /Established in Cairns in 2014, Shoshin Movement/);
+    const bio = source.match(/<section [^>]*id="coach"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
+    assert.equal((bio.match(/<p>/g) || []).length, 3, 'Three body paragraphs in the homepage bio');
+    assert.match(bio, /helping people progress at their own level/);
+    assert.match(bio, /Founder of Shoshin Movement · <span data-coaching-since="2010">\d+<\/span>\+ years of coaching/);
+    assert.match(approach, /twelve years\b[^.<]*\bthree studios/i);
+  } else {
+    assert.match(source, /I founded Shoshin Movement in 2014/);
+    assert.match(source, /<span>Twelve years<\/span>\s*<span>Three studios<\/span>/);
+  }
+  assert(!/info@shmv\.com\.au|mailto:|Launching(?: in)? 2027/i.test(source));
+}
+const homeImages = JSON.parse(await readFile(path.join(root, 'content/home-images.json'), 'utf8'));
+for (const [slot, image] of Object.entries(homeImages)) {
+  await access(path.join(root, image.src));
+  assert(html.includes('data-photo-slot="' + slot + '"'), 'Editable homepage photograph: ' + slot);
+}
+// The hero uses a separate wide export. Dave’s portrait is shared directly between the two pages.
+const galleryAssets = new Set(manifest.flatMap(photo => [photo.src, photo.thumbnail]));
+assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero missing from studio galleries');
+galleryAssets.add(homeImages.hero.src);
+const profile = pages.get('about.html').match(/<section [^>]*id="david"[^>]*>([\s\S]*?)<\/section>/)[1];
+assert.equal((profile.match(/<img\b/g) || []).length, 2);
+assert(profile.includes('src="assets/images/coaching/dave-squat-500.webp"'));
+assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
+const portrait = profile.match(/<figure class="profile-image"><img [^>]+><\/figure>/)[0];
+for (const [variant] of portrait.matchAll(/assets\/images\/coaching\/[\w.-]+/g)) galleryAssets.add(variant);
+for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="(assets\/images\/(?:archive|coaching)\/[^"]+)"/g)) {
+  assert(galleryAssets.has(src), 'Homepage photo missing from About galleries: ' + src);
+}
+
+assert(!html.includes('data-booking='), 'Only the enquiry flow should be present');
+assert.match(html, /Up to three clients/);
+for (const area of JSON.parse(await readFile(path.join(root, 'content/training.json'), 'utf8'))) {
+  await access(path.join(root, area.src));
+  assert(html.includes('data-interest="' + area.id + '"'), 'Enquiry context for ' + area.id);
+  assert(pageIDs.get('index.html').includes(area.anchor), 'Missing discipline destination: ' + area.anchor);
+  assert(html.includes('id="style-' + area.id + '"'), 'Each informational training card has a labelled heading');
+}
+assert(!html.includes('data-goal=') && !html.includes('Choose this style') && !html.includes('training-style-label'), 'Training styles are informational');
+for (const phrase of ['Certificate III &amp; IV in Fitness', 'ASCA', 'AWF', 'Powerlifting Australia', 'Functional Movement Screen']) assert(pages.get('about.html').includes(phrase));
+assert(Array.isArray(manifest));
+for (const photo of manifest) {
+  assert(typeof photo.id === 'string' && photo.id.trim() && typeof photo.alt === 'string' && photo.alt.trim(), 'Photo IDs and alt text must be nonempty strings');
+  assert(Number.isInteger(photo.width) && photo.width > 0 && Number.isInteger(photo.height) && photo.height > 0, 'Photo dimensions must be positive integers');
+  assert(/^assets\/images\/[a-zA-Z0-9_./-]+\.(?:jpe?g|png|webp|avif)$/i.test(photo.src) && !photo.src.includes('..'), 'Use a local image path');
+  assert(!photo.caption || typeof photo.caption === 'string', 'Captions must be text');
+  assert(!photo.album || typeof photo.album === 'string', 'Albums must be text');
+  await access(path.join(root, photo.src));
+  if (photo.thumbnail) await access(path.join(root, photo.thumbnail));
+}
+const sprite = await readFile(path.join(root, 'assets/icons.svg'), 'utf8');
+for (const page of pages.values()) {
+  for (const [, icon] of page.matchAll(/assets\/icons\.svg#([\w-]+)/g)) {
+    assert(sprite.includes('id="' + icon + '"'), 'Missing interface icon: ' + icon);
+  }
+}
+assert.equal(manifest.length, new Set(manifest.map(photo => photo.id)).size, 'Duplicate photo IDs');
+
+class Element {
+  constructor(tag = 'div') {
+    this.tagName = tag;
+    this.children = [];
+    this.attributes = new Map();
+    this.events = new Map();
+    this.hidden = false;
+    this.textContent = '';
+    this.style = {};
+    const classes = new Set();
+    this.classList = {
+      add: value => classes.add(value), remove: value => classes.delete(value), contains: value => classes.has(value),
+      toggle: (value, force) => force === true ? classes.add(value) : force === false ? classes.delete(value) : classes.has(value) ? classes.delete(value) : classes.add(value)
+    };
+  }
+  setAttribute(name, value) { this.attributes.set(name, value); }
+  getAttribute(name) { return this.attributes.get(name); }
+  get href() { return this.getAttribute('href'); }
+  after(node) { this.nextElementSibling = node; }
+  contains(node) { return this.children.includes(node); }
+  setPointerCapture() {}
+  scrollTo() {}
+  removeAttribute(name) { this.attributes.delete(name); if (name === 'src') delete this.src; }
+  addEventListener(name, callback) { if (!this.events.has(name)) this.events.set(name, []); this.events.get(name).push(callback); }
+  fire(name, detail = {}) { for (const callback of this.events.get(name) || []) callback({ target: this, preventDefault() {}, ...detail }); }
+  append(...elements) { for (const element of elements) { if (element.tagName === 'fragment') this.children.push(...element.children); else this.children.push(element); } }
+  replaceChildren(...elements) { this.children = []; this.append(...elements); }
+  querySelectorAll(selector) { return this.children.flatMap(child => [...(child.tagName === selector ? [child] : []), ...child.querySelectorAll(selector)]); }
+  querySelector(selector) { return this.selectors?.[selector] || this.querySelectorAll(selector)[0]; }
+  focus() { this.focused = true; }
+  showModal() { this.open = true; }
+  close() { this.open = false; this.fire('close'); }
+  getBoundingClientRect() { return { left: 10, right: 100, top: 10, bottom: 100 }; }
+  closest() { return null; }
+}
+
+async function boot(sizes = [], nativeDialog = true, year = new Date().getFullYear()) {
+  const keys = ['.site-header', '.reading-progress', '.menu-toggle', '#main-navigation', '#copyright-year', '.lightbox', '#lightbox-title', '#lightbox-image', '#lightbox-count', '.lightbox-prev', '.lightbox-next', '.lightbox-close'];
+  const nodes = Object.fromEntries(keys.map(key => [key, new Element()]));
+  nodes['.menu-toggle'].setAttribute('aria-expanded', 'false');
+  nodes['.lightbox'].selectors = { '.lightbox-close': nodes['.lightbox-close'] };
+  if (!nativeDialog) nodes['.lightbox'].showModal = undefined;
+  const collections = sizes.map((size, album) => {
+    const collection = new Element();
+    collection.dataset = { title: 'Studio ' + album };
+    const more = new Element('button');
+    more.hidden = true;
+    const status = new Element();
+    const figures = Array.from({ length: size }, (_, i) => {
+      const figure = new Element('figure'), link = new Element('a'), img = new Element('img');
+      link.setAttribute('href', `assets/images/studio-${album}-${i}.webp`);
+      img.src = `assets/images/studio-${album}-${i}-thumb.webp`;
+      img.setAttribute('src', img.src);
+      img.setAttribute('width', '640');
+      link.dataset = { fullWidth: '1080' };
+      img.alt = `Studio ${album} photograph ${i}`;
+      link.append(img); figure.append(link);
+      return figure;
+    });
+    collection.selectors = { '.collection-more': more, '.collection-count': status };
+    collection.querySelectorAll = selector => selector === '.studio-gallery a' ? figures.map(figure => figure.querySelector('a')) : [];
+    collection.figures = figures;
+    return collection;
+  });
+  const document = new Element('document');
+  document.createElement = tag => new Element(tag);
+  document.body = new Element('body');
+  document.documentElement = { scrollHeight: 2200 };
+  const experience = new Element('span');
+  experience.dataset = { coachingSince: '2010' };
+  document.querySelector = key => nodes[key];
+  document.querySelectorAll = selector => selector === '.studio-collection' ? collections : selector === '[data-coaching-since]' ? [experience] : [];
+  class TestDate extends Date { getFullYear() { return year; } }
+  let scroll;
+  const context = vm.createContext({ document, window: {
+    scrollY: 600, innerHeight: 1000,
+    addEventListener(type, listener) { if (type === 'scroll') scroll = listener; },
+    requestAnimationFrame: callback => callback(), matchMedia: () => ({ matches: true, addEventListener() {} })
+  }, Date: TestDate, Set });
+  new vm.Script(script).runInContext(context);
+  assert(nodes['.site-header'].classList.contains('compact'), 'Shared header compacts after scrolling');
+  assert.equal(nodes['.reading-progress'].style.transform, 'scaleX(0.5)');
+  for (const [y, compact] of [[60, true], [0, false], [60, false], [600, true]]) {
+    context.window.scrollY = y;
+    scroll();
+    assert.equal(nodes['.site-header'].classList.contains('compact'), compact, 'Header stays stable near its switch point');
+  }
+  return { nodes, document, collections, experience };
+}
+
+for (const year of [2026, 2027, 2035]) {
+  const result = await boot([], true, year);
+  assert.equal(result.experience.textContent, String(year - 2010), 'Coaching experience advances with the calendar year');
+  assert.equal(result.nodes['#copyright-year'].textContent, String(year));
+}
+
+let { nodes, document } = await boot();
+assert.equal(nodes['.menu-toggle'].hidden, false, 'Home navigation works without gallery DOM');
+nodes['.menu-toggle'].fire('click');
+assert.equal(nodes['.menu-toggle'].getAttribute('aria-expanded'), 'true');
+assert(nodes['#main-navigation'].classList.contains('is-open'));
+document.fire('keydown', { key: 'Escape' });
+assert.equal(nodes['.menu-toggle'].getAttribute('aria-expanded'), 'false');
+assert(nodes['.menu-toggle'].focused);
+
+const { albums } = JSON.parse(await readFile(path.join(root, 'content/studio-selection.json'), 'utf8'));
+assert.deepEqual(albums.map(album => album.key), ['fusion', 'mcleod', 'grafton']);
+const studioSizes = albums.map(album => album.photos.length);
+const [fusion, mcleod, grafton] = studioSizes;
+const result = await boot(studioSizes);
+({ nodes, document } = result);
+const [first, second, third] = result.collections;
+for (const collection of [first, second, third]) {
+  assert(!collection.querySelector('.collection-more').hidden);
+  assert.equal(collection.querySelector('.collection-count').textContent, `${collection.figures.length} photos`);
+  assert.equal(collection.querySelector('.collection-more').getAttribute('aria-label'),
+    `View full gallery, ${collection.figures.length} photos from ${collection.dataset.title}`);
+  for (const tile of collection.querySelectorAll('.studio-gallery a')) {
+    assert.equal(tile.getAttribute('aria-haspopup'), 'dialog');
+  }
+}
+const firstTile = first.figures[0].querySelector('a');
+const opener = first.querySelector('.collection-more');
+opener.fire('click');
+assert(nodes['.lightbox'].open);
+assert(document.body.classList.contains('modal-open'));
+const strip = nodes['.lightbox-prev'].nextElementSibling;
+assert.equal(strip.children.length, fusion);
+assert.equal(strip.children[0].querySelector('img').src, firstTile.querySelector('img').src);
+assert.equal(nodes['#lightbox-image'].src, firstTile.href);
+assert.equal(nodes['#lightbox-image'].srcset, firstTile.querySelector('img').src + ' 640w, ' + firstTile.href + ' 1080w');
+assert.equal(nodes['#lightbox-title'].textContent, 'Studio 0');
+assert.equal(nodes['#lightbox-count'].textContent, `1 of ${fusion}`);
+assert(nodes['.lightbox-prev'].disabled);
+const swipe = (dx, dy) => {
+  const image = nodes['#lightbox-image'];
+  image.fire('touchstart', { touches: [{ clientX: 140, clientY: 120 }] });
+  image.fire('touchend', { touches: [], changedTouches: [{ clientX: 140 + dx, clientY: 120 + dy }] });
+};
+swipe(-75, 110);
+assert.equal(nodes['#lightbox-count'].textContent, `1 of ${fusion}`, 'Vertical scrolling must not change images');
+swipe(-90, 10);
+assert.equal(nodes['#lightbox-count'].textContent, `2 of ${fusion}`);
+swipe(95, -10);
+assert.equal(nodes['#lightbox-count'].textContent, `1 of ${fusion}`);
+nodes['.lightbox-next'].fire('click');
+assert.equal(nodes['#lightbox-image'].alt, 'Studio 0 photograph 1');
+nodes['.lightbox'].fire('keydown', { key: 'ArrowLeft' });
+assert.equal(nodes['#lightbox-image'].alt, 'Studio 0 photograph 0');
+nodes['#lightbox-image'].fire('pointerdown', { button: 0, pointerType: 'mouse', pointerId: 1, isPrimary: true, clientX: 160, clientY: 30 });
+nodes['#lightbox-image'].fire('pointerup', { pointerId: 1, clientX: 60, clientY: 31 });
+assert.equal(nodes['#lightbox-image'].alt, 'Studio 0 photograph 1');
+strip.children[8].fire('click');
+assert.equal(nodes['#lightbox-image'].alt, 'Studio 0 photograph 8');
+assert.equal(strip.children[8].getAttribute('aria-current'), 'true');
+assert.deepEqual(strip.children.filter(node => node.tabIndex === 0), [strip.children[8]]);
+nodes['.lightbox'].fire('keydown', { key: 'End' });
+assert.equal(nodes['#lightbox-count'].textContent, `${fusion} of ${fusion}`);
+assert.equal(nodes['#lightbox-image'].src, first.figures.at(-1).querySelector('a').href);
+assert.equal(strip.children.at(-1).getAttribute('aria-current'), 'true');
+assert(nodes['.lightbox-next'].disabled);
+nodes['.lightbox'].fire('keydown', { key: 'Home' });
+assert.equal(nodes['#lightbox-count'].textContent, `1 of ${fusion}`);
+nodes['.lightbox-close'].fire('click');
+assert(!nodes['.lightbox'].open);
+assert.equal(strip.children.length, 0);
+assert(!document.body.classList.contains('modal-open'));
+assert.equal(nodes['#lightbox-image'].src, undefined);
+assert(opener.focused);
+firstTile.fire('click', { ctrlKey: true, preventDefault: () => assert.fail('Modified click was intercepted') });
+assert(!nodes['.lightbox'].open, 'Modified image clicks retain native browser behaviour');
+const preview = second.figures[2].querySelector('a');
+preview.fire('click');
+assert.equal(nodes['#lightbox-count'].textContent, `3 of ${mcleod}`, 'Lightbox scope changes with studio');
+assert.equal(nodes['#lightbox-image'].src, preview.href);
+for (let i = 0; i <= mcleod; i++) nodes['.lightbox-next'].fire('click');
+assert.equal(nodes['#lightbox-count'].textContent, `${mcleod} of ${mcleod}`);
+assert(nodes['.lightbox-next'].disabled);
+assert.equal(nodes['#lightbox-image'].src, second.figures.at(-1).querySelector('a').href);
+nodes['.lightbox'].close();
+assert(preview.focused);
+const thirdOpener = third.figures[0].querySelector('a');
+thirdOpener.fire('click');
+assert.equal(nodes['#lightbox-image'].src, thirdOpener.href);
+assert.equal(nodes['#lightbox-count'].textContent, `1 of ${grafton}`);
+nodes['.lightbox'].close();
+assert(thirdOpener.focused);
+const fallback = await boot([fusion], false);
+for (const link of fallback.collections[0].querySelectorAll('.studio-gallery a')) {
+  assert(!link.getAttribute('aria-haspopup'));
+  link.fire('click', { preventDefault: () => assert.fail('No dialog support must leave native links available') });
+}
+assert(fallback.collections[0].querySelector('.collection-more').hidden);
+
+// The readable, linked archive must exist before JavaScript runs.
+const about = pages.get('about.html');
+const venueMedia = html.match(/<figure>(<div class="venue-video-frame">[\s\S]*?)<\/figure>/)?.[1];
+const usesTour = homeImages.location.type === 'video';
+assert(venueMedia?.includes('venue-logo-link') && venueMedia.includes('src="' + homeImages.location.src + '"'));
+assert(venueMedia.includes(usesTour ? '<video data-photo-slot="location"' : '<img data-photo-slot="location"'));
+if (!usesTour) assert(!/<video\b|\.mp4\b/.test(html + about), 'The venue tour is on hold');
+assert(about.includes(`<figure class="melbourne-photo">${venueMedia}</figure>`), 'Reuse the homepage venue media in the Melbourne chapter');
+assert.equal((about.match(/data-photo="/g) || []).length, manifest.length);
+assert.deepEqual(manifest.map(({ album, id, alt }) => [album, id, alt]),
+  albums.flatMap(({ key, photos }) => photos.map(([id, alt]) => [key, 'smv-' + id, alt])),
+  'The archive must match the selected studios, photograph order and descriptions');
+const galleries = [...about.matchAll(/<section\b[^>]*data-album="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+assert.deepEqual(galleries.map(match => match[1]), albums.map(album => album.key));
+for (const [, album, collection] of galleries) {
+  const photos = manifest.filter(photo => photo.album === album);
+  assert(collection.includes(`<span class="collection-count">${photos.length} photos</span>`), 'Incorrect photo count for ' + album);
+  const grid = collection.match(/<div class="studio-gallery">([\s\S]*?)<\/div>/)?.[1];
+  assert(grid, 'Missing photo grid for ' + album);
+  const tiles = [...grid.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)];
+  assert.equal(tiles.length, photos.length, 'Every photograph gets one tile in ' + album);
+  photos.forEach((photo, index) => {
+    const tile = tiles[index][1];
+    assert(tile.includes('data-full-width="' + photo.width + '"'));
+    const medium = tile.match(/data-medium="([^"]+)"/)?.[1];
+    assert.equal(medium, photo.width > 1280 ? photo.src.replace(/\.webp$/, '-1080.webp') : undefined);
+    assert(tile.includes(`href="${photo.src}" data-photo="${photo.id}"`));
+    assert(tile.includes(`src="${photo.thumbnail}"`));
+    assert(tile.includes(`alt="${escape(photo.alt)}"`), 'Incorrect alt text for ' + photo.id);
+  });
+}
+for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'david']) assert(pageIDs.get('about.html').includes(id));
+assert(about.indexOf('id="beginnings"') < about.indexOf('id="first-studio"'));
+assert(about.indexOf('id="first-studio"') < about.indexOf('id="grafton"'));
+assert(about.indexOf('id="grafton"') < about.indexOf('id="next-chapter"'));
+const storyOrder = ['top','philosophy-title','history-title','grafton','next-chapter','david','credentials-title','contact'];
+for (const [index,id] of storyOrder.entries()) {
+  assert(about.includes('id="' + id + '"'));
+  if (index) assert(about.indexOf('id="' + storyOrder[index-1] + '"') < about.indexOf('id="' + id + '"'));
+}
+assert(!about.includes('class="chapter-feature"'));
+assert.equal((about.match(/class="studio-timeline"/g) || []).length, 1);
+const journey = about.match(/<nav class="studio-timeline"[^>]*>([\s\S]+?)<\/nav>/)[1];
+const chapters = [...about.matchAll(/<article class="studio-chapter" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+assert.deepEqual(chapters.map(c => c[1]), ['beginnings', 'first-studio', 'grafton', 'next-chapter']);
+assert.deepEqual([...journey.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), chapters.map(c => c[1]));
+assert.deepEqual([...journey.matchAll(/class="studio-year">([^<]+)</g)].map(m => m[1]),
+  ['2014–2017', '2018–2019', '2019–2026', '2027 onwards']);
+assert(chapters.slice(0,3).every(c => c[2].includes('class="studio-gallery"')));
+assert(chapters[3][2].includes(venueMedia) && !chapters[3][2].includes('studio-gallery'));
+const graftonCopy = chapters[2][2].match(/<div class="chapter-copy">([\s\S]*?)<\/div>/)[1];
+assert(graftonCopy.includes('In 2019, we moved'));
+assert(graftonCopy.includes('The heart of Shoshin') && graftonCopy.includes('14 February 2026'));
+assert(graftonCopy.includes('You made Shoshin what it is today.') && !about.includes('community-story'));
+assert(chapters[2][2].includes('href="#next-chapter"'));
+assert.equal((about.match(/data-photo-slot="location"/g) || []).length, 1);
+assert(!about.includes('class="studio-frames"'));
+assert(about.includes('class="contact-signal"') && about.includes('src="assets/contact-light.js"'));
+
+new vm.Script(await readFile(path.join(root, 'experience.js'), 'utf8'));
+for (const [name, source] of pages) {
+  assert(source.includes('src="experience.js"') && source.includes('id="enquiry-form"') && source.includes('id="enquiry-title"'), name + ': missing enquiry dialog');
+  const closing = source.match(/<section[^>]*id="contact"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert(closing?.includes('data-enquiry'), name + ': closing action must open the enquiry form');
+}
+assert(!html.includes('Prepare my email') && !html.includes('Copy enquiry text') && !html.includes('We’ll prepare an email'));
+assert.match(html, /id="enquiry-name"[^>]*required/);
+assert.match(html, /id="enquiry-email"[^>]*type="email"[^>]*required/);
+assert(html.includes('name="botcheck"') && html.includes('name="access_key"'));
+const contactConfig = JSON.parse(await readFile(path.join(root, 'content/contact.json'), 'utf8'));
+const interests = JSON.parse(await readFile(path.join(root, 'content/training.json'), 'utf8')).concat(contactConfig.additionalInterests)
+  .filter(item => !(contactConfig.excludedInterestIds || []).includes(item.id));
+assert.equal((html.match(/data-interest-id="/g) || []).length, interests.length);
+for (const interest of interests) assert(html.includes('data-interest-id="' + interest.id + '"'));
+console.log(`PASS: both pages, links, assets, ARIA, metadata, typography, timeline order, ${manifest.length} static gallery links and credentials.`);
+console.log('PASS: mobile menu, grid and gallery entry, filmstrip, keyboard, swipe, drag, studio boundaries, focus return and native-link fallback.');

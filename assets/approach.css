@@ -1,0 +1,216 @@
+/* Each photograph occurs once. Without scripting each lane is a native scroller. */
+.approach-photos {
+  --photo-gap: clamp(10px, 1vw, 16px);
+  --wash: linear-gradient(to bottom, transparent, #000 9%, #000 89%, transparent);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-self: stretch;
+  min-height: clamp(460px, 38vw, 590px);
+  gap: 8px;
+}
+.approach-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+.approach-stream {
+  grid-row: 1;
+  position: relative;
+  contain: size;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--photo-gap);
+}
+.approach-lane { overflow: auto; scrollbar-width: thin; }
+.approach-stream.is-ready .approach-lane {
+  overflow: clip;
+  -webkit-mask-image: var(--wash);
+  mask-image: var(--wash);
+}
+.approach-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--photo-gap);
+}
+.approach-frame {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: var(--frame-ratio);
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: var(--feature-photo-radius);
+  box-shadow: 0 6px 12px -8px #14181d36;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.approach-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus);
+  user-select: none;
+}
+.approach-frame::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e8e3df url('expand.svg') center / 20px no-repeat;
+  filter: invert(1);
+  opacity: 0;
+}
+.approach-frame:focus-visible::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  outline: 3px solid var(--blue);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 5px #14181d;
+}
+.approach-frame:focus-visible::after { opacity: 1; }
+.approach-controls, .approach-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.approach-controls {
+  flex: none;
+  background: #171c20f5;
+  border-radius: 30px;
+  padding: 1px 3px;
+  box-shadow: 0 6px 20px -6px #0c111966, inset 0 0 0 1px #ffffff24;
+}
+.approach-controls button, .approach-viewer button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.approach-controls svg, .approach-viewer svg { display: block; }
+.approach-controls [data-playback] svg { width: 18px; height: 18px; }
+.approach-controls button:focus-visible, .approach-viewer button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* Full-frame viewing, including wide archive photographs and portrait phones. */
+.approach-viewer {
+  --inset: max(14px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: calc(54px + var(--inset)) 3vw;
+  margin: auto;
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow: clip;
+  overscroll-behavior: contain;
+}
+.approach-viewer::backdrop { background: rgb(12 15 18 / 98%); }
+.approach-viewer [data-dismiss] {
+  position: absolute;
+  top: var(--inset);
+  right: max(3vw, env(safe-area-inset-right));
+  background: #ffffff14;
+  z-index: 1;
+}
+.approach-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.approach-stage img {
+  display: block;
+  border-radius: 10px;
+  user-select: none;
+  box-shadow: 0 14px 54px #0005;
+  transform-origin: 0 0;
+}
+.approach-navigation {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--inset);
+  gap: 12px;
+}
+.approach-navigation .type-caption { text-align: center; min-width: 6ch; }
+.approach-navigation .photo-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.approach-navigation button { background: #ffffff10; }
+@media (max-width: 900px) {
+  .approach-photos {
+    grid-row: 2;
+    --wash: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    --feature-photo-radius: 12px;
+    --photo-gap: 9px;
+    min-height: 0;
+    grid-template-rows: clamp(184px, 52vw, 258px) auto;
+  }
+  .approach-stream {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.07fr) minmax(0, 1fr);
+  }
+  .approach-stream.is-ready { touch-action: pan-y pinch-zoom; }
+  .approach-strip { height: 100%; flex-direction: row; }
+  .approach-frame { height: 100%; width: auto; min-width: 21%; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .approach-viewer { padding: 3vh max(62px,env(safe-area-inset-right)); }
+  .approach-viewer [data-dismiss] { right: 8px; top: 8px; }
+  .approach-navigation { flex-direction: column; inset: auto 8px 8px auto; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .approach-frame:hover::after { opacity: 1; }
+  .approach-controls button:hover, .approach-viewer button:hover { color: var(--blue); background: #ffffff12; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .approach-frame img { transition: transform .65s var(--ease-out); }
+  .approach-frame::after { transition: opacity var(--respond); }
+  .approach-controls button, .approach-viewer button { transition: var(--control-transition); }
+  .approach-controls button:active, .approach-viewer button:active { transform: scale(.94); }
+  @media (hover: hover) and (pointer: fine) {
+    .approach-frame:hover img { transform: scale(1.035); }
+  }
+}
+@media print {
+  .approach-controls, .approach-viewer { display: none !important; }
+  .approach-stream.is-ready .approach-lane { mask-image: none; overflow: hidden; }
+  .approach-strip, .approach-frame { transform: none !important; }
+}

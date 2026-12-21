@@ -1,0 +1,29 @@
+# Private working files, studio masters and reproducible output
+/.local/
+/unused/
+/unedited-images/
+/photos/
+/dist/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Local configuration and editor state
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.bak
+*.swp
+*~

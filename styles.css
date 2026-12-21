@@ -1,0 +1,471 @@
+/* Shoshin: a bold, open interface built around personal coaching. */
+
+/* Shared section labels. Align the icon with the first line when the label wraps. */
+.eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: .55em;
+}
+.eyebrow > .ui-icon {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  margin-top: .125em;
+  color: var(--blue);
+}
+
+/* The opaque "movement" lettering in sm-logo-black.png is #38b5ff. */
+:root{
+  --blue:#38b5ff;
+  --blue-ink:#006ba6;
+  --blue-halo:rgb(56 181 255 / 23%);
+  --radius-control:10px;
+  --radius-panel:22px;
+  --radius-nav:18px;
+  --glass:#fffffff7;
+  --glass-border:rgb(21 31 40 / 11%);
+  --shadow-float:0 10px 28px -10px #10192330,0 2px 6px #10192309;
+  --shadow-panel:0 26px 90px #0a111947,0 8px 26px #0a111918;
+  --backdrop:rgb(12 16 20 / 76%);
+  --action-gradient:linear-gradient(165deg,#1678b7,#126eac 52%,#125a91);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media (prefers-contrast:no-preference) and (forced-colors:none) {
+    :root { --glass:rgb(255 255 255 / 88%); --frost:saturate(1.12) blur(16px); }
+  }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+  :root { --glass:#fff; --frost:none; }
+}
+:root{--ink:#14181d;--surface-contrast:#242628;--muted:#606461;--paper:#f5f5f2;--white:#fff;--surface-soft:#eeefeb;--line:#dadcd7;--gutter:clamp(20px,4vw,64px);--max:1440px;--space:clamp(72px,8vw,120px);--radius:30px;--feature-photo-radius:16px}
+*,:before,:after{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);}body.modal-open{overflow:hidden}[hidden]{display:none!important}::selection{background:var(--blue);color:var(--ink)}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:5px}a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue-ink);outline-offset:5px}h1,h2,h3,p,figure{margin:0}p+p{margin-top:18px}main{overflow:clip}.wrap{width:min(var(--max),calc(100% - var(--gutter)*2));margin-inline:auto}.section{padding-block:var(--space)}
+.button{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;max-width:100%;min-height:54px;padding:15px 23px;border:1px solid var(--ink);border-radius:var(--radius-control);background:var(--ink);color:#fff;text-decoration:none;transition:background .2s,transform .2s}.button:hover{transform:translateY(-2px)}.button-small{min-height:44px;padding:11px 20px;gap:22px}.text-link{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;max-width:100%;text-decoration:none;min-height:44px}.text-link{border-bottom:1px solid var(--blue);padding-block:10px}.text-link:hover{color:var(--blue-ink)}.skip-link{position:fixed;left:20px;top:12px;z-index:300;background:#fff;padding:12px 20px;transform:translateY(-180%)}.skip-link:focus{transform:none}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+/* Native training explorer. */
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+/* Footer */
+.site-footer{padding:0 4px 30px}.footer-top{display:flex;justify-content:space-between;align-items:start;gap:40px;padding-bottom:45px}.footer-top>p{color:var(--muted)}.footer-top nav{display:flex;flex-wrap:wrap;gap:22px;max-width:480px}.footer-top nav a{text-decoration:none;min-height:35px}.footer-top nav a:hover{color:var(--blue)}.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;align-items:start;color:var(--muted)}.footer-bottom p{margin:0}.footer-credit{white-space:nowrap}.footer-credit a{text-underline-offset:.2em}.footer-bottom>a{text-decoration:none}
+/* Shared section spacing, panel edges and elevation on both pages. */
+@media screen {
+  body {
+    /* Open layouts provide their own whitespace. Adjacent panels already have inset content. */
+    --section-space: clamp(68px, 44px + 4.5vw, 116px);
+    --panel-gap: clamp(48px, 28px + 3.25vw, 80px);
+    --spread-edge: max(8px, var(--gutter) * .36);
+    --spread-pad: max(20px, var(--gutter) - var(--spread-edge));
+    --spread-width: min(100% - 2 * var(--spread-edge), var(--max) + 2 * var(--spread-pad));
+    --spread-radius: clamp(24px, 2.25vw, 32px);
+    --spread-shadow: 0 18px 40px -28px rgb(22 25 28 / 26%), 0 3px 10px -7px rgb(22 25 28 / 10%);
+    --editorial-inset: max(var(--gutter), (100% - var(--max)) / 2);
+  }
+  @media (max-width: 600px) { body { --spread-pad: 14px; } }
+  @media (max-width: 360px) { body { --spread-pad: 11px; } }
+}
+/* Shared Awake photo or tour on the homepage and in the Melbourne chapter. */
+.venue-video-frame > img[data-photo-slot="location"] {
+  display: block; width: 100%; height: 100%; aspect-ratio: 16/9; object-fit: cover;
+}
+.venue-video-frame { position: relative; isolation: isolate; overflow: hidden; border-radius: inherit; min-width: 0; }
+.venue-video-frame video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: var(--ink);
+}
+.venue-video-frame video:focus-visible { outline: 3px solid var(--blue); outline-offset: -5px; }
+.venue-video-overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; background: rgb(10 14 16 / 25%); pointer-events: none;
+}
+.venue-logo-link {
+  display: block; width: clamp(150px,52%,280px); max-width: calc(100% - 48px);
+  padding: 12px; border-radius: 12px; pointer-events: auto;
+}
+.venue-video-frame .venue-logo-link .venue-logo-overlay {
+  display: block; width: 100%; height: auto; border-radius: 0; filter: drop-shadow(0 2px 6px #0008);
+}
+.venue-logo-link:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+@media (hover: none) {
+  .venue-video-overlay { inset: 12px 12px auto auto; width: 140px; display: block; background: none; }
+  .venue-logo-link { width: 100%; max-width: none; padding: 8px; }
+}
+
+/* Archive viewer. */
+.lightbox{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel);width:96vw;max-width:1200px;max-height:94dvh;padding:20px 25px;overflow:auto}.lightbox::backdrop{background:var(--backdrop)}.lightbox-header,.lightbox-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;}.lightbox button{background:#edf2f7;border:0;border-radius:100px;color:var(--ink);min-height:44px;padding:10px 20px;}.lightbox button:disabled{opacity:.4;cursor:default}.lightbox-close{display:flex;gap:20px;align-items:center}.lightbox figure{margin-block:18px}.lightbox figure img{margin:auto;max-height:65dvh;min-height:100px;max-width:100%;object-fit:contain;border-radius:9px}#lightbox-count{color:var(--muted)}
+@media(max-width:850px){
+  :root{--gutter:26px;--space:80px;--radius:25px}.footer-bottom{flex-wrap:wrap}.footer-top nav{gap:18px 25px;max-width:300px}
+}
+@media(max-width:600px){
+  :root{--gutter:18px;--space:62px;--radius:23px}.footer-top{flex-direction:column;gap:25px;padding-bottom:30px}.footer-top nav{max-width:none;gap:12px 24px;padding:0}.footer-top nav a{min-height:30px}.footer-bottom{gap:15px}.site-footer{padding-bottom:25px}.lightbox{padding:17px;border-radius:20px}.lightbox-header{gap:10px}.lightbox button{padding-inline:14px}.lightbox figure img{max-height:60dvh}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{body{background:white;color:black}.site-header,.reading-progress,.enquiry-dialog,.lightbox,.collection-more,.footer-top nav{display:none!important}.wrap{width:100%}.section{padding-block:28px}}
+
+/* Supplied Shoshin artwork, without altering its colours or proportions. */
+.brand-logo{display:block;width:248px;height:auto;object-fit:contain}
+.site-footer{background:var(--ink);color:#fff;padding:45px 0 30px;--muted:#b4bfca;--line:#ffffff30}
+
+@media print{.site-footer{background:#14181d;color:white;print-color-adjust:exact}}
+
+/* The accent outlines selected controls. */
+.site-footer :is(.footer-top nav,.footer-bottom) a:hover{color:var(--blue)}
+/* Neutral foundations with the wordmark accent for links and actions. */
+/* Keep white labels legible across the entire button. */
+.button{
+  background:#146ca4 var(--action-gradient) bottom / 100% 100% no-repeat border-box;
+  border-color:transparent;
+  color:#fff;
+}
+.button:hover{background-size:100% 114%}
+.button:active{background-size:100% 96%}
+main p a:not(.button,.text-link){
+  color:var(--ink);text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:.18em;
+}
+main p a:not(.button,.text-link):is(:hover,:focus-visible):is(:hover,:focus-visible){color:var(--blue-ink)}
+.link-arrow,:is(.text-link,.chapter-next,.collection-more,.enquiry-back,.lightbox-close,.enquiry-close) > span[aria-hidden]{color:var(--blue)}
+.lightbox button{background:var(--surface-soft)}
+
+/* Keep the sticky footprint stable as the inner navigation contracts. */
+.quick-dock { display:none; }
+:root { --header-height: 82px; }
+html { scroll-padding-top: calc(var(--header-height) + 20px); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  padding-block: 10px;
+  gap: 20px;
+}
+.reading-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.site-header .brand { flex-shrink: 1; min-width: 0; }
+.site-header .brand-logo { width: clamp(196px, 17vw, 236px); max-width: 100%; }
+.main-nav, .header-actions { display: flex; align-items: center; }
+.main-nav { gap: clamp(6px, 1.35vw, 24px); }
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #383d40;
+}
+.main-nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--blue-ink); }
+.header-actions { gap: 12px; }
+.header-actions > .button { white-space: nowrap; gap: 16px; padding-inline: 18px; }
+.site-header a.story-link {
+  justify-content: center;
+  background: transparent;
+  color: var(--blue-ink);
+  border: 2px solid var(--blue);
+  padding-block: 10px;
+}
+.site-header a.story-link:is(:hover,:focus-visible,[aria-current]) {
+  border-color: currentColor;
+}
+.site-header a.story-link[aria-current] { background: var(--surface-soft); }
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+.menu-toggle:is(:hover,[aria-expanded="true"]) { border-color: var(--blue); }
+.menu-toggle span { position: relative; width: 16px; height: 16px; color: var(--blue-ink); }
+.menu-toggle span::before, .menu-toggle span::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateY(-3px);
+}
+.menu-toggle span::after { transform: translateY(3px); }
+.menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+
+@media (min-width: 1051px) {
+  /* Match the two action gaps, including the last link’s 10px of padding. */
+  .header-inner { --action-gap: clamp(24px, 3.2vw, 52px); gap: calc(var(--action-gap) - 10px); }
+  .main-nav { margin-inline-start: auto; }
+  .header-actions { gap: var(--action-gap); }
+}
+/* Only phones move Our Story into the disclosure. display:none also removes
+   the unused link from keyboard navigation and the accessibility tree. */
+.main-nav .story-link { display: none; }
+@media (max-width: 1150px) {
+  .header-actions > .button { padding-inline: 14px; gap: 12px; }
+  .main-nav { gap: 4px; }
+}
+@media (max-width: 1050px) {
+  :root { --header-height: 72px; }
+  .menu-toggle:not([hidden]) { display: flex; }
+  .site-header:has(.menu-toggle:not([hidden])) .main-nav {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto auto;
+    display: none;
+    width: max-content;
+    max-width: 100%;
+    max-height: calc(100dvh - var(--header-height) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px #14181d14;
+  }
+  .site-header:has(.menu-toggle:not([hidden])) .main-nav.is-open { display: flex; }
+  .main-nav a { padding: 12px 14px; border-radius: 8px; white-space: normal; }
+  .main-nav a[aria-current="location"] { background: var(--surface-soft); }
+  .site-header:has(.menu-toggle[hidden]) { position: relative; }
+  .site-header:has(.menu-toggle[hidden]) .header-inner { flex-wrap: wrap; gap: 8px; }
+  .site-header:has(.menu-toggle[hidden]) .main-nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+  /* Reserve the compact header before deferred scripts run. Browsers without
+     scripting keep the expanded, non-sticky links above the main content. */
+  @media (scripting: enabled) {
+    .site-header:has(.menu-toggle[hidden]) .main-nav { display: none; }
+    .site-header:has(.menu-toggle[hidden]) .header-inner { flex-wrap: nowrap; }
+    .site-header .menu-toggle[hidden] { display: flex !important; visibility: hidden; }
+  }
+  @media (scripting: none) {
+    html { scroll-padding-top: 16px; }
+  }
+}
+@media (min-width: 601px) and (max-width: 720px) {
+  .header-inner, .header-actions { gap: 10px; }
+  .site-header .brand-logo { width: clamp(165px, 28vw, 196px); }
+  .header-actions > .button { padding-inline: 12px; gap: 10px; }
+}
+@media (max-width: 600px) {
+  :root { --header-height: 66px; }
+  .main-nav .story-link { display: inline-flex; }
+  .header-inner { gap: 10px; }
+  .site-header .brand-logo { width: min(54vw, 206px); }
+  .header-actions > .button { display: none; }
+}
+
+/* Frost only the bar itself. The sticky footprint never changes height, so
+   the chapter tracker, anchor offsets and pointer targets stay in place. */
+@media screen {
+  .site-header {
+    --compact-x: max(10px, calc(var(--gutter) - 18px), calc((100% - var(--max)) / 2 - 20px));
+    --compact-y: 9px;
+    --float-x: 0px;
+    --float-y: 0px;
+    isolation: isolate;
+    pointer-events: none;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: var(--float-y) var(--float-x);
+    pointer-events: auto;
+    background: var(--white);
+    box-shadow: 0 1px var(--line);
+    border-radius: 0;
+  }
+  .site-header.compact {
+    background: linear-gradient(#f5f5f2da, transparent) top / 100% 50% no-repeat;
+    --float-x: var(--compact-x);
+    --float-y: var(--compact-y);
+  }
+  .site-header.compact::before {
+    border-radius: var(--radius-nav);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--frost,none);
+    backdrop-filter: var(--frost,none);
+    box-shadow: var(--shadow-float), inset 0 0 0 1px var(--glass-border);
+  }
+  .header-inner { pointer-events: auto; }
+  .reading-progress {
+    --rail-end: 0px;
+    bottom: calc(var(--float-y) - 1px);
+    left: var(--rail-end);
+    width: calc(100% - 2 * var(--rail-end));
+    border-radius: 4px;
+  }
+  .compact .reading-progress { --rail-end: calc(var(--float-x) + var(--radius-nav)); }
+  .site-header .menu-toggle { border-radius: var(--radius-control); }
+  .site-header:has(.menu-toggle:not([hidden])) .main-nav.is-open {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--frost,none);
+    backdrop-filter: var(--frost,none);
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-float);
+  }
+  @media (max-width: 1050px) {
+    .site-header { --compact-y: 6px; --radius-nav: 16px; }
+    .site-header.compact .menu-toggle { background-color: transparent; }
+    .site-header:has(.menu-toggle:not([hidden])) .main-nav { inset-block-start: calc(100% + 8px - var(--float-y)); }
+    .main-nav a[aria-current="location"] { color: var(--blue-ink); background: #1119230a; }
+  }
+  @media (max-width: 600px) {
+    .site-header { --compact-y: 5px; --compact-x: 8px; }
+    /* The existing home, enquiry and menu actions remain in place. Two
+       shortcuts occupy the space freed when the wordmark becomes its symbol. */
+    .site-header:has(.menu-toggle:not([hidden])) .brand {
+      width: min(47vw,206px);
+      min-height: 44px;
+      overflow: clip;
+    }
+    .site-header:has(.menu-toggle:not([hidden])) .brand-logo {
+      width: 100%;
+      flex-shrink: 0;
+      clip-path: inset(0);
+    }
+    .site-header.compact:has(.menu-toggle[aria-expanded="false"]:not([hidden])) .brand {
+      width: 32px;
+      flex-shrink: 0;
+    }
+    .site-header.compact:has(.menu-toggle[aria-expanded="false"]:not([hidden])) .brand-logo {
+      width: 214px;
+      max-width: none;
+      clip-path: inset(0 87.85% 0 0);
+    }
+    .site-header.compact:has(.menu-toggle[aria-expanded="false"]:not([hidden])) .quick-dock {
+      display: flex;
+      flex: 1 1 0;
+      container-type: inline-size;
+      min-width: 0;
+      max-width: 240px;
+      justify-content: center;
+      gap: 2px;
+    }
+    .quick-dock a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding-inline: clamp(5px, 1.8vw, 11px);
+      white-space: nowrap;
+      text-decoration: none;
+      color: #32373a;
+      border-radius: var(--radius-control);
+    }
+    .quick-dock a:focus-visible { outline-offset: -3px; }
+    .quick-dock a[aria-current] { color: var(--blue-ink); background: rgb(19 39 54 / 5%); }
+    .quick-dock a::after {
+      content: "";
+      position: absolute;
+      inset: auto calc(50% - 10px) 3px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+      transform: scaleX(0);
+    }
+    .quick-dock a[aria-current]::after { transform: scaleX(1); }
+    .quick-dock .ui-icon { flex: none; }
+    @container (max-width: 14.4rem) {
+      .quick-dock a .ui-icon { display: none; }
+    }
+    @container (max-width: 9.25rem) {
+      .quick-dock a span { display: none; }
+      .quick-dock a .ui-icon { display: block; }
+    }
+    @container (max-width: 88px) {
+      .quick-dock a { display: none; }
+    }
+  }
+  @media (max-width: 365px) {
+    .site-header:has(.menu-toggle:not([hidden])) .brand { width: 41vw; }
+  }
+  @media (max-width: 390px) {
+    .site-header.compact .header-inner { gap: 4px; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .site-header::before {
+      transition: inset var(--settle) var(--ease-out), border-radius var(--settle) var(--ease-out),
+        box-shadow var(--settle), background-color var(--settle);
+    }
+    .reading-progress {
+      transition: left var(--settle) var(--ease-out), width var(--settle) var(--ease-out),
+        bottom var(--settle) var(--ease-out);
+    }
+    .site-header .brand .brand-logo {
+      transition: transform var(--settle) var(--ease-out), clip-path var(--settle) var(--ease-out);
+    }
+    .quick-dock a { transition: var(--control-transition); }
+    .quick-dock a::after { transition: transform var(--settle) var(--spring); }
+    .quick-dock a:active { transform: scale(.96); }
+    .compact .quick-dock a { animation: dock-in var(--settle) 75ms var(--ease-out) backwards; }
+    .compact .quick-dock a + a { animation-delay: 110ms; }
+  }
+  @media (forced-colors:active) {
+    .site-header.compact, .site-header::before { background: Canvas; }
+    .site-header::before { outline: 1px solid; }
+    .reading-progress, .quick-dock a::after { display: none; }
+    .menu-toggle span::before, .menu-toggle span::after {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+    .quick-dock a[aria-current] { text-decoration: underline; border: 1px solid LinkText; }
+    .quick-dock a .ui-icon { color: LinkText; }
+  }
+}
+@keyframes dock-in { from { opacity: 0; transform: translateX(6px); } }
+
+@media print{.site-header .main-nav{display:none!important}}
+
+/* On Home the bio sets the portrait height. Crop the square source from
+   below the face, keeping the original file and About portrait intact. */
+@media screen {
+  .home-page .coach-feature-grid { container-type: inline-size; }
+  .home-page .coach-feature figure { position: relative; align-self: stretch; }
+  .home-page .coach-feature figure img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  .coach-feature-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .home-page .coach-feature .coach-feature-copy > * { margin-block: 0; }
+}
+
+@media screen and (min-width:768px) {
+  .home-page .coach-feature-grid {
+    grid-template-columns: minmax(0,.88fr) minmax(0,1fr);
+    gap: min(5vw,78px);
+    align-items: stretch;
+  }
+}
+@media screen and (max-width:767px) {
+  .home-page .coach-feature-grid { grid-template-columns: 1fr; gap: 22px; }
+  .home-page .coach-feature figure { width: 100%; aspect-ratio: 5/3; }
+  .home-page .coach-feature figure { max-width: none; }
+}
