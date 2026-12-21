@@ -143,7 +143,8 @@ else {
   assert(html.includes('src="assets/reviews.js" defer'));
   assert(html.includes('assets/icons.svg#client-reviews') && html.includes('</svg>Client reviews</p>'));
   assert.doesNotMatch(html, /featured reviews from Shoshin/);
-  assert.match(html, /id="testimonials-title">Real people\. <span>Real progress\.<\/span><\/h2>\s*<p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios\.<\/span><span class="review-context-compact">Reviews from our former Cairns studios\.<\/span><\/p>/);
+  assert.match(html, /id="testimonials-title">Real people\. <span>Real progress\.<\/span><\/h2>\s*<\/header>/);
+  assert.match(html, /<div class="review-controls" hidden>[\s\S]*?<\/button>\s*<\/div>\s*<p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios\.<\/span><span class="review-context-compact">Reviews from our former Cairns studios\.<\/span><\/p>/);
   assert(html.indexOf('id="featured-review"') < html.indexOf('class="review-filters"'));
   assert.doesNotMatch(html, /featured client reviews|review-progress-label/);
   const chips = [...html.matchAll(/name="review-topic" value="([^"]+)"[^>]*><span>([^<]+) <small aria-hidden="true">(\d+)<\/small>/g)];

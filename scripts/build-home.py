@@ -236,7 +236,6 @@ def testimonial_section(placement):
         <header class="review-heading">
           <p class="eyebrow">{site_icon('client-reviews')}Client reviews</p>
           <h2 id="testimonials-title">Real people. <span>Real progress.</span></h2>
-          <p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios.</span><span class="review-context-compact">Reviews from our former Cairns studios.</span></p>
         </header>
         <div class="review-spotlight" id="featured-review" role="region" aria-label="Featured review">
           <svg class="review-mark" width="56" height="40" viewBox="0 0 56 40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 40V23L13 0h12l-9 20h7v20Z"/><path d="M30 40V23L43 0h12l-9 20h7v20Z"/></svg>
@@ -252,6 +251,7 @@ def testimonial_section(placement):
         <button type="button" class="review-next" aria-label="Next reviews" aria-controls="testimonials-track">{next_icon}</button>
         <button type="button" class="review-autoplay" aria-label="Pause automatic reviews" title="Pause automatic reviews" aria-controls="testimonials-track"><span data-review-pause>{pause_icon}</span><span data-review-play hidden>{play_icon}</span></button>
       </div>
+      <p class="review-context type-small"><span class="review-context-full">Experiences shared by members of Shoshin Movement's former Cairns studios.</span><span class="review-context-compact">Reviews from our former Cairns studios.</span></p>
     </div>
     <dialog class="review-reader" aria-labelledby="review-reader-title">
       <div class="review-reader-header"><h3 id="review-reader-title">Client review</h3>
