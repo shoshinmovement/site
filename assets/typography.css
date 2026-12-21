@@ -1,6 +1,6 @@
 /* Shoshin Movement typography
  * Edit this scale to change type across both pages.
- * Layout, spacing and colours belong in styles.css and home.css.
+ * Shared layout and text spacing live in spacing.css.
  */
 
 /* 1. Brand fonts */
@@ -39,18 +39,24 @@
   --type-body: 1rem;
   --type-small: .875rem;
   --type-label: .75rem;
-  --type-eyebrow: .875rem;
+  --type-eyebrow: var(--type-small);
   --type-hero-eyebrow: .9375rem;
-  --type-caption: .75rem;
+  --type-caption: var(--type-label);
   --type-nav: .8125rem;
   --type-button: .8125rem;
   --type-input: 1rem;
   --type-stat: clamp(26px, calc(.375rem + 3vw), 48px);
-  --type-stat-caption: .875rem;
+  --type-stat-caption: var(--type-small);
+  --type-ratio: clamp(44px, 4.75vw, 66px);
   --type-icon: 20px;
   --leading-heading: 1.08;
   --leading-body: 1.75;
   --leading-ui: 1.5;
+  --leading-compact: 1.6;
+  --leading-lead: 1.55;
+  --tracking-eyebrow: .08em;
+  /* Amsi Pro Narrow space above the capitals, used for photo alignment. */
+  --heading-cap-offset: calc(var(--type-h2) * .31);
   --tracking-heading: -.025em;
   --weight-body: 400;
   --weight-hero-copy: var(--weight-body);
@@ -86,32 +92,34 @@ h2, .type-h2 { font-size: var(--type-h2); }
 h3, .type-h3 { font-size: var(--type-h3); }
 h4, .type-h4 { font-size: var(--type-h4); }
 .name-heading { white-space: nowrap; text-wrap: nowrap; }
-.type-body { font-size: var(--type-body); line-height: var(--leading-body); }
-.type-small { font-size: var(--type-small); line-height: var(--leading-body); }
-.lead, .type-lead, .hero-service-line {
+.lead, .type-lead, .hero-service-line, .coach-experience {
   font-size: var(--type-lead);
-  line-height: 1.55;
+  line-height: var(--leading-lead);
   letter-spacing: -.02em;
 }
-.hero-service-line { font-weight: var(--weight-hero-copy); line-height: 1.5; text-wrap: balance; }
-.type-label { font-size: var(--type-label); }
+.hero-service-line { font-weight: var(--weight-hero-copy); line-height: var(--leading-ui); text-wrap: balance; }
 .eyebrow, .type-label {
   font-weight: var(--weight-ui);
-  line-height: 1.6;
-  letter-spacing: .035em;
+  line-height: var(--leading-compact);
 }
-.eyebrow { font-size: var(--type-eyebrow); text-wrap: balance; }
+.type-label { font-size: var(--type-label); letter-spacing: .035em; }
+.eyebrow {
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
 figcaption, .type-caption{
   font-size: var(--type-caption);
   line-height: 1.7;
 }
 
 /* 4. Editorial copy, coaching cards and gallery subheadings */
-.editorial-heading > p, .training-menu-intro,
+.type-body, .editorial-heading > p, .training-menu-intro,
 .philosophy-copy > p,
 .founder-copy p, .founder-training p, .chapter-copy > p:not(.lead, .community-thanks),
 .training-location p:not(.eyebrow), .practical-faq details > p,
-.continuing p {
+.continuing p, .conversion-grid > div > p:not(.eyebrow) {
   font-size: var(--type-body);
   line-height: var(--leading-body);
 }
@@ -120,7 +128,7 @@ figcaption, .type-caption{
   font-weight: var(--weight-body);
   line-height: var(--leading-body);
 }
-.training-offer ul,
+.type-small,
 .training-location address, .faq-contact,
 .footer-top > p {
   font-size: var(--type-small);
@@ -133,16 +141,9 @@ figcaption, .type-caption{
 }
 @media (max-width: 600px) {
   .discipline-copy h3 { font-size: clamp(1rem, 4.8vw, 1.3125rem); text-wrap: balance; }
-  .discipline-copy p { font-size: .875rem; line-height: 1.5; }
+  .discipline-copy p { line-height: var(--leading-ui); }
 }
-.coach-experience{
-  font-size: var(--type-lead);
-  font-weight: var(--weight-ui);
-  line-height: 1.55;
-  letter-spacing: -.02em;
-}
-
-.conversion-grid > div > p:not(.eyebrow) { font-size: var(--type-body); line-height: var(--leading-body); }
+.coach-experience { font-weight: var(--weight-ui); }
 
 /* 5. Navigation, links, buttons and form controls */
 .main-nav a, .menu-toggle { font-size: var(--type-nav); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
@@ -156,8 +157,8 @@ figcaption, .type-caption{
   font-weight: var(--weight-body);
   line-height: 1;
 }
-.practical-faq summary { font-size: var(--type-body); font-weight: var(--weight-ui); line-height: 1.5; }
-.footer-bottom { font-size: var(--type-caption); line-height: 1.6; }
+.practical-faq summary { font-size: var(--type-body); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
+.footer-bottom { font-size: var(--type-caption); line-height: var(--leading-compact); }
 
 /* Leave room for the disclosure icon on tablet and phone widths. */
 @container (min-width: 43.5rem) and (max-width: 50rem) {
@@ -193,7 +194,7 @@ figcaption, .type-caption{
 .journey-choice strong { font-weight: 650; }
 .goal-tiles strong { font-size: var(--type-small); line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
 .format-options .journey-choice { font-size: var(--type-small); line-height: 1.45; font-weight: var(--weight-body); }
-.format-options strong { font-size: 1.0625rem; text-wrap: pretty; letter-spacing: -.025em; }
+.format-options strong { font-size: 1.0625rem; text-wrap: pretty; letter-spacing: var(--tracking-heading); }
 .enquiry-review strong { font-weight: 500; }
 .contact-field label span, .field-error { font-size: var(--type-caption); font-weight: var(--weight-body); }
 .contact-field input, .enquiry-dialog textarea {
@@ -203,7 +204,7 @@ figcaption, .type-caption{
 @media (max-width: 600px) {
   .enquiry-dialog legend, #enquiry-title { font-size: clamp(1.75rem, 7.7vw, 2.15rem); }
   .enquiry-progress li, .goal-extras label { font-size: var(--type-caption); }
-  .format-options strong { font-size: 1rem; }
+  .format-options strong { font-size: var(--type-body); }
 }
 @media (max-width: 365px) {
   .goal-tiles strong, .enquiry-navigation .button, .journey-unsure { font-size: var(--type-button); }
@@ -212,7 +213,7 @@ figcaption, .type-caption{
 .studio-gallery img, .lightbox #lightbox-image {
   font-size: 0; color: transparent;
 }
-.lightbox-header { font-size: var(--type-small); font-weight: var(--weight-ui); line-height: 1.6; }
+.lightbox-header { font-size: var(--type-small); font-weight: var(--weight-ui); line-height: var(--leading-compact); }
 
 /* 6. Experience figures: shared size, including the word Thousands */
 .experience-strip strong{
@@ -234,30 +235,29 @@ figcaption, .type-caption{
   font-weight: var(--weight-ui);
 }
 .review-context { text-wrap: balance; }
-.review-heading .eyebrow { letter-spacing: .08em; text-transform: uppercase; }
 .review-options label { font-weight: 500; }
-.review-picker select { font: inherit; font-weight: 500; font-size: 1rem; }
+.review-picker select { font: inherit; font-weight: 500; font-size: var(--type-body); }
 .review-person strong { font-size: var(--type-body); line-height: 1.35; font-weight: var(--weight-ui); }
 .review-person time, .review-position, .review-options small {
   font-size: var(--type-caption);
-  line-height: 1.5;
+  line-height: var(--leading-ui);
 }
 .review-position, .review-options small { font-variant-numeric: tabular-nums; }
 .review-stars { font-size: clamp(1.1875rem, 1.5vw, 1.3125rem); line-height: 1; letter-spacing: .05em; }
-.review-copy, .review-more p { font-size: clamp(.9375rem, 1.09vw, 1.0625rem); line-height: 1.6; text-wrap: pretty; }
+.review-copy, .review-more p { font-size: clamp(.9375rem, 1.09vw, 1.0625rem); line-height: var(--leading-compact); text-wrap: pretty; }
 .review-reader-body blockquote { font-size: clamp(1.0625rem, 1.45vw, 1.25rem); line-height: 1.65; }
 .review-reader-header h3 { font-size: var(--type-h4); }
 @media (max-width: 750px) {
   .review-heading h2 { font-size: min(9.2cqi, 2.8125rem); }
 }
 
-/* 8. Responsive scale; component styles do not override these sizes */
+/* 8. Responsive scale */
 @media (min-width: 851px) {
   .desktop-inline-heading { white-space: nowrap; text-wrap: nowrap; }
 }
 @media (min-width: 601px) and (max-width: 1050px) {
   :root {
-    --type-stat-caption: .75rem;
+    --type-stat-caption: var(--type-caption);
   }
 }
 @media (max-width: 600px) {
@@ -268,6 +268,7 @@ figcaption, .type-caption{
     --type-h4: 21px;
     --type-lead: 20px;
     --type-stat: clamp(18px, 5vw, 26px);
+    --type-ratio: 44px;
     --type-stat-caption: clamp(.625rem, 2.75vw, .75rem);
   }
 }
@@ -275,19 +276,7 @@ figcaption, .type-caption{
   :root { --type-h1: 36px; --type-h2: 28px; --type-h3: 23px; --type-h4: 19px; --type-body: 12px; }
 }
 
-/* Supporting story copy uses the shared body role. */
-
-/* Coaching comparison and story shortcuts share established type roles. */
-.coaching-ratio strong{font-family:var(--font-heading);font-size:var(--type-ratio);font-weight:var(--weight-heading);line-height:1;letter-spacing:var(--tracking-heading)}
-.coaching-ratio span{font-size:var(--type-small);line-height:1.5}
-
-/* Editorial labels and service ratios support the shared heading hierarchy. */
-:root{--type-ratio:clamp(44px,4.75vw,66px)}
-.coaching-band .eyebrow,.home-page .disciplines-section .eyebrow,.home-page .coach-feature-copy>.eyebrow,.home-page .venue-copy>.eyebrow,.home-page .practical-faq .eyebrow,.brand-conversion .eyebrow{letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:600px){:root{--type-ratio:44px}}
-
-/* Homepage editorial details. */
-.approach-opening > .eyebrow { letter-spacing: .08em; text-transform: uppercase; }
+/* 9. Homepage editorial details. */
 .approach-place { font-weight: var(--weight-ui); }
 .approach-summary { font-size: var(--type-lead); line-height: 1.35; letter-spacing: -.02em; }
 .approach-summary span { display: block; }
@@ -312,6 +301,8 @@ figcaption, .type-caption{
 .hero-offering {
   container-type: inline-size;
   font-size: var(--type-hero-eyebrow);
+  letter-spacing: .035em;
+  text-transform: none;
   text-wrap: wrap;
 }
 .hero-place { white-space: nowrap; }
@@ -354,9 +345,8 @@ figcaption, .type-caption{
 #lightbox-count { font-size: var(--type-small); font-variant-numeric: tabular-nums; }
 .lightbox .lightbox-close span { font-size: 24px; line-height: 1; }
 .archive-title h1 { font-size: min(4vw, 4.125rem); font-size: clamp(1.5rem, 10.5cqi, 4.125rem); }
-.studio-tools .collection-more { font: inherit; font-weight: 600; font-size: var(--type-button); line-height: 1.25; }
-.archive-title p:last-of-type { font-size: clamp(1rem,1.4vw,1.25rem); line-height: 1.55; text-wrap: pretty; }
-.about-page #main .eyebrow { text-transform: uppercase; letter-spacing: .08em; }
+.studio-tools .collection-more { font: inherit; font-weight: var(--weight-ui); font-size: var(--type-button); line-height: 1.25; }
+.archive-title p:last-of-type { font-size: clamp(1rem,1.4vw,1.25rem); line-height: var(--leading-lead); text-wrap: pretty; }
 .story-intro h2 { font-size: clamp(2rem, 3.35vw, 3.375rem); }
 .chapter-place, .founder-role, .studio-label {
   font-size: var(--type-small); font-weight: var(--weight-ui); line-height: 1.45;
@@ -364,17 +354,21 @@ figcaption, .type-caption{
 .studio-label { font-size: clamp(.9375rem, 1.35vw, 1.25rem); text-wrap: balance; }
 .studio-year { font-size: var(--type-small); font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1.35; }
 .chapter-copy .lead { font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.45; font-weight: 500; }
-.studio-collection .collection-count { font-size: var(--type-small); line-height: 1.6; }
+.studio-collection .collection-count { font-size: var(--type-small); line-height: var(--leading-compact); }
 .community-thanks {
-  font: 500 clamp(1.125rem, 1.45vw, 1.375rem)/1.35 var(--font-body); letter-spacing: -.025em; text-wrap: pretty;
+  font: 500 clamp(1.125rem, 1.45vw, 1.375rem)/1.35 var(--font-body); letter-spacing: var(--tracking-heading); text-wrap: pretty;
 }
 .founder-copy p, .founder-training p, .founder-training figcaption { text-wrap: pretty; }
 .credential-list dt { font-weight: var(--weight-ui); }
+@media (max-width: 600px) {
+  #credentials-title { font-size: clamp(var(--type-h2), 9.8vw, 56px); }
+  #credentials-title span::first-letter { text-transform: uppercase; }
+}
 .continuing h3 { font-size: var(--type-h4); }
 @media (max-width: 850px) {
   .archive-title p:last-of-type { font-size: .9375rem; }
   @media (min-width: 681px) and (max-width: 760px) {
-    .archive-title p:last-of-type { font-size: .875rem; line-height: 1.45; }
+    .archive-title p:last-of-type { font-size: var(--type-small); line-height: 1.45; }
   }
 }
 @media (max-width: 680px) {
@@ -392,7 +386,7 @@ figcaption, .type-caption{
   .brand-conversion h2 { font-size: clamp(2.75rem, 7.25cqi, 6.375rem); line-height: 1.02; }
   .brand-conversion .conversion-grid > .conversion-action > p {
     font-size: clamp(var(--type-body), 1.38cqi, 1.1875rem);
-    line-height: 1.6; letter-spacing: -.012em; text-wrap: pretty;
+    line-height: var(--leading-compact); letter-spacing: -.012em; text-wrap: pretty;
   }
   .brand-conversion .conversion-action .button { font-size: var(--type-body); }
 }
@@ -402,10 +396,18 @@ figcaption, .type-caption{
 }
 
 /* Coaching formats, training app and progression */
+.coaching-ratio strong {
+  font-family: var(--font-heading);
+  font-size: var(--type-ratio);
+  font-weight: var(--weight-heading);
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+}
+.coaching-ratio span { font-size: var(--type-small); line-height: var(--leading-ui); }
 .coaching-band .solo-offer .coaching-ratio strong { font-size: calc(.86 * var(--type-ratio)); line-height: 1.163; }
 .coaching-band .training-offer > h3 + p { text-wrap: pretty; }
 .app-benefits, .coaching-steps p {
-  font-size: var(--type-small); line-height: 1.6; text-wrap: pretty;
+  font-size: var(--type-small); line-height: var(--leading-compact); text-wrap: pretty;
 }
 .connected-copy h3 + p { font-size: var(--type-body); line-height: 1.65; text-wrap: pretty; }
 .app-benefits { font-weight: var(--weight-ui); }
@@ -414,5 +416,5 @@ figcaption, .type-caption{
 @media (max-width: 600px) {
   .connected-copy h3 + p { font-size: var(--type-small); }
   .app-benefits { font-size: .8125rem; line-height: 1.42; }
-  .coaching-steps p { line-height: 1.5; }
+  .coaching-steps p { line-height: var(--leading-ui); }
 }

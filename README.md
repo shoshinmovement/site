@@ -21,7 +21,9 @@ Use Python 3.11 with Pillow 11.3.0 to rebuild HTML. Existing production pages an
 - Edit the homepage main element in `content/home-main.html`. The gallery order on Home is in `content/approach-gallery.json`. Use `content/home-images.json` for featured images, `content/training.json` for the six disciplines and `content/testimonials.json` for the reviews. See [homepage](content/homepage.README.md) and [review notes](content/testimonials.README.md).
 - Edit the About narrative in `about.html`. Leave generated gallery blocks, the shared venue image, invitation and enquiry form to the builders. Keep page heads, main navigation and footers aligned in both HTML files.
 - Edit `content/enquiry-dialog.html` and `content/contact.json` for [enquiries](content/contact.README.md). The Web3Forms access key is an intentionally public submission identifier. Keep dashboard secrets and recipient details out of this tree.
-- `styles.css` owns shared layout, palette, spacing and surfaces. `assets/typography.css` owns type, `home.css` owns homepage layout, and component sheets in `assets/` cover chapters, reviews, motion, galleries and enquiries. Shared behaviour is in `app.js` and `experience.js`. Keep the deferred script order in both heads.
+- `assets/spacing.css` controls page gutters, section padding, panel gaps and editorial spacing across both pages. Adjust `--eyebrow-gap` for the space below a section label, `--heading-gap` for the space before body copy and `--paragraph-gap` between paragraphs. The eyebrow supplies its own bottom margin, so avoid adding another gap above the heading.
+- `assets/typography.css` defines the responsive heading, body, label and interface styles. Keep font and text settings here. The photographic heroes and narrow text beside images have specific fit rules.
+- `styles.css` owns the palette, shared controls and surfaces. `home.css` owns homepage layout, and component sheets in `assets/` cover chapters, reviews, motion, galleries and enquiries. Shared behaviour is in `app.js` and `experience.js`. Keep the deferred script order in both heads.
 
 ```sh
 python scripts/build-home.py

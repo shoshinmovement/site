@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = new Map(await Promise.all(['index.html', 'about.html'].map(async name => [name, await readFile(path.join(root, name), 'utf8')])));
 const html = pages.get('index.html');
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-const stylesheets = await Promise.all(['styles.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
+const stylesheets = await Promise.all(['styles.css', 'assets/spacing.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
 const css = stylesheets.map(sheet => sheet.source).join('\n');
 const script = await readFile(path.join(root, 'app.js'), 'utf8');
 const manifest = JSON.parse(await readFile(path.join(root, 'content/gallery.json'), 'utf8'));
@@ -121,9 +121,16 @@ for (const [name, source] of pages) {
 }
 for (const sheet of stylesheets) {
   for (const match of sheet.source.matchAll(/url\('([^']+)'\)/g)) await access(path.resolve(root, path.dirname(sheet.name), match[1]));
-  if (sheet.name !== 'assets/typography.css') assert(!/(?:[;{])\s*(?:font(?:-[a-z-]+)?|line-height|letter-spacing|text-wrap)\s*:/i.test(sheet.source), 'Type styling belongs in assets/typography.css');
+  if (sheet.name !== 'assets/typography.css') assert(!/(?:[;{])\s*(?:font(?:-[a-z-]+)?|line-height|letter-spacing|text-wrap|text-transform)\s*:/i.test(sheet.source), 'Type styling belongs in assets/typography.css');
+  if (sheet.name !== 'assets/spacing.css') {
+    assert(!/--(?:eyebrow-gap|paragraph-gap|heading-gap|subheading-gap|card-heading-gap|section-space|panel-gap)\s*:/.test(sheet.source), sheet.name + ': set shared spacing in assets/spacing.css');
+  }
 }
-for (const source of pages.values()) assert(source.includes('href="assets/typography.css"'), 'Every page loads the shared type scale');
+for (const [name, source] of pages) {
+  for (const file of ['spacing', 'typography']) {
+    assert.equal(source.split('href="assets/' + file + '.css"').length, 2, name + ': load the shared ' + file + ' stylesheet once');
+  }
+}
 assert.match(css, /prefers-reduced-motion/);
 assert(!/Lora|Georgia|serif|italic|cursive/i.test(css.replaceAll('sans-serif', 'sans').replaceAll('Sans-serif', 'sans')), 'Sans-serif styling only');
 assert(!html.includes('id="history"') && !html.includes('id="gallery"'), 'Full story and archive belong on About');
@@ -576,5 +583,5 @@ const interests = JSON.parse(await readFile(path.join(root, 'content/training.js
   .filter(item => !(contactConfig.excludedInterestIds || []).includes(item.id));
 assert.equal((html.match(/data-interest-id="/g) || []).length, interests.length);
 for (const interest of interests) assert(html.includes('data-interest-id="' + interest.id + '"'));
-console.log(`PASS: both pages, links, assets, ARIA, metadata, typography, timeline order, ${manifest.length} static gallery links and credentials.`);
+console.log(`PASS: both pages, links, assets, ARIA, metadata, shared spacing and typography, timeline order, ${manifest.length} static gallery links and credentials.`);
 console.log('PASS: mobile menu, grid and gallery entry, filmstrip, keyboard, swipe, drag, studio boundaries, focus return and native-link fallback.');

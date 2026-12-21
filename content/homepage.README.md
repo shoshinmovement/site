@@ -12,4 +12,4 @@ Edit the main content in `home-main.html` and follow the [build instructions](..
 
 ## Shared styling
 
-Change type in `assets/typography.css`. Layout uses `--section-space` for open sections and `--panel-gap` between adjacent surfaces in `styles.css`. Retain sufficient contrast on both backgrounds. Keep icon IDs in `assets/icons.svg` aligned with template markers. See `content/sources.json` and `assets/licenses/tabler-icons.txt` for provenance.
+Change type in `assets/typography.css`. Change shared spacing in `assets/spacing.css`. Use `--section-space` for open sections and `--panel-gap` between adjacent surfaces. Retain sufficient contrast on both backgrounds. Keep icon IDs in `assets/icons.svg` aligned with template markers. See `content/sources.json` and `assets/licenses/tabler-icons.txt` for provenance.

@@ -36,7 +36,6 @@
 .review-band :focus-visible, .hero-reviews:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .review-heading { container-type: inline-size; }
 .review-heading .eyebrow { color: #e1e7eb; }
-.review-heading h2 { margin: clamp(12px, 1.1vw, 18px) 0 0; }
 .review-heading h2 span { color: var(--blue); }
 .review-context { margin-top: var(--subheading-gap); color: var(--review-muted); }
 .review-context-compact { display: none; }

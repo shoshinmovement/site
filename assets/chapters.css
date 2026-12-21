@@ -1,8 +1,4 @@
 /* Editorial story, using the same page gutters, panel sizes and elevation as Home. */
-.about-page #main {
-  --story-gap: clamp(32px, 5vw, 76px);
-  padding-top: clamp(14px, 1.6vw, 24px);
-}
 .about-hero, .studio-history {
   border-radius: var(--spread-radius);
   box-shadow: var(--spread-shadow);
@@ -32,17 +28,13 @@
     #14191d99 33%, #14191d55 45%, #14191d20 57%, transparent 70%);
 }
 .archive-title .eyebrow { color: #e2e6e8; }
-#about-title { margin: clamp(18px, 2vw, 30px) 0 var(--heading-gap); }
 #about-title span { display: block; }
 #about-title span:last-child { color: var(--blue); }
 .archive-title p:last-of-type { max-width: min(43ch, 94%); color: #f2f4f6; }
 .story-intro, .credentials-layout, .coach-profile {
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  gap: var(--heading-gap) var(--story-gap);
-  padding-block: var(--section-space, 52px);
-}
-.about-page :is(.story-intro,.coach-profile,.credentials) .eyebrow {
-  color: var(--muted); margin-bottom: clamp(12px, 1.2vw, 18px);
+  gap: var(--heading-gap) var(--column-gap);
+  padding-block: var(--section-space);
 }
 .story-intro {
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -128,16 +120,14 @@
 .studio-chapter {
   scroll-margin-top: var(--studio-offset, 0px);
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.07fr);
-  align-items: start; gap: 22px clamp(32px,4.5vw,70px);
+  align-items: start; gap: var(--heading-gap) clamp(32px,4.5vw,70px);
 }
 .studio-history:not(.enhanced) .studio-chapter + .studio-chapter { border-top: 1px solid var(--line); padding-top: 40px; margin-top: 40px; }
 .studio-chapter:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 6px; }
 .chapter-place { display: flex; align-items: center; gap: 9px; color: var(--muted); }
 .chapter-place .ui-icon { width: 18px; height: 18px; color: var(--blue-ink); flex: none; }
-.chapter-heading h3 { margin-bottom: 14px; }
 .chapter-copy { margin-top: var(--heading-gap); color: var(--muted); }
 .chapter-copy .lead { color: var(--ink); }
-.chapter-copy p + p { margin-top: 13px; }
 .chapter-copy .lead + p { margin-top: var(--subheading-gap); }
 .studio-collection { min-width: 0; container-type: inline-size; }
 .studio-gallery {
@@ -198,15 +188,15 @@
 }
 @media screen {
   .studio-gallery.is-rolling {
-    --gutter: clamp(4px, 1.3cqi, 10px);
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter);
+    --tile-gap: clamp(4px, 1.3cqi, 10px);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tile-gap);
     overflow: clip; touch-action: pan-y pinch-zoom; user-select: none;
   }
   .studio-strip {
-    display: flex; width: calc(100% + var(--gutter)); min-width: 0;
+    display: flex; width: calc(100% + var(--tile-gap)); min-width: 0;
   }
   .studio-strip figure {
-    flex: 0 0 20%; min-width: 0; box-sizing: border-box; padding-right: var(--gutter);
+    flex: 0 0 20%; min-width: 0; box-sizing: border-box; padding-right: var(--tile-gap);
   }
   .studio-strip a { border-radius: clamp(4px, 1.35cqi, 10px); outline-offset: -3px; }
   .studio-strip a:focus-visible { outline: 3px solid var(--blue); }
@@ -230,20 +220,20 @@
 }
 .profile-image { grid-row: 1/3; align-self: stretch; position: relative; border-radius: var(--feature-photo-radius); overflow: clip; }
 .profile-image img { position: absolute; inset: 0; object-position: 50% 13%; }
-.founder-role { margin-top: 10px; color: var(--muted); }
+.founder-role { color: var(--muted); }
 .founder-copy, .continuing p { color: var(--muted); }
 .founder-training {
   grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) min(38%,500px);
   align-content: center;
-  gap: 16px var(--story-gap); margin-top: clamp(16px, 2vw, 30px); color: var(--muted);
+  gap: var(--paragraph-gap) var(--column-gap); margin-top: var(--heading-gap); color: var(--muted);
 }
-.founder-training h3 { color: var(--ink); margin-bottom: var(--subheading-gap); }
+.founder-training h3 { color: var(--ink); }
 .founder-training figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 @media (min-width: 951px) {
   .founder-training > div:first-child { align-self: end; }
 }
 .founder-training img { width: 100%; height: auto; border-radius: var(--feature-photo-radius); }
-.founder-training figcaption { margin-top: 8px; }
+.founder-training figcaption { margin-top: var(--caption-gap); }
 @media (min-width: 681px) and (max-width: 950px) {
   .founder-training > div:last-child { grid-column: 1 / -1; }
   .founder-training figure { grid-row: 1; }
@@ -264,11 +254,10 @@
 .credential-list > div { padding: 15px 0; border-top: 1px solid var(--line); }
 .credential-list > div:first-child { padding-top: 0; border-top: 0; }
 .credential-list > div:last-child { padding-bottom: 0; }
-.credential-list dt { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; }
+.credential-list dt { display: flex; align-items: center; gap: 11px; margin-bottom: var(--caption-gap); }
 .credential-list dt .ui-icon { width: 20px; height: 20px; color: var(--blue-ink); flex: none; }
 .credential-list dd { margin-left: 31px; color: var(--muted); }
 .continuing { align-self: end; }
-.continuing h3 { margin-bottom: var(--subheading-gap); }
 .melbourne-photo {
   min-width: 0; align-self: center; border-radius: var(--feature-photo-radius);
   overflow: clip; background: var(--surface-contrast);
@@ -280,7 +269,7 @@
   .studio-chapter { grid-template-columns: 1.05fr 1fr; }
   .coach-profile { grid-template-columns: .8fr 1fr; }
   .profile-image { grid-row: 1; aspect-ratio: 1.18; align-self: center; }
-  .founder-copy { grid-column: 1/-1; columns: 2; column-gap: var(--story-gap); }
+  .founder-copy { grid-column: 1/-1; columns: 2; column-gap: var(--column-gap); }
   .founder-copy p { break-inside: avoid; }
 }
 @media (min-width: 601px) and (max-width: 850px) {
@@ -318,7 +307,6 @@
   .archive-mosaic { justify-self: end; width: 105%; }
   .archive-title { padding-block: 12px; }
   .archive-title p:last-of-type { max-width: 100%; }
-  #about-title { margin-top: 1.4vw; }
 }
 @media (min-width: 681px) and (max-width: 810px) {
   .archive-mosaic { width: 114%; }
@@ -337,23 +325,37 @@
   .studio-timeline { margin: 20px 0; }
   .studio-timeline a { padding: 10px 3px 12px; }
   .studio-history { padding-block: 26px; }
-  .chapter-heading h3 { margin-bottom: 10px; }
   .chapter-place { align-items: flex-start; gap: 5px; }
   .chapter-place .ui-icon { margin-top: 2px; }
   .coach-profile { grid-template-columns: minmax(0,1fr); }
   .profile-image { grid-row: 2; aspect-ratio: 1.35; }
-  .founder-copy p + p, .founder-training p + p, .philosophy-copy p + p { margin-top: 13px; }
   .melbourne-actions { column-gap: 20px; }
   .melbourne-actions .text-link { gap: 10px; }
 }
 @media (max-width: 375px) {
-  .story-intro { grid-template-areas: "label label" "heading art" "copy copy"; row-gap: 12px; }
+  .story-intro { grid-template-areas: "label label" "heading art" "copy copy"; row-gap: 0; }
   .philosophy-heading { display: contents; }
-  .about-page .story-intro .eyebrow { grid-area: label; margin-bottom: 0; }
+  .about-page .story-intro .eyebrow { grid-area: label; }
   #philosophy-title { grid-area: heading; align-self: center; }
-  .philosophy-copy { margin-top: calc(var(--heading-gap) - 12px); }
+  .philosophy-copy { margin-top: var(--heading-gap); }
 }
 @media (max-width: 600px) {
+  .credentials-layout > header {
+    display: grid; grid-template-columns: minmax(0, 1fr) 38%;
+    column-gap: 4%; align-items: center;
+  }
+  .credentials-layout .eyebrow { grid-column: 1/-1; }
+  @supports (text-box: trim-both cap alphabetic) {
+    /* Restore the normal heading’s top space above both the trimmed title and photo. */
+    .credentials-layout > header { row-gap: var(--heading-cap-offset); }
+    #credentials-title { text-box: trim-both cap alphabetic; }
+  }
+  #credentials-title span { display: block; }
+  /* Let the three lines of type set the row height, independent of the image. */
+  .credentials-photo {
+    margin-top: 0; aspect-ratio: auto; align-self: stretch;
+    contain: size; contain-intrinsic-size: 0; min-height: 0;
+  }
   .studio-timeline { grid-template-columns: repeat(2,minmax(0,1fr)); border: 0; }
   .studio-timeline::after { display: none; }
   .studio-timeline a { position: relative; row-gap: 2px; padding: 8px 3px; border-bottom: 1px solid var(--line); }

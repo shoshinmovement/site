@@ -1,137 +1,47 @@
-/* Commercial homepage. About retains its existing timeline and gallery layout. */
-.home-page{background:var(--paper)}
-
-.home-page .section{padding-block:clamp(72px,7.8vw,112px)}
-.editorial-heading{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:42px}
-.editorial-heading .eyebrow{color:var(--muted);margin-bottom:24px}
-.editorial-heading>p{color:var(--muted);max-width:330px}
-.performance-hero{padding-block:17px 58px}
-
-.performance-hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,5vw,76px);align-items:center;padding-top:46px}
-.primary-actions{display:flex;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:clamp(30px,2.4vw,36px)}
-
-.training-offers{display:grid;align-items:stretch}
-.training-offer{padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;align-items:start;min-width:0;border-radius:8px}
-.semi-private-offer{background:var(--blue);color:white}
-.private-offer{background:#fff;border:1px solid var(--line)}
-
-.training-offer h3{margin-bottom:26px;}
-.training-offer>p{max-width:490px}
-.semi-private-offer>p{color:#eaf4ff}
-.private-offer>p{color:var(--muted)}
-
-.training-offer>.text-link{margin-top:auto}
-
-.semi-private-offer>.button:hover{background:#deedff}
-
-.disciplines-section{background:#fff}
-.discipline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 23px}
-.discipline-card{display:flex;flex-direction:column;text-decoration:none;min-width:0;position:relative;}
-.discipline-media{background:#ecefec;height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:5px}
-.discipline-media img{width:100%;height:100%;object-fit:contain;filter:none}
-.discipline-copy{position:relative;padding:22px 36px 22px 0;border-bottom:1px solid var(--line);flex:1}
-.discipline-copy h3{margin-bottom:15px}
-.discipline-copy p{color:var(--muted);max-width:400px}
-
-.coach-feature{background:#fff}
-.coach-feature-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(45px,7vw,105px);align-items:center}
-.coach-feature figure img{width:100%;height:auto;border-radius:6px}
-
-.coach-feature-copy>.eyebrow{color:#4d6579;margin-bottom:23px}
-.coach-feature-copy h2{margin-bottom:25px}
-.coach-experience{margin-bottom:22px}
-.coach-feature-copy>p:not(.eyebrow):not(.coach-experience){color:#435d73;}
-
-.coach-feature .text-link{margin-top:17px}
-
-.venue-copy>.eyebrow{color:var(--muted);margin-bottom:24px}
-.venue-copy h2{margin-bottom:26px}
-.venue-copy>p:not(.eyebrow){color:var(--muted)}
-.venue-copy address{margin-top:24px}
-.venue-actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px 25px;margin-top:25px}
-.home-page .site-footer{padding-top:45px}
-@media(max-width:1050px){
- .performance-hero-grid{gap:30px}.training-offer{padding:30px}.discipline-grid{gap:27px 19px}.discipline-media{height:220px}.coach-feature-grid{gap:38px}
+/* Homepage section layouts. Shared spacing and type are loaded by both pages. */
+.home-page .site-footer { padding-top: 45px; }
+@media (max-width: 600px) {
+  .home-page .site-footer { padding-top: 34px; }
 }
-@media(max-width:850px){
- .performance-hero{padding-block:12px 45px}.performance-hero-grid{grid-template-columns:1fr 1fr;align-items:start;padding-top:35px;gap:28px}.primary-actions{gap:12px 22px}.performance-hero .button,.performance-hero .text-link{gap:20px}.editorial-heading{gap:30px}.editorial-heading>p{max-width:250px}.training-offers{grid-template-columns:1fr 1fr;gap:15px}.training-offer{padding:25px}.training-offer>.text-link{gap:20px}.discipline-media{height:240px}.coach-feature-grid{grid-template-columns:.9fr 1.1fr;gap:32px}
+.editorial-heading { margin-bottom: var(--subheading-gap); }
+.editorial-heading > p, .training-menu-intro { color: var(--muted); }
+@media (max-width: 850px) {
+  .disciplines-section .editorial-heading { display: flex; }
 }
-@media(max-width:600px){
- .home-page .section{padding-block:62px}.performance-hero{padding-block:10px 35px}.performance-hero-grid{grid-template-columns:1fr;gap:29px;padding-top:28px}.primary-actions{gap:16px 25px}.performance-hero .button,.performance-hero .text-link{gap:24px}.editorial-heading{flex-direction:column;align-items:start;gap:22px;margin-bottom:28px}.editorial-heading .eyebrow{margin-bottom:20px}.editorial-heading>p{max-width:none}.training-offers{grid-template-columns:1fr;gap:18px}.training-offer{padding:28px 25px;border-radius:6px}.training-offer h3{margin-bottom:23px}.training-offer>.text-link{gap:24px}.discipline-grid{gap:25px 12px}.discipline-media{height:160px;border-radius:3px}.discipline-copy{padding:16px 0 34px}.discipline-copy h3{margin-bottom:12px;}.coach-feature-grid{grid-template-columns:1fr;gap:28px}.coach-feature figure{max-width:500px}.coach-feature-copy>.eyebrow{margin-bottom:22px}.coach-feature-copy h2{margin-bottom:24px}.venue-copy>.eyebrow{margin-bottom:22px}.venue-copy h2{margin-bottom:24px}.venue-actions{gap:15px 22px}.venue-actions .button,.venue-actions .text-link{gap:20px}.home-page .site-footer{padding-top:34px}
-}
-@media(max-width:360px){.primary-actions{gap:14px 20px}.discipline-media{height:220px}.discipline-copy{padding-right:30px;padding-bottom:22px}.training-offer{padding-inline:23px}}
-@media(prefers-reduced-motion:reduce){.discipline-card{transition:none}}
-@media print{.discipline-card,.training-offer{break-inside:avoid}}
-
-/* A guided homepage: training, coach, proof, formats, practice and enquiry. */
-
-.training-location{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(30px,6vw,85px);align-items:center;margin-top:clamp(50px,7vw,90px);padding-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
-.training-location img{width:100%;height:auto;border-radius:5px}
-
-.training-location .eyebrow{margin-bottom:16px;color:var(--muted)}
-
-.training-location p:not(.eyebrow),.training-location address{color:var(--muted)}
-.training-location address{margin-top:18px}
-@media(max-width:600px){
-
- .training-location{grid-template-columns:1fr;gap:28px}
+@media print {
+  .discipline-card, .training-offer { break-inside: avoid; }
 }
 
-/* Rounded section panels echo the About page's studio chapters. */
-.home-page{--home-section-gap:clamp(72px,9vw,144px)}
-.home-page .home-panel{width:min(var(--max),calc(100% - var(--gutter)*2));margin:var(--home-section-gap) auto;padding:clamp(28px,4vw,56px);border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-
-.home-page .performance-hero-grid{gap:clamp(28px,4vw,58px);padding-top:34px}
-
-.home-page .coach-feature figure,.home-page .training-location figure{padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:24px}
-.home-page .coach-feature figure img,.home-page .training-location img{border-radius:14px}
-
-.home-page .discipline-card{padding:15px;background:var(--paper);border:1px solid var(--line);border-radius:22px}
-.home-page .discipline-media{border-radius:12px;background:#e9edf1}
-.home-page .discipline-copy{border:0;padding-bottom:10px}
-.home-page .training-offer{border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink)}
-.home-page .semi-private-offer>p{color:var(--muted)}
-
-.home-page .coach-feature-copy>.eyebrow,.home-page .coach-feature figcaption,.home-page .coach-feature-copy>p:not(.eyebrow):not(.coach-experience){color:var(--muted)}
-
-.home-page .training-location{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:24px;gap:34px}
-.home-page .training-location figure{padding:0;border:0}
-
-@media(max-width:850px){.home-page .home-panel{padding:28px}.home-page .discipline-grid{gap:20px 16px}.home-page .discipline-card{padding:12px}}
-@media(max-width:600px){
- .home-page .home-panel{padding:24px 20px;border-radius:24px;margin-block:var(--home-section-gap)}
- 
- .home-page .performance-hero-grid{padding-top:26px}
- 
- .home-page .discipline-grid{gap:16px 12px}
- .home-page .discipline-card{padding:10px;border-radius:18px}
- .home-page .discipline-media{height:145px}
- .home-page .discipline-copy{padding-right:0;padding-bottom:30px}
- 
- .home-page .training-offer{padding:25px 20px}
- 
- .home-page .training-location{padding:20px;gap:24px;margin-top:38px}
+.primary-actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 20px 32px; margin-top: clamp(30px, 2.4vw, 36px);
+}
+@media (max-width: 850px) {
+  .primary-actions { gap: 12px 22px; }
+  .performance-hero .button, .performance-hero .text-link { gap: 20px; }
 }
 
 /* Holly's approved photograph fills the rounded hero; copy remains real text. */
-.home-page .performance-hero.home-panel{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#f8f8f6;border-color:var(--line);color:#fff}
+.home-page .performance-hero.home-panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius); color: var(--white);
+}
 .hero-stage{--hero-inset:clamp(28px,4vw,56px);position:relative;isolation:isolate;overflow:hidden;padding:var(--hero-inset);background:var(--surface-contrast)}
 .hero-stage .primary-actions{position:relative;z-index:2}
 .hero-backdrop{position:absolute;inset:0;pointer-events:none}
 .hero-backdrop img{position:relative;left:16%;width:100%;max-width:none;height:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .home-page .hero-stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#252a2ee8 0%,#252a2ee0 28%,#202429c4 49%,#252a2e0d 85%),linear-gradient(0deg,#252a2e50,transparent 40%)}
 
-.home-page .performance-hero-grid{position:relative;z-index:2;display:block;padding-top:36px}
+.home-page .performance-hero-grid { position: relative; z-index: 2; padding-top: 12px; }
 .home-page .performance-hero-copy{width:54%;max-width:610px}
 .home-page .performance-hero h1 span:last-child{color:var(--blue)}
-.home-page .hero-offering{max-width:540px;margin-bottom:clamp(24px,2vw,30px);color:#fff}
+.home-page .hero-offering{max-width:540px;color:#fff}
 .home-page .hero-service-line{max-width:560px;margin-top:clamp(24px,1.9vw,28px)}
 
 .home-page .performance-hero .text-link{border-color:var(--blue);color:#fff}
 .home-page .performance-hero .text-link:hover{color:var(--blue)}
 
-.training-menu-intro{max-width:850px;color:var(--muted);margin-bottom:32px}
-.home-page .discipline-copy{display:flex;flex-direction:column;padding:20px 0 0}
 @media(max-width:1050px) and (min-width:851px){.home-page .performance-hero-copy{width:60%}.hero-backdrop img{left:0;mask-image:none}}
 @media(max-width:850px){
  .home-page .hero-stage { --photo-height: clamp(164px, 52vw, 410px); }
@@ -142,12 +52,7 @@
      #2b2f3226 calc(var(--photo-height) - 60px), var(--surface-contrast) calc(var(--photo-height) + var(--photo-offset, 0px)));
  }
  .home-page .performance-hero-copy{width:100%;max-width:620px}
- 
-}
-@media(max-width:600px){
- 
- .training-menu-intro{margin-bottom:25px}
- .home-page .discipline-copy{padding-top:17px}
+
 }
 @media print{.hero-backdrop,.home-page .hero-stage:before{display:none}.home-page .performance-hero.home-panel{background:#fff;color:#14181d}.home-page .performance-hero-copy{width:100%}.home-page .performance-hero-grid{padding-top:20px}}
 
@@ -170,23 +75,6 @@
   .experience-strip p { margin-top: 6px; }
 }
 
-/* Keep the principal section and service titles on one desktop line. */
-@media(min-width:851px){
- .desktop-inline-heading{white-space:nowrap;}
- 
- .disciplines-section .editorial-heading{display:block}
- 
-}
-
-.home-page .coach-feature figure{background:#ffffff08;border-color:#ffffff30}
-.home-page .coach-feature .text-link{color:#fff;border-color:var(--blue)}
-.home-page .coach-feature .text-link:hover{color:var(--blue)}
-
-.home-page .training-options .training-offer{background:#fff}
-
-.home-page .training-location h2{margin-bottom:var(--heading-gap)}
-.home-page .training-location address{padding-left:16px;border-left:3px solid var(--blue)}
-
 /* Keep the full handstand visible and let wrapped copy increase the height. */
 @media screen and (min-width:851px){
  .hero-stage {
@@ -202,33 +90,18 @@
 }
 @media(max-width:850px){.hero-stage{padding:28px}}
 
-
 /* Editorial homepage: open chapters, consistent photographs, focused services. */
-.home-page .open-section{width:min(var(--max),calc(100% - var(--gutter)*2));margin:var(--home-section-gap) auto;padding:0;border:0;border-radius:0;background:transparent}
-.home-page .open-section>.wrap{width:100%;margin:0}
-.home-page .disciplines-section .editorial-heading{margin-bottom:20px}
-.home-page .disciplines-section .training-menu-intro{margin-bottom:28px;max-width:none}
-.home-page .disciplines-section .discipline-card{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff}
-.home-page .disciplines-section .discipline-media{height:auto;aspect-ratio:16/10;border-radius:0}
-.home-page .disciplines-section .discipline-media img{object-fit:cover}
-.home-page .disciplines-section .discipline-copy{padding:22px}
-.home-page .training-options .private-offer{background:#fff}
-
-.home-page .training-offer h3{margin-bottom:20px}
-
-.home-page .performance-hero-grid{padding-top:12px}
+.home-page .open-section > .wrap { width: 100%; margin: 0; }
+.home-page .disciplines-section .training-menu-intro { margin-bottom: var(--heading-gap); }
 
 @media(max-width:850px){
  .home-page .performance-hero-grid{padding-top:clamp(195px,50vw,395px)}
 }
 @media(max-width:600px){
- .home-page .discipline-grid{gap:16px 12px}
- .home-page .disciplines-section .discipline-copy{padding:16px 14px}
- .home-page .disciplines-section .discipline-card{border-radius:16px}
- 
+
  .home-page .hero-stage { padding: 0 clamp(14px, 4.6vw, 20px) 20px; }
  .home-page .hero-offering { gap: 6px; }
- .home-page .hero-service-line { margin-top: 14px; max-width: none; }
+ .home-page .hero-service-line { margin-top: var(--paragraph-gap); max-width: none; }
  .home-page .performance-hero .primary-actions { margin-top: 20px; gap: clamp(12px, 4vw, 22px); }
  .home-page .performance-hero .button { min-height: 46px; padding: 10px clamp(10px, 3.6vw, 16px); gap: 10px; }
  .home-page .performance-hero .text-link { gap: 6px; }
@@ -244,7 +117,6 @@
  .home-page .hero-offering {
    min-height: calc(var(--photo-height) + var(--photo-offset) + 5px);
    padding-block: clamp(8px, 2.6vw, 16px);
-   margin-bottom: 0;
    text-shadow: 0 1px 4px #10151acc;
  }
 }
@@ -252,68 +124,36 @@
  .home-page .performance-hero .primary-actions { gap: 10px; }
  .home-page .performance-hero .button { padding-inline: 8px; gap: 6px; }
 }
-@media print{.home-page .open-section{margin-block:30px}}
 
-/* Equal, compact service cards; both formats carry the same visual weight. */
-.home-page .training-options .editorial-heading{margin-bottom:28px}
-.home-page .training-options .training-offer{padding:24px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:none}
-.home-page .training-options .training-offer h3{margin-bottom:12px}
-.home-page .training-options .training-offer>p{color:var(--muted);margin-bottom:18px}
-.home-page .training-options .training-offer>.text-link{margin-top:auto;gap:18px}
-
-@media(max-width:600px){.home-page .training-options .training-offer{padding:20px;border-radius:18px}}
-
-/* One explicit gap separates homepage chapters; card spacing stays compact. */
-.home-page #main{display:grid;gap:var(--home-section-gap);padding-top:12px;padding-bottom:var(--home-section-gap)}
-.home-page #main>section{margin-block:0;min-width:0}
-@media print{.home-page #main{gap:32px;padding-block:12px 32px}}
 
 /* One local outline icon family supports compact cards and labels. */
 .ui-icon{display:block;flex-shrink:0;width:24px;height:24px;color:var(--blue)}
 
-/* The reading order is venue copy, video, then actions on smaller screens. */
-
-.training-location>.venue-copy{grid-area:copy;align-self:end}
-.training-location>figure{grid-area:video;align-self:center}
-.training-location>.venue-actions{grid-area:actions;align-self:start;margin-top:0}
-@media(max-width:850px){.training-location>.venue-copy,.training-location>figure{align-self:auto}}
-
 /* A light hero underlay keeps the stats corners and outer border clean. */
 @media print{.home-page .hero-stage{background:#fff}}
 
-/* Monochrome editorial refinement: photography and content define the chapters. */
-.home-page #main{display:block;padding-top:clamp(14px,1.6vw,24px);padding-bottom:0}
-.home-page .performance-hero.home-panel{background:#fff}
-.home-page .disciplines-section.open-section{padding-block:var(--space)}
-.home-page .disciplines-section .editorial-heading{margin-bottom:16px}
-.home-page .disciplines-section .editorial-heading .eyebrow{color:var(--muted);margin-bottom:18px}
-.home-page .disciplines-section .discipline-card{border:0;border-radius:0;background:transparent;overflow:visible}
-.home-page .disciplines-section .discipline-media{border-radius:12px;background:var(--surface-soft)}
-.home-page .disciplines-section .discipline-copy{padding:18px 0 22px;border-bottom:1px solid var(--line)}
-.home-page .discipline-grid{gap:36px 24px}
-
 /* One service comparison, with equal columns and no nested cards. */
-.home-page .coaching-band{width:100%;padding-block:clamp(56px,6vw,88px);background:var(--surface-contrast);color:#fff;--muted:#c9ccca;--line:#ffffff30}
-.home-page .coaching-band .editorial-heading{display:block;margin-bottom:36px}
-.coaching-band .editorial-heading>p{max-width:850px;margin-top:var(--heading-gap)}
+.home-page .coaching-band{width:100%;padding-block:var(--band-space);background:var(--surface-contrast);color:#fff;--muted:#c9ccca;--line:#ffffff30}
+.coaching-band .editorial-heading { margin-bottom: var(--heading-gap); }
+.coaching-band .editorial-heading>p{max-width:850px}
 
-.coaching-band .editorial-heading .eyebrow{color:var(--muted);margin-bottom:18px}
 .home-page .coaching-band .training-offers {
+  display: grid; align-items: stretch;
   --divider-space: clamp(16px, 2.1vw, 34px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 calc(2 * var(--divider-space));
   border-top: 1px solid var(--line);
 }
 .home-page .coaching-band .training-offer {
+  display: flex; flex-direction: column; align-items: start; min-width: 0;
   padding: 22px 0 clamp(26px, 2.8vw, 42px);
-  border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #fff;
+  color: var(--white);
 }
 .home-page .coaching-band .training-offer > .coaching-ratio {
   display: flex; align-items: center; align-self: stretch; gap: clamp(10px, 1vw, 16px); margin: 0 0 16px; color: #fff;
 }
 .coaching-band .coaching-ratio strong { flex-shrink: 0; color: #fff; }
 .coaching-band .coaching-ratio span { color: var(--muted); max-width: 16ch; }
-.home-page .coaching-band .training-offer h3 { margin: 0 0 var(--card-heading-gap); }
 .home-page .coaching-band .training-offer > p:not(.coaching-ratio) { color: var(--muted); margin: 0 0 12px; max-width: 60ch; }
 @media (min-width: 761px) {
   /* Give each hover surface half the gutter without moving the text. */
@@ -341,41 +181,30 @@
   .coaching-band .coaching-ratio span { order: 1; flex-basis: 100%; max-width: none; }
 }
 @media (max-width: 760px) {
-  .home-page .coaching-band .training-offers { grid-template-columns: 1fr; gap: 0; }
+  .home-page .coaching-band .training-offers {
+  display: grid; align-items: stretch; grid-template-columns: 1fr; gap: 0; }
   .home-page .coaching-band .training-offer { padding-top: 18px; }
   .home-page .coaching-band .training-offer:not(:last-child) { padding-bottom: 20px; }
   .home-page .coaching-band .training-offer + .training-offer { border-top: 1px solid var(--line); }
   .home-page .coaching-band .training-offer > .coaching-ratio { margin-bottom: 10px; }
   .home-page .coaching-band .training-offer > p:not(.coaching-ratio) { margin-bottom: 5px; }
 }
-.home-page .coaching-band .training-offer>.text-link{margin-top:auto;border-color:var(--blue);color:#fff}
+.home-page .coaching-band .training-offer > .text-link { margin-top: auto; gap: 18px; border-color: var(--blue); color: var(--white); }
 .home-page .coaching-band .training-offer>.text-link:hover{color:var(--blue);border-color:var(--blue)}
 
 /* Dave is an open, light editorial spread, with an unframed portrait. */
-.home-page .coach-feature.open-section{padding-block:clamp(80px,9vw,128px);background:transparent;color:var(--ink);--muted:#606461}
+.coach-feature-grid { display: grid; }
 .home-page .coach-feature figure{padding:0;border:0;border-radius:var(--feature-photo-radius);overflow:clip;background:transparent}
-.home-page .coach-feature figure img{border-radius:inherit}
+.home-page .coach-feature figure img { width: 100%; border-radius: inherit; }
 .home-page .coach-feature .text-link{color:var(--ink);border-color:var(--blue)}
 .home-page .coach-feature .text-link:hover{color:var(--blue-ink)}
 .home-page .coach-feature-copy>p:not(.eyebrow):not(.coach-experience){color:var(--muted)}
 
-/* A practical video-led location, followed by a quiet ruled FAQ. */
-
-.home-page .training-location .eyebrow{color:var(--muted);margin-bottom:18px}
-
-@media(max-width:600px){
- .home-page .discipline-grid{gap:28px 16px}
- .home-page .disciplines-section .discipline-copy{padding:16px 0 18px}
-}
 @media print{
  .home-page .performance-hero h1 span:last-child{color:var(--ink)}
  .home-page .coaching-band{background:#fff;color:#14181d;--muted:#444;--line:#ccc}
 }
 
-/* A compact refinement pass retains distinct compositions without repeated gaps. */
-.home-page .disciplines-section.open-section{padding-block:clamp(64px,6.2vw,88px)}
-
-.home-page .coach-feature.open-section{padding-block:clamp(64px,7vw,96px)}
 .home-page .coaching-band .training-offer>.text-link>span{color:var(--blue)}
 
 /* Shoshin approach. Gallery layout lives in assets/approach.css. */
@@ -384,16 +213,15 @@
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   gap: clamp(40px, 5.5vw, 88px);
   align-items: center;
-  padding-block: var(--section-space);
 }
 .approach-text { color: var(--muted); max-width: 600px; }
 .approach-opening { container-type: inline-size; }
-.approach-opening h2 { margin: 16px 0 var(--heading-gap); color: var(--ink); }
-.approach-detail, .approach-detail p + p { margin-top: 14px; }
+.approach-opening h2 { color: var(--ink); }
+.approach-detail { margin-top: var(--paragraph-gap); }
 .approach-place, .approach-detail .approach-summary { color: var(--ink); }
 .approach-detail .approach-summary { margin-top: 20px; }
 .approach-summary span { color: var(--blue-ink); }
-.approach-detail .text-link { margin-top: 14px; color: var(--ink); }
+.approach-detail .text-link, .coach-feature .text-link { margin-top: var(--paragraph-gap); color: var(--ink); }
 .approach-detail .text-link:is(:hover,:focus-visible) { color: var(--blue-ink); }
 
 @media (min-width: 901px) and (max-width: 1150px) {
@@ -405,12 +233,22 @@
     gap: 18px;
   }
   .approach-text { display: contents; }
-  .approach-opening h2 { margin-top: 14px; }
   .approach-detail { margin: 0; }
-  .approach-detail .text-link { margin-top: 10px; }
 }
 @media print {
   .home-page .shoshin-approach.open-section { break-inside: avoid; padding-block: 24px; }
+}
+
+/* The venue picture sits between the text and actions on small screens. */
+.training-location { display: grid; align-items: center; }
+.training-location img { width: 100%; height: auto; border-radius: 14px; }
+.training-location > .venue-copy { grid-area: copy; }
+.training-location > figure { grid-area: video; }
+.training-location p:not(.eyebrow) { color: var(--muted); }
+.training-location address { margin-top: var(--paragraph-gap); border-left: 2px solid var(--blue); padding-left: 12px; }
+.venue-actions { grid-area: actions; align-self: start; display: flex; align-items: center; flex-wrap: wrap; }
+@media (min-width: 851px) {
+  .training-location > .venue-copy { align-self: end; }
 }
 
 /* The wide panels extend beyond the editorial grid. Keep their contents
@@ -432,13 +270,7 @@
     --line: #cdd0cd;
     --muted: #545b5a;
   }
-  .home-page .disciplines-section .discipline-copy { padding-bottom: 18px; }
-  .home-page .disciplines-section .discipline-copy p { max-width: none; }
-  .home-page .disciplines-section .discipline-media { background: #dadcd9; }
-  .home-page #main > .coaching-band {
-    margin-top: var(--panel-gap);
-    padding-block: clamp(48px, 28px + 3.25vw, 80px);
-  }
+
   @media (max-width: 1050px) {
     .disciplines-section .editorial-heading {
       padding-bottom: 16px;
@@ -451,7 +283,7 @@
       grid-template-columns: 1fr 1fr;
       align-items: end;
       --divider-gap: clamp(18px, 1.5vw, 24px);
-      gap: var(--divider-gap) clamp(32px, 5vw, 72px);
+      gap: var(--divider-gap) var(--column-gap);
     }
     .home-page .disciplines-section .editorial-heading { margin: 0; }
     .home-page .disciplines-section .training-menu-intro {
@@ -469,13 +301,11 @@
   /* Return to the page colour in the space above the reviews. */
   .home-page .coach-feature.open-section {
     width: 100%;
-    padding: var(--section-space) var(--editorial-inset);
+    padding-inline: var(--editorial-inset);
     background: linear-gradient(var(--white) calc(100% - var(--section-space)), var(--paper));
   }
-  .home-page #main > .review-band + .venue-band { margin-top: var(--panel-gap); }
 
-  /* The venue tour occupies one side of the surface. Keep the original
-     source and native media controls, with no new image or video layers. */
+  /* The venue photo shares the panel with the location details. */
   .home-page .training-location.venue-band {
     --venue-gap: clamp(26px, 3.3vw, 54px);
     width: var(--spread-width);
@@ -496,7 +326,6 @@
     padding: 0 var(--spread-pad) var(--spread-pad) 0;
     gap: 10px clamp(18px, 2vw, 32px);
   }
-  .home-page .venue-band .venue-copy address { color: var(--ink); border-left-width: 2px; padding-left: 12px; }
   .venue-band h2 .venue-reference { display: inline-block; text-decoration: none; }
   .venue-band .venue-reference, .venue-band .text-link { color: var(--ink); }
   .venue-band :is(.venue-reference,.text-link):is(:hover,:focus-visible) { color: var(--blue-ink); }
@@ -508,8 +337,7 @@
     border-radius: var(--spread-radius) 0 0 var(--spread-radius);
   }
   .venue-band .venue-video-frame { display: grid; align-items: center; }
-  /* On landscape tablets the copy is taller than the 16:9 tour. Give
-     the video a little breathing room rather than cropping the sides. */
+  /* Inset the venue photo when the location details are taller. */
   @media (min-width: 851px) and (max-width: 1240px) {
     .home-page .training-location.venue-band {
       grid-template-columns: minmax(0, 1.11fr) minmax(0, 1fr);
@@ -534,12 +362,8 @@
     .venue-band .venue-actions { padding: 0 var(--spread-pad) 26px; justify-content: space-between; }
   }
 
-  .home-page .practical-faq.open-section {
-    padding-block: var(--section-space);
-  }
   @media (max-width: 600px) {
     .home-page .disciplines-section.open-section { padding-block: 32px 24px; }
-    .home-page .disciplines-section .discipline-copy { padding-block: 13px 16px; }
     .home-page .disciplines-section .discipline-grid { row-gap: 24px; }
     .home-page .venue-band .venue-copy { padding-inline: 18px; }
     .venue-band .venue-actions { gap: 8px; }
@@ -568,9 +392,8 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--subheading-gap) 28px;
-  margin-bottom: 24px;
+  margin-bottom: var(--heading-gap);
 }
-.faq-heading .eyebrow { color: var(--muted); margin-bottom: 12px; }
 .faq-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; color: var(--muted); }
 .faq-contact .text-link { color: var(--ink); gap: 12px; }
 .practical-faq-list { border-top: 1px solid var(--line); }
@@ -625,7 +448,7 @@
   .faq-contact .text-link { gap: 4px; }
 }
 @container (max-width: 37rem) {
-  .faq-heading { display: block; margin-bottom: 14px; }
+  .faq-heading { display: block; margin-bottom: var(--paragraph-gap); }
   .faq-contact { margin-top: var(--subheading-gap); gap: 0 8px; }
   .practical-faq details > p { padding-right: 0; }
 }
@@ -635,7 +458,6 @@
 
 /* How It Works — primary formats, independent training and shared support */
 @media screen {
-  .home-page .coaching-band .editorial-heading { margin-bottom: 26px; }
   .coaching-steps p, .connected-copy h3 + p { margin: 0; color: var(--muted); }
 
   .connected-training {
@@ -643,8 +465,6 @@
     display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 5%;
     padding-block: clamp(32px, 3.25vw, 54px);
   }
-  .connected-copy .eyebrow { margin: 0 0 13px; color: var(--muted); }
-  .connected-copy h3 { margin: 0 0 var(--subheading-gap); }
   .connected-copy h3 + p { max-width: 59ch; }
   .app-benefits { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 8px; }
   .app-benefits li { display: flex; gap: 12px; align-items: center; }
@@ -679,7 +499,7 @@
     content: ""; position: absolute; left: 0; top: -4px;
     width: 7px; height: 7px; background: var(--blue); border-radius: 50%;
   }
-  .coaching-steps h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--card-heading-gap); }
+  .coaching-steps h3 { display: flex; align-items: center; gap: 12px; }
   .coaching-steps h3 span { color: var(--blue); }
 }
 @media (max-width: 760px) {
@@ -690,10 +510,10 @@
   .connected-training { grid-template-columns: minmax(0,1fr) 40%; gap: 15px; }
 }
 @media (max-width: 600px) {
-  .connected-training { grid-template-columns: minmax(0,1fr) 43%; gap: var(--subheading-gap) 8px; }
+  .connected-training { grid-template-columns: minmax(0,1fr) 43%; gap: 0 8px; }
   .connected-copy { display: contents; }
-  .connected-copy > :is(.eyebrow, h3, p) { grid-column: 1 / -1; margin: 0; }
-  .connected-copy .eyebrow, .connected-copy h3 { margin: 0; }
+  .connected-copy > :is(h3, p) { grid-column: 1 / -1; }
+  .connected-copy h3 + p { margin-bottom: var(--subheading-gap); }
   .app-benefits { margin: 8px 0; gap: 12px; }
   .app-benefits li { gap: 7px; }
   .app-benefits .ui-icon { width: 16px; height: 16px; }
@@ -712,11 +532,21 @@
 @media print { .app-preview { display: none; } }
 
 /* Training photographs and responsive framing. */
+.discipline-card { display: flex; flex-direction: column; min-width: 0; position: relative; }
+.discipline-copy {
+  position: relative; display: flex; flex-direction: column; flex: 1;
+  padding: 17px 2px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.discipline-copy p { color: var(--muted); }
+.discipline-media img { width: 100%; height: 100%; object-fit: cover; }
 .home-page .discipline-grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
   gap: clamp(22px, 2.6vw, 40px) clamp(12px, 1.4vw, 22px);
 }
 .home-page .disciplines-section .discipline-media {
-  height: auto;
+  display: flex; align-items: center; justify-content: center;
+  background: #dadcd9; overflow: hidden;
   aspect-ratio: 1.85;
   border-radius: var(--radius-control);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 23px), calc(100% - 23px) 100%, 0 100%);
@@ -725,11 +555,9 @@
 #handstands-and-handbalancing .discipline-media img { object-position: center 87%; }
 #mobility-and-flexibility .discipline-media img { object-position: center 80%; }
 #prehab-and-joint-strength .discipline-media img { object-position: center 74%; }
-.home-page .disciplines-section .discipline-copy { padding: 17px 2px 20px; }
 .discipline-copy h3 { margin-bottom: 5px; }
-.discipline-copy p { max-width: 54ch; }
 
 @media (max-width: 600px) {
   .home-page .disciplines-section .discipline-media { aspect-ratio: 1.25; }
-  .home-page .disciplines-section .discipline-copy { padding: 14px 0 16px; }
+  .discipline-copy { padding: 14px 0 16px; }
 }
