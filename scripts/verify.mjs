@@ -233,8 +233,9 @@ assert.equal(faqQuestions.length, 6, 'Each FAQ needs a native summary');
 assert.equal(faqQuestions[0], 'Do I need any training experience?');
 assert.equal(new Set(faqQuestions).size, faqQuestions.length, 'FAQ questions must be unique');
 const faqLinks = [...faq.matchAll(/<a\b([^>]*\bdata-enquiry\b[^>]*)>(.*?)<\/a>/gs)];
-assert(faq.includes('or returning to training after an injury, your program'), 'Keep the injury reference in plain text');
-assert(faqLinks.some(([, , text]) => text.includes('Ask Dave directly')), 'Preserve the direct FAQ enquiry');
+const experienceFAQ = faqLists[0].split('</details>')[0];
+assert(experienceFAQ.includes('returning to training after an injury') && !experienceFAQ.includes('<a '), 'Keep the injury reference in plain text');
+assert(faqLinks.some(([, , text]) => text.includes('Ask me directly')), 'Preserve the direct FAQ enquiry');
 
 assert(faqQuestions.includes('Can I combine independent training with coached sessions?'));
 assert.match(faq, /don’t need to join the gym/);

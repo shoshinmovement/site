@@ -273,7 +273,7 @@
       const result = await response.json();
       if (!response.ok || result?.success !== true) throw new Error('Submission not confirmed');
     } catch {
-      showStatus('We couldn’t confirm your enquiry was sent. Your details are still here. Please try again.', 'error');
+      showStatus('Your enquiry may not have gone through. Your details are still here. Please try again.', 'error');
       unreadOutcome = !dialog.open;
       if (dialog.open) status.focus();
       return;
