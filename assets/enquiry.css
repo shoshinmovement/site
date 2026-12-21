@@ -55,6 +55,11 @@
   top: max(0px, 45% - 66.6cqw);
   mask-image: linear-gradient(transparent, black 14% 73%, transparent);
 }
+/* Leave room for the wordmark above the coach's head. */
+.journey-frame:nth-child(3) img {
+  top: 52px;
+  mask-image: linear-gradient(transparent, black 12%);
+}
 @media (max-height: 650px) {
   .journey-wordmark { top: 20px; }
 }

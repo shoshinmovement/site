@@ -13,8 +13,8 @@
     "galleryId": "smv-088"
   },
   "coach": {
-    "src": "assets/images/coaching/dave-img.webp",
-    "thumbnail": "assets/images/coaching/dave-img-640.webp",
+    "src": "assets/images/coaching/dave-1086.webp",
+    "thumbnail": "assets/images/coaching/dave-640.webp",
     "sizes": "auto, (max-width:600px) calc(100vw - 36px), (max-width:767px) calc(100vw - 52px), min(44vw, 670px)",
     "alt": "Dave D’Amore, founder and coach at Shoshin Movement, standing outdoors",
     "temporary": false

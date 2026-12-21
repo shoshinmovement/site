@@ -58,7 +58,10 @@ for ident in sorted(large):
     export(ROOT / item['source'], base.with_suffix(''), widths,
            expected=item['source_sha256'])
 
-# Only the squat photograph remains in the founder biography.
+# The current portrait is supplied separately from the historical collection.
+portrait = json.loads((ROOT / 'content/sources.json').read_text(encoding='utf-8'))['currentPortrait']
+export(ROOT / portrait['source'], IMAGES / 'coaching/dave', (640, 1086))
+
 library = json.loads((ROOT / 'content/photo-library.json').read_text(encoding='utf-8'))
 master = ROOT / library['488']
 with Image.open(master) as image:

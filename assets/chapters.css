@@ -219,7 +219,7 @@
   scroll-margin-top: calc(16px - var(--section-space));
 }
 .profile-image { grid-row: 1/3; align-self: stretch; position: relative; border-radius: var(--feature-photo-radius); overflow: clip; }
-.profile-image img { position: absolute; inset: 0; object-position: 50% 13%; }
+.profile-image img { position: absolute; inset: 0; }
 .founder-role { color: var(--muted); }
 .founder-copy, .continuing p { color: var(--muted); }
 .founder-training {

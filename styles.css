@@ -352,8 +352,10 @@ html { scroll-padding-top: calc(var(--header-height) + 20px); }
 
 @media print{.site-header .main-nav{display:none!important}}
 
-/* On Home the bio sets the portrait height. Crop the square source from
-   below the face, keeping the original file and About portrait intact. */
+/* Leave headroom when the bio sets a wide crop of the vertical portrait. */
+.home-page .coach-feature figure img, .profile-image img, .journey-frame:nth-child(3) img {
+  object-position: 50% 6%;
+}
 @media screen {
   .home-page .coach-feature-grid { container-type: inline-size; }
   .home-page .coach-feature figure { position: relative; align-self: stretch; }
@@ -362,7 +364,6 @@ html { scroll-padding-top: calc(var(--header-height) + 20px); }
     inset: 0;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 12%;
   }
   .coach-feature-copy {
     display: flex;

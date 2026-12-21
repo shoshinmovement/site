@@ -69,11 +69,12 @@ assert len(audit) == len(studio_ids)
 assert all(item['source'] == library[item['id']] for item in audit)
 masters = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'photos').rglob('*') if p.is_file()
            and p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff'}}
-assert masters == set(library.values()) == set(master_hashes), 'Unregistered or missing masters'
+current = read_json('content/sources.json')['currentPortrait']
+assert masters == set(library.values()) | {current['source']}, 'Unregistered or missing masters'
+assert set(library.values()) == set(master_hashes), 'Unverified archive master'
 assert set(read_json('.local/shoshin-mosaic/about-layout.json')) == set(library), 'Rebuild the About mosaic'
-square = 'assets/images/coaching/dave-img.webp'
+profile = 'assets/' + current['web']
 assert portrait['master'] == library['489']
-assert digest(ROOT / square) == master_hashes[library['490']]
 for output in portrait['outputs']:
     assert digest(ROOT / output['src']) == output['sha256'], output['src']
 hero = read_json('.local/hero-export-audit.json')
@@ -103,6 +104,8 @@ for item in hero['outputs']:
     assert digest(ROOT / item['src']) == item['sha256'], item['src']
 
 responsive = read_json('.local/responsive-image-export.json')
+assert {r['output'] for r in responsive if r['source'] == current['source']} == {
+    profile, 'assets/' + current['thumbnail']}
 for record in responsive:
     source = ROOT / record['source']
     dest = ROOT / record['output']
@@ -125,7 +128,7 @@ profile_images = []
 class Images(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == 'img' and attrs.get('src') in (square, squat):
+        if tag == 'img' and attrs.get('src') in (profile, squat):
             profile_images.append(attrs['src'])
         if attrs.get('data-full-width'):
             with Image.open(ROOT / attrs['href']) as full:
@@ -160,7 +163,7 @@ class Images(HTMLParser):
 
 for page in ['index.html', 'about.html']:
     Images().feed((ROOT / page).read_text(encoding='utf-8'))
-    assert profile_images == ([square, squat] if page == 'about.html' else [square]), (page, profile_images)
+    assert profile_images == ([profile, squat] if page == 'about.html' else [profile]), (page, profile_images)
     profile_images.clear()
 report = {'originals_verified': verified_inputs,
           'profile_photographs': 2,
