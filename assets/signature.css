@@ -4,7 +4,7 @@
   .balance-lines {
     display: block;
     position: absolute;
-    inset: 0 auto auto 16%;
+    inset: 0;
     z-index: 1;
     width: 100%;
     height: 100%;
@@ -18,13 +18,6 @@
   .balance-lines:not(.lit) .wall-surface { visibility: hidden; }
   .balance-lines.lit .wall-still { display: none; }
   #hero-title span, .coaching-ratio strong :is(i,b) { display: inline-block; }
-  @media (min-width:851px) and (max-width:1050px) {
-    .hero-backdrop img, .balance-lines { left: 17%; }
-    .hero-backdrop img { mask-image: linear-gradient(90deg,transparent,#000 17%); }
-  }
-  @media (max-width:850px) {
-    .balance-lines { left: 0; }
-  }
   .experience-strip > div:nth-child(2) .stat-track { animation-delay: 75ms; animation-fill-mode: backwards; }
 
   /* A shared field and short ink stroke follow the visitor's place. */

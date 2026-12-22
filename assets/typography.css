@@ -40,7 +40,6 @@
   --type-small: .875rem;
   --type-label: .75rem;
   --type-eyebrow: var(--type-small);
-  --type-hero-eyebrow: .9375rem;
   --type-caption: var(--type-label);
   --type-nav: .8125rem;
   --type-button: .8125rem;
@@ -84,6 +83,9 @@ h1, h2, h3, h4, .type-h1, .type-h2, .type-h3, .type-h4 {
 h1, .type-h1 { font-size: var(--type-h1); font-weight: 400; line-height: 1.02; }
 h1 span, .type-h1 span { font-weight: var(--weight-heading); }
 .performance-hero h1 { font-size: var(--type-hero); }
+@media screen and (min-width: 1200px) and (max-height: 680px) {
+  .performance-hero h1 { font-size: min(var(--type-hero), max(3.5rem, 11svh)); }
+}
 @media (max-width: 850px) {
   .performance-hero-copy { container-type: inline-size; }
   .performance-hero h1 { font-size: clamp(1.375rem, 9.65cqi, 3.5rem); }
@@ -97,7 +99,7 @@ h4, .type-h4 { font-size: var(--type-h4); }
   line-height: var(--leading-lead);
   letter-spacing: -.02em;
 }
-.hero-service-line { font-weight: var(--weight-hero-copy); line-height: var(--leading-ui); text-wrap: balance; }
+.hero-service-line { font-weight: var(--weight-hero-copy); text-wrap: balance; }
 .eyebrow, .type-label {
   font-weight: var(--weight-ui);
   line-height: var(--leading-compact);
@@ -123,7 +125,7 @@ figcaption, .type-caption{
   font-size: var(--type-body);
   line-height: var(--leading-body);
 }
-.discipline-copy p, .training-offer > h3 + p {
+.discipline-copy p, .offer-summary {
   font-size: var(--type-small);
   font-weight: var(--weight-body);
   line-height: var(--leading-body);
@@ -278,46 +280,26 @@ figcaption, .type-caption{
 
 /* 9. Homepage editorial details. */
 .approach-place { font-weight: var(--weight-ui); }
-.approach-summary { font-size: var(--type-lead); line-height: 1.35; letter-spacing: -.02em; }
-.approach-summary span { display: block; }
 #approach-caption { line-height: 1.45; text-wrap: balance; }
-.approach-text p:not(.eyebrow, .approach-summary),
+.approach-text p:not(.eyebrow),
 .coach-feature-copy > p:not(.eyebrow, .coach-experience) { text-wrap: pretty; }
 #approach-title { font-size: clamp(1.75rem, 10.1cqi, var(--type-h2)); }
 @media (max-width: 600px) {
-  .approach-text p:not(.eyebrow, .approach-summary) { line-height: 1.58; }
+  .approach-text p:not(.eyebrow) { line-height: 1.58; }
 }
-@media (max-width: 900px) {
-  .approach-detail { container-type: inline-size; }
-  .approach-summary {
-    font-family: var(--font-heading);
-    font-weight: var(--weight-heading);
-    font-size: clamp(.6875rem, 3.96cqi, var(--type-lead));
-    text-wrap: balance;
-  }
-  .approach-summary span { display: inline; }
+.starting-point li, .session-flow p, .coaching-availability p {
+  font-size: var(--type-small); line-height: var(--leading-compact); text-wrap: pretty;
 }
-.coaching-band .editorial-heading > p, .coaching-ratio span { text-wrap: balance; }
-.hero-offering {
-  container-type: inline-size;
-  font-size: var(--type-hero-eyebrow);
-  letter-spacing: .035em;
-  text-transform: none;
-  text-wrap: wrap;
+.starting-point li { font-weight: var(--weight-ui); line-height: var(--leading-ui); text-align: center; text-wrap: balance; }
+@media (max-width: 1050px) {
+  .starting-point { text-align: center; text-wrap: balance; }
 }
-.hero-place { white-space: nowrap; }
-/* When the location moves to its own line it needs no separator. */
-@container (max-width: 20em) {
-  .hero-separator { display: none; }
-  .hero-place { display: block; white-space: normal; }
-}
+.session-intro h3, .starting-point h3 { text-wrap: pretty; }
+.coaching-band .editorial-heading > p, .offer-format, .onboarding-copy > p:not(.eyebrow) { text-wrap: balance; }
 @media (max-width: 600px) {
-  .hero-offering { font-size: clamp(.75rem, 3.4vw, var(--type-hero-eyebrow)); letter-spacing: 0; line-height: 1.35; }
   .hero-service-line {
-    font-size: clamp(1rem, 4.1vw, 1.125rem);
     line-height: 1.45;
     letter-spacing: -.01em;
-    text-wrap: wrap;
   }
   .experience-strip p { line-height: 1.45; }
 }
@@ -348,7 +330,7 @@ figcaption, .type-caption{
 .studio-tools .collection-more { font: inherit; font-weight: var(--weight-ui); font-size: var(--type-button); line-height: 1.25; }
 .archive-title p:last-of-type { font-size: clamp(1rem,1.4vw,1.25rem); line-height: var(--leading-lead); text-wrap: pretty; }
 .story-intro h2 { font-size: clamp(2rem, 3.35vw, 3.375rem); }
-.chapter-place, .founder-role, .studio-label {
+.chapter-place, .founder-role, .studio-label, .chapter-progress, .chapter-controls button {
   font-size: var(--type-small); font-weight: var(--weight-ui); line-height: 1.45;
 }
 .studio-label { font-size: clamp(.9375rem, 1.35vw, 1.25rem); text-wrap: balance; }
@@ -358,13 +340,14 @@ figcaption, .type-caption{
 .community-thanks {
   font: 500 clamp(1.125rem, 1.45vw, 1.375rem)/1.35 var(--font-body); letter-spacing: var(--tracking-heading); text-wrap: pretty;
 }
-.founder-copy p, .founder-training p, .founder-training figcaption { text-wrap: pretty; }
-.credential-list dt { font-weight: var(--weight-ui); }
+.founder-copy p, .founder-training p, .credentials-layout figcaption { text-wrap: pretty; }
+.continuing h3 { font: inherit; letter-spacing: inherit; }
+.credential-list dt, .continuing h3 { font-weight: var(--weight-ui); }
 @media (max-width: 600px) {
   #credentials-title { font-size: clamp(var(--type-h2), 9.8vw, 56px); }
   #credentials-title span::first-letter { text-transform: uppercase; }
 }
-.continuing h3 { font-size: var(--type-h4); }
+.about-disclosure summary { font-weight: var(--weight-ui); line-height: var(--leading-ui); }
 @media (max-width: 850px) {
   .archive-title p:last-of-type { font-size: .9375rem; }
   @media (min-width: 681px) and (max-width: 760px) {
@@ -403,20 +386,22 @@ figcaption, .type-caption{
   line-height: 1;
   letter-spacing: var(--tracking-heading);
 }
-.coaching-ratio span { font-size: var(--type-small); line-height: var(--leading-ui); }
+.offer-format { font-size: var(--type-small); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
 .coaching-band .solo-offer .coaching-ratio strong { font-size: calc(.86 * var(--type-ratio)); line-height: 1.163; }
-.coaching-band .training-offer > h3 + p { text-wrap: pretty; line-height: var(--leading-compact); }
+.offer-summary { text-wrap: pretty; line-height: var(--leading-compact); }
 @media (max-width: 760px) {
   .training-offer { --type-ratio: 38px; }
-  .coaching-band .training-offer > h3 + p { line-height: var(--leading-ui); }
+  .offer-summary { line-height: var(--leading-ui); }
 }
 .app-benefits, .coaching-steps p {
   font-size: var(--type-small); line-height: var(--leading-compact); text-wrap: pretty;
 }
-.connected-copy h3 + p { font-size: var(--type-body); line-height: 1.65; text-wrap: pretty; }
+.connected-copy h3 + p { font-size: var(--type-body); line-height: 1.65; text-wrap: balance; }
+.app-features p, .app-benefits li { text-wrap: balance; }
 .app-benefits { font-weight: var(--weight-ui); }
-.coaching-steps h3 { font-size: var(--type-h4); }
-.coaching-steps h3 span { font: var(--weight-ui) var(--type-small)/1 var(--font-body); letter-spacing: .04em; }
+.coaching-steps h4 { font: var(--weight-ui) var(--type-body)/var(--leading-ui) var(--font-body); letter-spacing: normal; }
+.session-flow h4 { font-size: var(--type-h4); }
+.coaching-steps h4 span, .session-flow h4 span { font: var(--weight-ui) var(--type-small)/1 var(--font-body); letter-spacing: .04em; }
 @media (max-width: 600px) {
   .connected-copy h3 + p { font-size: var(--type-small); }
   .app-benefits { font-size: .8125rem; line-height: 1.42; }

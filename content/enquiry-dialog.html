@@ -49,7 +49,7 @@
             <p class="enquiry-help">Every option includes a personalised program and training app access.</p>
             <div class="format-options">
               <label class="journey-choice"><input type="radio" name="format" value="Semi-Private Training">
-                <span>{{SEMI_MAP}}<span><strong>Semi-Private Training</strong>One coach. Up to three clients.</span><i aria-hidden="true"></i></span>
+                <span>{{SEMI_MAP}}<span><strong>Semi-Private Training</strong>One coach. Up to three clients. Regular reserved times after a private assessment.</span><i aria-hidden="true"></i></span>
               </label>
               <label class="journey-choice"><input type="radio" name="format" value="Private Training">
                 <span>{{PRIVATE_MAP}}<span><strong>Private Training</strong>One coach. One client.</span><i aria-hidden="true"></i></span>
@@ -72,7 +72,7 @@
               <div class="contact-field contact-field-name"><label for="enquiry-name">Your name</label><input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
               <div class="contact-field"><label for="enquiry-email">Email address</label><input id="enquiry-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" autocapitalize="none" spellcheck="false" required></div>
               <div class="contact-field"><label for="enquiry-phone">Phone number</label><input id="enquiry-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" pattern=".*[0-9].*" required></div>
-              <div class="contact-field contact-field-availability"><label for="enquiry-availability">Availability <span>Optional</span></label><textarea id="enquiry-availability" name="availability" rows="1" placeholder="e.g. After 5 pm" maxlength="500"></textarea></div>
+              <div class="contact-field contact-field-availability"><label for="enquiry-availability">Availability <span>Optional</span></label><textarea id="enquiry-availability" name="availability" rows="1" placeholder="Days and times" aria-describedby="availability-hint" maxlength="500"></textarea><small id="availability-hint" class="type-caption">For semi-private sessions, which times could you attend each week?</small></div>
               <div class="contact-field contact-field-message"><label for="enquiry-message">Message <span>Optional</span></label><textarea id="enquiry-message" name="message" rows="2" placeholder="Any questions about training?" maxlength="1200"></textarea></div>
             </div>
           </fieldset>

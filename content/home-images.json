@@ -57,5 +57,37 @@
     "sizes": "(max-width:600px) 72vw, (max-width:900px) 390px, min(38vw, 530px)",
     "alt": "A coach steadying a member’s legs during handstand practice at the former Cairns studio",
     "temporary": false
+  },
+  "session-prepare": {
+    "src": "assets/images/archive/grafton-st/smv-235.webp",
+    "sizes": "auto, (max-width: 760px) 24vw, min(22vw, 346px)",
+    "alt": "Training partners balancing dowels on their backs during a crawling drill",
+    "responsiveWidths": [
+      1080
+    ]
+  },
+  "session-learn": {
+    "src": "assets/images/archive/grafton-st/smv-223.webp",
+    "sizes": "auto, (max-width: 760px) 24vw, min(22vw, 346px)",
+    "alt": "A coach supporting a student’s legs during handstand practice",
+    "responsiveWidths": [
+      1080
+    ]
+  },
+  "session-strengthen": {
+    "src": "assets/images/archive/grafton-st/smv-260.webp",
+    "sizes": "auto, (max-width: 760px) 24vw, min(22vw, 346px)",
+    "alt": "Two people training side by side, one squatting and the other deadlifting",
+    "responsiveWidths": [
+      1080
+    ]
+  },
+  "session-move": {
+    "src": "assets/images/archive/grafton-st/smv-126.webp",
+    "sizes": "auto, (max-width: 760px) 24vw, min(22vw, 346px)",
+    "alt": "A member kneeling and stretching backwards over a padded box with arms extended overhead",
+    "responsiveWidths": [
+      1080
+    ]
   }
 }

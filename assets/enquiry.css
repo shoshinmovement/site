@@ -222,6 +222,7 @@
 }
 .contact-field textarea { resize: vertical; min-height: 72px; field-sizing: content; max-height: 190px; }
 #enquiry-availability { min-height: 48px; }
+#availability-hint { display: block; margin-top: 5px; color: var(--muted); }
 .contact-field textarea::placeholder { color: #696e70; }
 .enquiry-dialog .contact-field :is(input,textarea):focus {
   outline: 2px solid transparent; border-color: var(--journey-blue); box-shadow: 0 0 0 3px var(--blue-halo);

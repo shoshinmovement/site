@@ -65,14 +65,14 @@
     transition: var(--control-transition);
   }
   .button { transition: var(--control-transition), background-size var(--respond) var(--ease-out); }
-  :is(.button,.text-link,.chapter-next) > span[aria-hidden], .review-controls svg {
+  :is(.button,.text-link) > span[aria-hidden], .review-controls svg {
     display: inline-block;
     transition: transform var(--respond) var(--ease-out);
   }
   .enquiry-back { --nudge: -3px; }
   .hero-stage .primary-actions .button { --nudge: 0; --drop: 2px; }
   .hero-stage .text-link, .training-offer .text-link, .conversion-action .button { --drop: -2px; }
-  :is(.button,.text-link,.chapter-next):focus-visible > span[aria-hidden] {
+  :is(.button,.text-link):focus-visible > span[aria-hidden] {
     transform: translate(var(--nudge,3px),var(--drop,0));
   }
   :is(.hero-stage,.coaching-band,.brand-conversion,.site-footer) :focus-visible {
@@ -96,7 +96,7 @@
     .lightbox #lightbox-image { height: min(60dvh, 100vw, calc(94dvh - 165px)); }
   }
   @media (hover:hover) and (pointer:fine) {
-    :is(.button,.text-link,.chapter-next):hover:not(:disabled) > span[aria-hidden] {
+    :is(.button,.text-link):hover:not(:disabled) > span[aria-hidden] {
       transform: translate(var(--nudge,3px),var(--drop,0));
     }
     .button:hover:not(:disabled) { box-shadow: 0 5px 15px -6px #0004; transform: translateY(-1px); }
@@ -126,7 +126,6 @@
   dialog[open]::backdrop { transition: opacity var(--morph-out) var(--ease-out); }
   dialog:is(.panel-return,.photo-closing,.is-closing)::backdrop { opacity: 0; }
   @starting-style { dialog[open]::backdrop { opacity: 0; } }
-  .hero-offering{ animation: arrive var(--reveal) 70ms var(--ease-out) backwards; }
 
   /* Stagger each pair of training photographs. */
   .discipline-media.entered img { animation: cut-frame var(--reveal) var(--ease-out) backwards; }
@@ -134,7 +133,7 @@
 
   .coach-feature figure.entered img { animation: portrait-settle .85s var(--ease-out); transform-origin: 50% 34%; }
   .venue-video-frame.entered .venue-logo-overlay { animation: venue-focus .72s var(--ease-out); }
-  .coaching-ratio.entered span {
+  .coaching-ratio.entered ~ .offer-format {
     animation: arrive var(--settle) 75ms var(--ease-out) backwards;
   }
   .stat-track { animation: roll var(--reveal) var(--ease-out); }
@@ -213,7 +212,7 @@
   .button:hover, .button:active, .text-link:active, .site-header.compact .brand-logo,
   .review-controls button:active, .enquiry-close:active, .lightbox button:active, .collection-more:active,
   .review-controls button:hover svg, .lightbox button:hover span,
-  .enquiry-close:hover span, :is(.button,.text-link,.chapter-next) > span[aria-hidden] {
+  .enquiry-close:hover span, :is(.button,.text-link) > span[aria-hidden] {
     transform: none !important;
   }
 }

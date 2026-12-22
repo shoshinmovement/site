@@ -41,7 +41,7 @@
 }
 .section { padding-block: var(--section-space); }
 @media screen {
-  .home-page #main > :is(.disciplines-section + .coaching-band, .review-band + .venue-band) {
+  .home-page #main > :is(.disciplines-section + .training-options, .review-band + .venue-band) {
     margin-top: var(--panel-gap);
   }
 }
@@ -61,21 +61,17 @@
   color: var(--blue);
 }
 
-/* The two photographic heroes have their own framing constraints. */
-.hero-offering { --eyebrow-gap: clamp(24px, 2vw, 30px); }
 .archive-title .eyebrow { --eyebrow-gap: clamp(18px, 2vw, 30px); }
 @media (min-width: 681px) and (max-width: 1120px) {
   .archive-title .eyebrow { --eyebrow-gap: 1.4vw; }
-}
-@media screen and (max-width: 600px) {
-  .hero-offering { --eyebrow-gap: 0px; }
 }
 
 p + p { margin-top: var(--paragraph-gap); }
 :is(.approach-opening, .venue-copy) > h2, #about-title { margin-bottom: var(--heading-gap); }
 .coaching-band .editorial-heading > p, .coach-experience + p { margin-top: var(--heading-gap); }
-:is(.connected-copy, .continuing, .founder-training) h3 { margin-bottom: var(--subheading-gap); }
-:is(.coaching-steps, .training-offer) h3 { margin-bottom: var(--card-heading-gap); }
+:is(.connected-copy, .founder-training, .starting-point, .onboarding-copy) h3 { margin-bottom: var(--subheading-gap); }
+.session-flow h4, .coaching-steps h4 { margin: 0; }
+.session-flow h4, .training-offer h3 { margin-bottom: var(--card-heading-gap); }
 :is(.coach-experience, .founder-role, .chapter-place) { margin-top: var(--paragraph-gap); }
 
 @media print {

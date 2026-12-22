@@ -43,10 +43,10 @@ for (const [name, source] of pages) {
     [prefix + '#coach', 'person-one', 'Meet Dave'],
     [prefix + '#testimonials', 'client-reviews', 'Reviews'],
     [prefix + '#location', 'pin', 'Location'],
-    ['about.html', 'history', 'Our Story']
+    ['about.html', 'history', 'About']
   ], name + ': section links and navigation icons');
   assert(header.includes('<div class="header-actions">' + menuLinks.at(-1)[0]),
-    name + ': Our Story uses the same history icon in the header and phone menu');
+    name + ': About uses the same history icon in the header and phone menu');
   assert.equal((header.match(/\bdata-enquiry\b/g) || []).length, 1, name + ': one shared header enquiry');
   for (const helper of ['panel-transition', 'photo-transition']) {
     const src = 'src="assets/' + helper + '.js" defer';
@@ -148,7 +148,7 @@ for (const source of pages.values()) {
 assert(html.indexOf('id="semi-private" aria-labelledby') < html.indexOf('id="private" aria-labelledby'), 'Lead with Semi-Private Training');
 for (const id of ['experience', 'approach', 'training', 'disciplines', 'coach', 'testimonials', 'location', 'questions', 'contact']) assert(pageIDs.get('index.html').includes(id));
 assert(!html.includes('class="focus-item"'), 'All disciplines must be visible without expanding accordions');
-assert.match(html.replace(/<[^>]*>/g, ''), /I offer private and semi-private personal training at Awake Gym \+ Wellness/);
+assert.match(html.replace(/<[^>]*>/g, ''), /I offer semi-private and private personal training at Awake Gym \+ Wellness/);
 assert(html.includes('<address>458–462 High Street, Preston, VIC 3072</address>'));
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
 const testimonials = JSON.parse(await readFile(path.join(root, 'content/testimonials.json'), 'utf8'));
@@ -233,10 +233,10 @@ for (const photo of approachPhotos) {
 
 const faq = html.match(/<section\b[^>]*id="questions"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
 const faqLists = faq.split(/<div\b[^>]*class="[^"]*\bpractical-faq-list\b[^"]*"[^>]*>/).slice(1);
-assert.deepEqual(faqLists.map(list => (list.match(/<details\b/g) || []).length), [3, 3], 'Three training questions and three practical questions');
+assert.deepEqual(faqLists.map(list => (list.match(/<details\b/g) || []).length), [5, 4], 'Five introductory questions and four practical questions');
 const faqQuestions = [...faq.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>(.*?)<\/summary>/gs)]
   .map(([, text]) => text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim());
-assert.equal(faqQuestions.length, 6, 'Each FAQ needs a native summary');
+assert.equal(faqQuestions.length, 9, 'Each FAQ needs a native summary');
 assert.equal(faqQuestions[0], 'Do I need any training experience?');
 assert.equal(new Set(faqQuestions).size, faqQuestions.length, 'FAQ questions must be unique');
 const faqLinks = [...faq.matchAll(/<a\b([^>]*\bdata-enquiry\b[^>]*)>(.*?)<\/a>/gs)];
@@ -244,17 +244,31 @@ const experienceFAQ = faqLists[0].split('</details>')[0];
 assert(experienceFAQ.includes('returning to training after an injury') && !experienceFAQ.includes('<a '), 'Keep the injury reference in plain text');
 assert(faqLinks.some(([, , text]) => text.includes('Ask me directly')), 'Preserve the direct FAQ enquiry');
 
-assert(faqQuestions.includes('Can I combine independent training with coached sessions?'));
+for (const question of ['How does Semi-Private Training work?', 'Will everyone follow the same program?',
+  'Do I need an initial assessment?', 'How often should I train?', 'Will I receive my own training program?',
+  'Can I train independently between coached sessions?', 'Do I need to join Awake Gym?', 'What happens after I enquire?']) {
+  assert(faqQuestions.includes(question), 'Missing FAQ: ' + question);
+}
+assert.match(faq, /private assessment is required before you start Semi-Private Training/);
 assert.match(faq, /don’t need to join the gym/);
-assert.match(html, /All three coaching options include a personalised training program and access to the training app/);
-assert.match(pages.get('about.html'), /Through Private Training, Semi-Private Training and Custom Program Design/);
-const flow = ['experience', 'approach', 'disciplines', 'training', 'coach', 'testimonials', 'location', 'questions', 'contact'];
+assert.match(html, /Your personalised training program, wherever you train\.[\s\S]*?Included with all coaching options\./);
+assert.deepEqual(trainingCards.map(card => card.match(/<h3 id="style-([^"]+)"/)[1]),
+  ['strength', 'mobility', 'gymnastics', 'handstands', 'movement', 'prehab']);
+for (const [sequence, stages] of [['session-flow', ['Prepare','Learn','Strengthen','Mobilise']],
+                                ['coaching-steps', ['Connect','Assess','Personalise','Progress']]]) {
+  const list = html.split('class="' + sequence + '"')[1].split('</ol>')[0];
+  const headings = [...list.matchAll(/<h4><span>(\d+)<\/span> (.*?)<\/h4>/g)];
+  assert.deepEqual(headings.map(([, number, title]) => [Number(number), title]), stages.map((title, i) => [i + 1, title]));
+}
+assert.deepEqual(testimonials.slice(0, 5).map(review => review.author),
+  ['Jo Sanderson','Joe Napoli','Annina Strengell','Annika Klein','Elise Turtles']);
+const flow = ['experience', 'approach', 'disciplines', 'starting-title', 'training', 'semi-private-sessions', 'getting-started', 'coach', 'testimonials', 'location', 'questions', 'contact'];
 for (let i = 1; i < flow.length; i++) assert(html.indexOf('id="' + flow[i - 1] + '"') < html.indexOf('id="' + flow[i] + '"'), 'Homepage reading order: ' + flow[i]);
 for (const source of pages.values()) {
   assert.match(source, /data-coaching-since="2010"/);
   assert.match(source, /one-arm handstand/);
   if (source === html) {
-    assert.match(approach, /Established in Cairns in 2014, Shoshin Movement/);
+    assert.match(approach, /Founded in Cairns in 2014/);
     const bio = source.match(/<section [^>]*id="coach"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
     assert.equal((bio.match(/<p>/g) || []).length, 3, 'Three body paragraphs in the homepage bio');
     assert.match(bio, /helping people progress at their own level/);
@@ -277,7 +291,7 @@ assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero mis
 galleryAssets.add(homeImages.hero.src);
 const profile = pages.get('about.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.equal((profile.match(/<img\b/g) || []).length, 2);
-assert(profile.includes('src="assets/images/coaching/dave-squat-500.webp"'));
+assert(profile.includes('src="assets/images/archive/grafton-st/smv-486.webp"'));
 assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
 const portrait = profile.match(/<figure class="profile-image"><img [^>]+><\/figure>/)[0];
 for (const [variant] of portrait.matchAll(/assets\/images\/coaching\/[\w.-]+/g)) galleryAssets.add(variant);
@@ -542,11 +556,19 @@ for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'dave
 assert(about.indexOf('id="beginnings"') < about.indexOf('id="first-studio"'));
 assert(about.indexOf('id="first-studio"') < about.indexOf('id="grafton"'));
 assert(about.indexOf('id="grafton"') < about.indexOf('id="next-chapter"'));
-const storyOrder = ['top','philosophy-title','history-title','grafton','next-chapter','dave','credentials-title','contact'];
+const storyOrder = ['top','dave','philosophy-title','credentials-title','history-title','grafton','next-chapter','contact'];
 for (const [index,id] of storyOrder.entries()) {
   assert(about.includes('id="' + id + '"'));
   if (index) assert(about.indexOf('id="' + storyOrder[index-1] + '"') < about.indexOf('id="' + id + '"'));
 }
+const biography = about.match(/<div class="founder-copy">([\s\S]*?)<\/div>/)[1];
+assert(biography.includes('Growing up in Melbourne') && biography.includes('2010'), 'Show the opening story through the beginning of Dave’s coaching career');
+assert.match(about, /<details class="about-disclosure founder-story">\s*<summary>.*Read my story.*<\/summary>\s*<div class="founder-training">/);
+const credentials = about.match(/<section class="credentials"[^>]*>([\s\S]*?)<\/section>/)[1];
+assert.equal((credentials.split('<div class="continuing">')[0].match(/<dt>/g) || []).length, 4, 'Show all qualification categories before continuing education');
+assert(credentials.includes('src="assets/images/coaching/dave-squat-500.webp"'));
+assert.doesNotMatch(credentials, /<details\b/);
+assert.match(credentials, /<div class="continuing">\s*<h3>Continuing education<\/h3>\s*<p>/);
 const storyHero = about.match(/<section class="about-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert(storyHero?.includes('class="archive-mosaic"') && !storyHero.includes('<a '), 'Static About mosaic');
 assert(!about.includes('class="chapter-feature"'));
@@ -558,12 +580,18 @@ assert.deepEqual([...journey.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), chapt
 assert.deepEqual([...journey.matchAll(/class="studio-year">([^<]+)</g)].map(m => m[1]),
   ['2014–2017', '2018–2019', '2019–2026', '2027 onwards']);
 assert(chapters.slice(0,3).every(c => c[2].includes('class="studio-gallery"')));
+assert.match(chapters[3][2], /Semi-Private Training[\s\S]*?private assessment[\s\S]*?Private Training[\s\S]*?Custom Program Design/);
+assert.match(chapters[3][2], /<a [^>]*href="index\.html#contact"[^>]*data-enquiry[^>]*>Enquire now/);
 assert(chapters[3][2].includes(venueMedia) && !chapters[3][2].includes('studio-gallery'));
 const graftonCopy = chapters[2][2].match(/<div class="chapter-copy">([\s\S]*?)<\/div>/)[1];
 assert(graftonCopy.includes('In 2019, we moved'));
 assert(graftonCopy.includes('The heart of Shoshin') && graftonCopy.includes('14 February 2026'));
 assert(graftonCopy.includes('You made Shoshin what it is today.') && !about.includes('community-story'));
-assert(chapters[2][2].includes('href="#next-chapter"'));
+assert(about.includes('<h2 id="history-title">Explore our journey</h2>'));
+assert(about.includes('class="chapter-progress"'));
+const chapterControls = about.slice(about.indexOf('class="chapter-controls"'), about.indexOf('</section>', about.indexOf('id="next-chapter"')));
+assert(about.indexOf('class="chapter-controls"') > about.indexOf(chapters[3][0]));
+assert.match(chapterControls, /data-previous>[\s\S]*Previous chapter[\s\S]*data-next>\s*Next chapter/);
 assert.equal((about.match(/data-photo-slot="location"/g) || []).length, 1);
 assert(!about.includes('class="studio-frames"'));
 assert(about.includes('class="contact-signal"') && about.includes('src="assets/contact-light.js"'));

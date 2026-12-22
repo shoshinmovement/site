@@ -7,6 +7,8 @@
   const stage = archive.querySelector('.chapter-stage');
   const tabs = [...timeline.querySelectorAll('a')];
   const panels = tabs.map(link => document.getElementById(link.hash.slice(1)));
+  const progress = archive.querySelector('.chapter-progress');
+  const counter = progress.querySelector('[role="status"]');
   const controls = archive.querySelector('.chapter-controls');
   const previous = controls.querySelector('[data-previous]');
   const next = controls.querySelector('[data-next]');
@@ -31,13 +33,16 @@
     const panel = panels[index];
     const from = animate && !reduced.matches ? stage.offsetHeight : 0;
     const forward = index > active;
+    // Hide the outgoing story first so the browser cannot anchor it below an earlier chapter.
+    if (active >= 0) panels[active].hidden = true;
+    panel.hidden = false;
     active = index;
-    timeline.style.setProperty('--tab-x', index * 100 + '%');
+    counter.textContent = `Chapter ${index + 1} of ${tabs.length}`;
+    progress.style.setProperty('--chapter-fraction', (index + 1) / tabs.length);
     tabs.forEach((tab, i) => {
       const selected = i === index;
       tab.tabIndex = selected ? 0 : -1;
       tab.setAttribute('aria-selected', String(selected));
-      panels[i].hidden = !selected;
     });
     if (!prepared.has(panel) && panel.querySelector('.studio-gallery')) {
       rollingGallery(panel);
@@ -51,7 +56,7 @@
     if (!animate || reduced.matches || !stage.animate) return;
     const style = getComputedStyle(stage);
     const easing = style.getPropertyValue('--ease-out').trim();
-    const duration = parseFloat(style.getPropertyValue('--morph-in'));
+    const duration = parseFloat(style.getPropertyValue('--settle'));
     const change = (element, frames, delay = 0) => {
       motion.push(element.animate(frames, {duration, delay, easing, fill: 'backwards'}));
     };
@@ -59,14 +64,14 @@
     if (from !== to) change(stage, [{height: from + 'px'}, {height: to + 'px'}]);
     change(panel.querySelector('.chapter-heading'), [{opacity: .3}, {opacity: 1}]);
     change(panel.querySelector('.chapter-copy'), [{opacity: .12}, {opacity: 1}], 35);
-    // Reveal the chapter's media as one surface, including the Preston film.
+    // Reveal the gallery or venue photograph as one surface.
     change(panel.querySelector('.studio-gallery, .melbourne-photo'), [
-      { opacity: .3, clipPath: forward ? 'inset(0 12% 0 0)' : 'inset(0 0 0 12%)' },
+      { opacity: .3, clipPath: forward ? 'inset(0 4% 0 0)' : 'inset(0 0 0 4%)' },
       { opacity: 1, clipPath: 'inset(0)' }
     ]);
   }
 
-  function select(index, focusTab) {
+  function select(index) {
     if (!tabs[index]) return;
     const bar = timeline.getBoundingClientRect();
     // A pinned tab can be far from the start of the visible chapter.
@@ -80,7 +85,7 @@
       showChapter(index, true);
       history.pushState(null, '', tabs[index].hash);
     }
-    if (focusTab) tabs[index].focus({preventScroll:true});
+    tabs[index].focus({preventScroll:true});
   }
 
   // Without scripting the timeline is a set of ordinary links to all four articles.
@@ -92,10 +97,11 @@
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
     panel.tabIndex = 0;
+    panel.hidden = true;
     tab.addEventListener('click', event => {
       if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey || event.button) return;
       event.preventDefault();
-      select(index, true);
+      select(index);
     });
     tab.addEventListener('keydown', event => {
       const last = tabs.length - 1;
@@ -107,12 +113,12 @@
       destinations[' '] = index;
       if (!Object.hasOwn(destinations, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
       event.preventDefault();
-      select(destinations[event.key], true);
+      select(destinations[event.key]);
     });
   });
-  controls.hidden = false;
-  previous.addEventListener('click', () => select(active - 1, false));
-  next.addEventListener('click', () => select(active + 1, false));
+  progress.hidden = controls.hidden = false;
+  previous.addEventListener('click', () => select(active - 1));
+  next.addEventListener('click', () => select(active + 1));
   archive.classList.add('enhanced');
   showChapter(Math.max(0, indexFromHash()), false);
   // Keep the selector visible on direct chapter links and browser history navigation.
@@ -284,11 +290,4 @@
     window.addEventListener('pointercancel', release);
     playback();
   }
-
-  // Make the next chapter focusable before native fragment navigation.
-  stage.querySelector('.chapter-next')?.addEventListener('click', event => {
-    if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey || event.button) return;
-    const index = tabs.findIndex(tab => tab.hash === event.currentTarget.hash);
-    if (index >= 0) showChapter(index, false);
-  });
 })();
