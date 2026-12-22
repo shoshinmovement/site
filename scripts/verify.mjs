@@ -148,7 +148,7 @@ for (const source of pages.values()) {
 assert(html.indexOf('id="semi-private" aria-labelledby') < html.indexOf('id="private" aria-labelledby'), 'Lead with Semi-Private Training');
 for (const id of ['experience', 'approach', 'training', 'disciplines', 'coach', 'testimonials', 'location', 'questions', 'contact']) assert(pageIDs.get('index.html').includes(id));
 assert(!html.includes('class="focus-item"'), 'All disciplines must be visible without expanding accordions');
-assert.match(html.replace(/<[^>]*>/g, ''), /I offer semi-private and private personal training at Awake Gym \+ Wellness/);
+assert.match(html.replace(/<[^>]*>/g, ''), /A dedicated space to progress\.\s*My independent private and semi-private coaching sessions are held at Awake Gym \+ Wellness/);
 assert(html.includes('<address>458–462 High Street, Preston, VIC 3072</address>'));
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
 const testimonials = JSON.parse(await readFile(path.join(root, 'content/testimonials.json'), 'utf8'));
@@ -249,7 +249,7 @@ for (const question of ['How does Semi-Private Training work?', 'Will we both fo
   'Can I train independently between coached sessions?', 'Do I need to join Awake Gym?', 'What happens after I enquire?']) {
   assert(faqQuestions.includes(question), 'Missing FAQ: ' + question);
 }
-assert.match(faq, /private assessment is required before you start Semi-Private Training/);
+assert.match(faq, /Both Private Training and Semi-Private Training begin with an individual assessment/);
 assert.match(faq, /don’t need to join the gym/);
 assert.match(html, /Your personalised training program, wherever you train\.[\s\S]*?Included with all coaching options\./);
 assert.deepEqual(trainingCards.map(card => card.match(/<h3 id="style-([^"]+)"/)[1]),
@@ -589,7 +589,7 @@ assert.deepEqual([...journey.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), chapt
 assert.deepEqual([...journey.matchAll(/class="studio-year">([^<]+)</g)].map(m => m[1]),
   ['2014–2017', '2018–2019', '2019–2026', '2027 onwards']);
 assert(chapters.slice(0,3).every(c => c[2].includes('class="studio-gallery"')));
-assert.match(chapters[3][2], /Semi-Private Training[\s\S]*?private assessment[\s\S]*?Private Training[\s\S]*?Custom Program Design/);
+assert.match(chapters[3][2], /independent private and semi-private coaching[\s\S]*?one-on-one coaching, training alongside another person or following a program independently[\s\S]*?individual assessment for coached sessions/);
 assert.match(chapters[3][2], /<a [^>]*href="index\.html#contact"[^>]*data-enquiry[^>]*>Enquire now/);
 assert(chapters[3][2].includes(venueMedia) && !chapters[3][2].includes('studio-gallery'));
 const graftonCopy = chapters[2][2].match(/<div class="chapter-copy">([\s\S]*?)<\/div>/)[1];
