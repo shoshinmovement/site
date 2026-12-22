@@ -212,7 +212,7 @@ for (const blank of ['', '   ']) {
   assert.equal(b.field('availability').value,'Monday evenings\nSaturday mornings');
 }
 b.field('phone').value='0400 000 000';b.field('availability').value='';await b.send();
-assert.equal(b.requests[0].payload.training_format,'Semi-Private Training');assert.equal(b.requests[0].payload.session_size,'Up to three clients');
+assert.equal(b.requests[0].payload.training_format,'Semi-Private Training');assert.equal(b.requests[0].payload.session_size,'Two clients');
 assert.equal(b.requests[0].payload.interests,'I’d like some guidance');
 assert.equal(b.requests[0].payload.phone,'0400 000 000');
 assert.equal(b.requests[0].payload.availability,'','Availability is optional');
@@ -247,4 +247,4 @@ b=await boot({pending:true});await b.trigger.fire('click');const timed=b.send();
 assert.equal(b.form.resets,0);assert.equal(b.nodes['.enquiry-status'].dataset.state,'error');assert.equal(b.timers.size,0);assert(!b.nodes.submit.disabled);
 
 for(const interest of interests){b=await boot();await b.trigger.fire('click');b.interest(interest.id).checked=true;await b.send();assert.equal(b.requests[0].payload.interests,interest.label)}
-console.log('PASS: Web3Forms payloads, discipline and format presets, review edits, manual interest choices, multi-selection, contact validation, up to three clients, missing-key/honeypot guards, pending/duplicate states, success reset, failure preservation, timeout and modal focus. No live submissions sent.');
+console.log('PASS: Web3Forms payloads, discipline and format presets, review edits, manual interest choices, multi-selection, contact validation, two clients, missing-key/honeypot guards, pending/duplicate states, success reset, failure preservation, timeout and modal focus. No live submissions sent.');

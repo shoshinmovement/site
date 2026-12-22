@@ -387,7 +387,9 @@ figcaption, .type-caption{
   letter-spacing: var(--tracking-heading);
 }
 .offer-format { font-size: var(--type-small); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
-.coaching-band .solo-offer .coaching-ratio strong { font-size: calc(.86 * var(--type-ratio)); line-height: 1.163; }
+.solo-offer .coaching-ratio strong {
+  font-size: clamp(1.5rem, 22cqi - 15px, var(--type-ratio) * .86);
+}
 .offer-summary { text-wrap: pretty; line-height: var(--leading-compact); }
 @media (max-width: 760px) {
   .training-offer { --type-ratio: 38px; }

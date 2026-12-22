@@ -43,10 +43,10 @@ for (const [name, source] of pages) {
     [prefix + '#coach', 'person-one', 'Meet Dave'],
     [prefix + '#testimonials', 'client-reviews', 'Reviews'],
     [prefix + '#location', 'pin', 'Location'],
-    ['about.html', 'history', 'About']
+    ['about.html', 'open-book', 'About']
   ], name + ': section links and navigation icons');
   assert(header.includes('<div class="header-actions">' + menuLinks.at(-1)[0]),
-    name + ': About uses the same history icon in the header and phone menu');
+    name + ': About uses the same open-book icon in the header and phone menu');
   assert.equal((header.match(/\bdata-enquiry\b/g) || []).length, 1, name + ': one shared header enquiry');
   for (const helper of ['panel-transition', 'photo-transition']) {
     const src = 'src="assets/' + helper + '.js" defer';
@@ -117,7 +117,7 @@ for (const [name, source] of pages) {
   assert(!source.includes('davdam@') && !source.includes('0432 326'), 'Resume contact details are not public website copy');
   assert(!/\bgroups?\b/i.test(source), name + ': obsolete service wording, including alt text and metadata');
   assert.match(source, /semi-private training/i, name + ': semi-private offer must be present');
-  assert.match(source, /Semi-Private Training<\/strong>One coach\. Up to three clients\./, name + ': semi-private capacity must be explicit');
+  assert.match(source, /Semi-Private Training<\/strong>Two clients\. One coach\./, name + ': semi-private capacity must be explicit');
 }
 for (const sheet of stylesheets) {
   for (const match of sheet.source.matchAll(/url\('([^']+)'\)/g)) await access(path.resolve(root, path.dirname(sheet.name), match[1]));
@@ -244,7 +244,7 @@ const experienceFAQ = faqLists[0].split('</details>')[0];
 assert(experienceFAQ.includes('returning to training after an injury') && !experienceFAQ.includes('<a '), 'Keep the injury reference in plain text');
 assert(faqLinks.some(([, , text]) => text.includes('Ask me directly')), 'Preserve the direct FAQ enquiry');
 
-for (const question of ['How does Semi-Private Training work?', 'Will everyone follow the same program?',
+for (const question of ['How does Semi-Private Training work?', 'Will we both follow the same program?',
   'Do I need an initial assessment?', 'How often should I train?', 'Will I receive my own training program?',
   'Can I train independently between coached sessions?', 'Do I need to join Awake Gym?', 'What happens after I enquire?']) {
   assert(faqQuestions.includes(question), 'Missing FAQ: ' + question);
@@ -300,7 +300,16 @@ for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="(assets\/images\/(?:archi
 }
 
 assert(!html.includes('data-booking='), 'Only the enquiry flow should be present');
-assert.match(html, /Up to three clients/);
+const semiPrivate = html.match(/<article [^>]*id="semi-private"[^>]*>([\s\S]*?)<\/article>/)[1];
+assert(semiPrivate.includes('2<i>:</i><b>1</b>') && semiPrivate.includes('Two clients. <span>One coach.</span>'));
+const semiDiagram = semiPrivate.match(/<svg[^>]*class="ratio-map"[^>]*>[\s\S]*?<\/svg>/)[0];
+assert.equal((semiDiagram.match(/<circle cx=/g) || []).length, 2);
+assert.equal((semiDiagram.match(/<circle class="coach-dot"/g) || []).length, 1);
+for (const [name, source] of pages) {
+  const enquiryDiagram = source.match(/value="Semi-Private Training">\s*<span>(<svg[\s\S]*?<\/svg>)/)?.[1];
+  assert.equal(enquiryDiagram?.replace(/\r/g, ''), semiDiagram.replace(/\r/g, ''), name + ': match the enquiry diagram to the coaching card');
+  assert.doesNotMatch(source, /up to (?:three|3) (?:people|clients)/i);
+}
 for (const area of JSON.parse(await readFile(path.join(root, 'content/training.json'), 'utf8'))) {
   await access(path.join(root, area.src));
   assert(html.includes('data-discipline="' + area.id + '"'), 'Enquiry choice for ' + area.id);

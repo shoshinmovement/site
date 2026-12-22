@@ -189,9 +189,8 @@
   .training-offers.entered .training-offer { animation: offer-border .75s var(--ease-out); }
   .coaching-ratio:not(.entered) .ratio-map path { animation: none; }
   .coaching-ratio.entered .ratio-map circle { animation: node-pop .56s .26s var(--spring) backwards; }
-  .coaching-ratio.entered .ratio-map circle:last-child { animation-delay: .06s; }
-  .coaching-ratio.entered .ratio-map circle:nth-of-type(2) { animation-delay: .37s; }
-  .coaching-ratio.entered .ratio-map circle:nth-of-type(3) { animation-delay: .47s; }
+  .coaching-ratio.entered .ratio-map .coach-dot { animation-delay: .06s; }
+  .coaching-ratio.entered .ratio-map circle:not(.coach-dot):nth-of-type(2) { animation-delay: .37s; }
   .solo-offer :is(.orbit-motion, .orbit-centre) {
     transform-box: view-box;
     transform-origin: center;

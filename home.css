@@ -219,6 +219,7 @@
   margin: 0 0 clamp(16px, 1.6vw, 24px);
 }
 .coaching-ratio strong { flex: none; }
+.solo-offer .coaching-ratio { container-type: inline-size; min-height: var(--type-ratio); }
 .offer-format { margin: 0; }
 .offer-format span { display: inline-block; }
 .offer-summary { color: var(--muted); margin: 6px 0 18px; }

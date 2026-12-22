@@ -244,7 +244,7 @@
       availability: String(data.get('availability') || '').trim(),
       training_format: format,
       interests: interests.length ? interests.join(', ') : 'I’d like some guidance',
-      session_size: format === 'Semi-Private Training' ? 'Up to three clients' : format === 'Private Training' ? 'One client' :
+      session_size: format === 'Semi-Private Training' ? 'Two clients' : format === 'Private Training' ? 'One client' :
         format === 'Custom Program Design' ? 'Independent training' : 'To be discussed',
       message: String(data.get('message') || '').trim(),
       botcheck: false
