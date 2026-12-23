@@ -234,7 +234,7 @@ assert.match(categories, /id="personal-training"[\s\S]*id="private"[\s\S]*id="se
 assert.match(html, /<dialog class="session-format" id="semi-private-sessions"[^>]*>[\s\S]*?class="session-flow"[\s\S]*?<\/dialog>/);
 for (const id of ['experience', 'approach', 'training', 'disciplines', 'coach', 'testimonials', 'location', 'questions', 'contact']) assert(pageIDs.get('index.html').includes(id));
 assert(!html.includes('class="focus-item"'), 'All disciplines must be visible without expanding accordions');
-assert.match(html.replace(/<[^>]*>/g, ''), /A dedicated space to progress\.\s*My independent private and semi-private coaching sessions are held at Awake Gym \+ Wellness/);
+assert.match(html.replace(/<[^>]*>/g, ''), /Personal Training in Preston\s*I run my private and semi-private sessions at Awake Gym \+ Wellness/);
 assert(html.includes('<address>458–462 High Street, Preston, VIC 3072</address>'));
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
 const testimonials = JSON.parse(await readFile(path.join(root, 'content/testimonials.json'), 'utf8'));
