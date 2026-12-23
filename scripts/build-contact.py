@@ -1,4 +1,4 @@
-"""Build the shared enquiry dialog on the homepage and About page."""
+"""Build the shared enquiry dialog and configure the separate Programs questionnaire."""
 from pathlib import Path
 import html, json, re
 
@@ -61,12 +61,12 @@ for name in ('index.html', 'about.html'):
     source, count = re.subn(r'<dialog class="enquiry-dialog"[\s\S]*?</dialog>', lambda _: markup, source)
     assert count == 1, f'Expected one enquiry dialog in {name}'
     page.write_bytes(source.encode('utf-8'))
-# The standalone questionnaire shares the delivery settings but has its own subject.
-page = ROOT / 'custom-program/index.html'
+# The Programs questionnaire has its own Web3Forms key and subject.
+page = ROOT / 'programs/index.html'
 source = page.read_bytes().decode('utf-8')
-for field, value in [('access_key', settings['accessKey']), ('from_name', settings['fromName'])]:
+for field, value in [('access_key', settings['programAccessKey']), ('from_name', settings['fromName'])]:
     tag = f'<input type="hidden" name="{field}" value="'
     source, count = re.subn(re.escape(tag) + '[^"]*', lambda _: tag + html.escape(value, quote=True), source)
     assert count == 1, f'Expected one {field} field in {page}'
 page.write_bytes(source.encode('utf-8'))
-print(f'Built enquiry dialogs and updated program delivery settings. Access key {"configured" if settings["accessKey"].strip() else "still required"}.')
+print('Built the shared enquiry dialogs and updated the separate Programs form.')

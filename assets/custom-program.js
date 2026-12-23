@@ -3,6 +3,7 @@
   const form = document.querySelector('#program-form');
   const submit = form.querySelector('[type="submit"]');
   const status = document.querySelector('.enquiry-status');
+  const checkout = document.querySelector('.program-checkout');
   const groups = form.querySelectorAll('fieldset');
   const label = submit.firstChild;
   const idle = label.textContent;
@@ -57,7 +58,8 @@
 
     form.reset();
     form.hidden = true;
-    announce('Thanks, your enquiry has been sent. I’ll review your answers and get back to you with the next steps. — Dave', 'success');
+    checkout.hidden = false;
+    announce('Thanks, your answers have been sent. I’ll review them and be in touch. — Dave', 'success');
   });
   submit.disabled = false;
 })();

@@ -249,14 +249,12 @@
 
 /* Keep a single persistent action in the header, clear of the training copy. */
 @media screen and (max-width:600px) {
-  .site-header .brand-logo { width: min(47vw,206px); }
-  .header-actions, .header-inner { gap: 8px; }
+  .header-actions { gap: 8px; }
   .header-actions .button-dark { display: inline-flex; padding-inline: 12px; }
   .header-actions .button-dark span, .menu-toggle b { display: none; }
   .menu-toggle { width: 44px; flex: none; justify-content: center; }
 }
 @media screen and (max-width:365px) {
-  .site-header .brand-logo { width: 41vw; }
   .header-actions .button-dark { padding-inline: 8px; }
 }
 

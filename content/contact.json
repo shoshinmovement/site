@@ -1,6 +1,7 @@
 {
   "accessKey": "9ef73b44-e545-47e8-b138-565b72ddde78",
-  "subject": "Training enquiry",
+  "programAccessKey": "5424efde-e1cc-4261-82cd-2198a0bc15f3",
+  "subject": "Contact Form",
   "fromName": "Shoshin Movement website",
   "additionalInterests": [
     {
@@ -21,7 +22,7 @@
     },
     {
       "id": "program-design",
-      "label": "Program Design"
+      "label": "Training Programs"
     }
   ],
   "disciplineAliases": { "strength": "general-wellbeing" },

@@ -10,7 +10,7 @@ const interests = [...JSON.parse(await readFile(path.join(root, 'content/trainin
   .filter(item => !(contactSettings.excludedInterestIds || []).includes(item.id))
   .sort((a,b) => Number(b.id === contactSettings.firstInterestId) - Number(a.id === contactSettings.firstInterestId));
 
-const formats = ['Semi-Private Training', 'Private Training', 'Custom Program Design', 'Not sure yet'];
+const formats = ['Semi-Private Training', 'Private Training', 'Training Programs', 'Not sure yet'];
 
 // The controller follows DOM order, so check the actual generated steps on both pages.
 for (const page of ['index.html', 'about.html']) {
@@ -115,7 +115,7 @@ for (const format of formats) {
   assert.equal(flow.edit[1].parts.strong.textContent, format === 'Not sure yet' ? 'I’m not sure yet' : format);
   await flow.send();
   assert.equal(flow.requests[0].payload.training_format, format);
-  if (format === 'Custom Program Design') assert.equal(flow.requests[0].payload.session_size, 'Independent training');
+  if (format === 'Training Programs') assert.equal(flow.requests[0].payload.session_size, 'Independent training');
 }
 // Switching categories should not submit an old program enquiry for personal training.
 for (const format of formats) {
@@ -126,7 +126,7 @@ for (const format of formats) {
   flow.trigger.dataset = {personalTraining: ''};
   await flow.trigger.fire('click');
   const selected = flow.fields.filter(f => f.name === 'format' && f.checked);
-  assert.deepEqual(selected.map(f => f.value), [format === 'Custom Program Design' ? 'Not sure yet' : format]);
+  assert.deepEqual(selected.map(f => f.value), [format === 'Training Programs' ? 'Not sure yet' : format]);
 }
 let b=await boot();
 assert.equal(b.form.dataset.step,'0');assert(!b.steps[0].hidden&&b.steps[1].hidden&&b.steps[2].hidden);

@@ -134,7 +134,7 @@
         }
         // Keep either in-person choice, but don't carry an online program into a personal training enquiry.
         const switchingToPersonal = trigger.dataset.personalTraining !== undefined &&
-          formats.some(field => field.checked && field.value === 'Custom Program Design');
+          formats.some(field => field.checked && field.value === 'Training Programs');
         const preset = switchingToPersonal ? 'Not sure yet' : format;
         if (preset) formats.forEach(field => { field.checked = field.value === preset; });
         setStep(0, false);
@@ -249,7 +249,7 @@
       training_format: format,
       interests: interests.length ? interests.join(', ') : 'I’d like some guidance',
       session_size: format === 'Semi-Private Training' ? 'Two clients' : format === 'Private Training' ? 'One client' :
-        format === 'Custom Program Design' ? 'Independent training' : 'To be discussed',
+        format === 'Training Programs' ? 'Independent training' : 'To be discussed',
       message: String(data.get('message') || '').trim(),
       botcheck: false
     };

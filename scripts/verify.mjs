@@ -10,6 +10,32 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = new Map(await Promise.all(['index.html', 'about.html'].map(async name => [name, await readFile(path.join(root, name), 'utf8')])));
 const html = pages.get('index.html');
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+const program = await readFile(path.join(root, 'programs/index.html'), 'utf8');
+assert.match(program, /<meta name="robots" content="noindex">/);
+for (const source of [...pages.values(), sitemap]) {
+  assert.doesNotMatch(source, /(?:\/|href=")(?:custom-program|programs)[/?#"<]/i, 'Keep the questionnaire unlisted');
+}
+const legacyProgram = await readFile(path.join(root, 'custom-program/index.html'), 'utf8');
+assert.match(legacyProgram, /<meta name="robots" content="noindex">/);
+assert(legacyProgram.includes('url=../programs/'));
+const programURL = 'https://shmv.com.au/programs/';
+assert(program.includes('rel="canonical" href="' + programURL + '"'));
+assert(program.includes('property="og:url" content="' + programURL + '"'));
+assert(program.includes('name="source" value="' + programURL + '"'));
+const service = JSON.parse(program.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+assert.equal(service.url, programURL);
+assert.equal(service.name, 'Custom Training Program');
+assert.equal(service.offers.priceCurrency, 'AUD');
+assert.equal(Number(service.offers.price), 179);
+assert.match(program, /Eight weeks of Everfit app access/);
+assert.match(program, /\$179<\/strong> AUD \/ 8 weeks/);
+assert.match(program, /No subscription or automatic renewal/);
+assert.match(program, /save each workout as a PDF/i);
+assert.doesNotMatch(program + html, /\b(?:six|6)[ -]weeks?\b|\$149\b/i);
+const checkout = program.match(/<div class="program-checkout" hidden>([\s\S]*?)<\/div>/)?.[1];
+assert.match(checkout, /\$179 AUD once/);
+assert(checkout?.includes('href="https://buy.stripe.com/8x2cN52MD2tT1XH2dg6J201"'), 'Offer Stripe after the enquiry');
+assert.equal((program.match(/buy\.stripe\.com/g) || []).length, 1);
 const stylesheets = await Promise.all(['styles.css', 'assets/spacing.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
 const css = stylesheets.map(sheet => sheet.source).join('\n');
 const script = await readFile(path.join(root, 'app.js'), 'utf8');
@@ -91,7 +117,7 @@ for (const [name, source] of pages) {
   const services = graph.filter(node => node['@type'] === 'Service');
   assert.equal(services.length, name === 'index.html' ? 3 : 0, name + ': coaching formats belong on the homepage');
   if (services.length) {
-    assert.deepEqual(services.map(s => s.name), ['Semi-Private Training', 'Private Training', 'Custom Program Design']);
+    assert.deepEqual(services.map(s => s.name), ['Semi-Private Training', 'Private Training', 'Custom Training Program']);
     assert.deepEqual(page.mainEntity.map(s => s['@id']), services.map(s => s['@id']));
   }
   assert.doesNotMatch(source, /two ways(?:<br>| )to train|both coaching formats|both options include|everfit|membership|pricing|training cost|current rates|payment structures/i);
@@ -101,12 +127,15 @@ for (const [name, source] of pages) {
     assert.equal(service.url, canonical + '#' + fragment);
     const programs = fragment === 'independent-programming';
     const heading = programs ? 'Training Programs' : service.name;
-    assert(article?.includes('>' + heading + '</h'), name + ': service must match card at #' + fragment);
-    assert(source.includes('name="format" value="' + service.name + '"'), 'Missing enquiry option for ' + service.name);
+    const ratio = { private: '1:1', 'semi-private': '2:1' }[fragment];
+    const title = programs ? '<h3 id="independent-title">' + heading + '</h3>'
+      : '<h4 id="' + fragment + '-title">' + heading + ' <span>' + ratio + '</span></h4>';
+    assert(article?.includes(title), name + ': service must match card at #' + fragment);
+    assert(source.includes('name="format" value="' + heading + '"'), 'Missing enquiry option for ' + service.name);
     assert.equal((article.match(/data-enquiry/g) || []).length, 1, 'One enquiry action per category');
     if (programs) {
       assert.match(article, /Available anywhere/);
-      assert.match(article, /data-enquiry data-format="Custom Program Design"/);
+      assert.match(article, /data-enquiry data-format="Training Programs"/);
       assert.equal((article.match(/<li>/g) || []).length, 4);
     } else {
       assert.match(article, /id="personal-training"[\s\S]*Preston, Melbourne/);
@@ -114,7 +143,7 @@ for (const [name, source] of pages) {
       assert.doesNotMatch(article, /data-format=/);
     }
     assert.equal(service.provider['@id'], page.publisher['@id']);
-    if (service.name === 'Custom Program Design') {
+    if (service.name === 'Custom Training Program') {
       assert(!service.availableChannel?.serviceLocation, 'Independent programs are not venue-only');
       continue;
     }
@@ -637,6 +666,13 @@ assert.match(html, /id="enquiry-name"[^>]*required/);
 assert.match(html, /id="enquiry-email"[^>]*type="email"[^>]*required/);
 assert(html.includes('name="botcheck"') && html.includes('name="access_key"'));
 const contactConfig = JSON.parse(await readFile(path.join(root, 'content/contact.json'), 'utf8'));
+assert(contactConfig.accessKey.trim() && contactConfig.programAccessKey.trim(), 'Both Web3Forms keys are required');
+assert.notEqual(contactConfig.programAccessKey, contactConfig.accessKey, 'Keep program questionnaires separate from general enquiries');
+for (const [name, source] of [...pages, ['programs/index.html', program]]) {
+  const key = name === 'programs/index.html' ? contactConfig.programAccessKey : contactConfig.accessKey;
+  const keys = [...source.matchAll(/name="access_key" value="([^"]*)"/g)].map(match => match[1]);
+  assert.deepEqual(keys, [key], name + ': unexpected Web3Forms routing');
+}
 const interests = JSON.parse(await readFile(path.join(root, 'content/training.json'), 'utf8')).concat(contactConfig.additionalInterests)
   .filter(item => !(contactConfig.excludedInterestIds || []).includes(item.id));
 assert.equal((html.match(/data-interest-id="/g) || []).length, interests.length);

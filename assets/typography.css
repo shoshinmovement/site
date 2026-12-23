@@ -378,6 +378,7 @@ figcaption, .type-caption{
 .offer-location { font-size: var(--type-small); font-weight: var(--weight-ui); line-height: var(--leading-ui); }
 .offer-intro, .offer-summary { text-wrap: pretty; line-height: var(--leading-compact); }
 .program-benefits { line-height: var(--leading-ui); }
+.program-benefits li { text-wrap: balance; }
 .training-format h4 { font-size: clamp(21px, 1.75vw, 26px); }
 .app-benefits, .coaching-steps p {
   font-size: var(--type-small); line-height: var(--leading-compact); text-wrap: pretty;
@@ -395,7 +396,7 @@ figcaption, .type-caption{
 }
 
 /* Standalone custom program enquiry */
-.program-intro h1 { font-size: min(var(--type-hero), 15cqi); }
+.program-intro h1 { font-size: min(var(--type-hero), 18cqi); }
 .intro-copy { font-size: clamp(1rem, 1.36vw, 1.25rem); line-height: var(--leading-compact); text-wrap: balance; }
 .program-fields :is(textarea, select), .application-panel .enquiry-status[data-state="success"] {
   font-size: max(16px, var(--type-input));
@@ -403,6 +404,6 @@ figcaption, .type-caption{
   line-height: var(--leading-ui);
 }
 @media (max-width: 760px) {
-  .program-intro h1 { font-size: clamp(2rem, 15cqi, 4rem); }
-  .program-intro .byline { font-size: var(--type-caption); }
+  .program-intro h1 { font-size: clamp(2rem, 18cqi, 4rem); }
+  .program-intro :is(.byline, .type-small, .eyebrow) { font-size: var(--type-caption); }
 }

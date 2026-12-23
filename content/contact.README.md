@@ -1,9 +1,10 @@
 # Web3Forms enquiry
 
 Author the dialog in enquiry-dialog.html and public delivery settings in
-contact.json, then run scripts/build-contact.py. The owner-supplied access key is public.
-The site does not display the recipient address.
-The builder updates the shared dialog in index.html and about.html. It leaves the rest of both pages and all photography untouched.
+contact.json, then run scripts/build-contact.py. The builder uses `accessKey` for
+the shared dialog in index.html and about.html, including Training Programs
+enquiries. Only the questionnaire in programs/index.html uses `programAccessKey`.
+Both keys are public submission identifiers. The site does not display recipient addresses.
 
 Both public pages load assets/enquiry.css and experience.js. Shared type rules
 are in assets/typography.css. Rebuild the form when changing the training
@@ -14,7 +15,7 @@ photography comes from the three journey-frame elements in enquiry-dialog.html.
 1. Your goals — six photographic choices and four additional interests.
    Choose several, select “I’m not sure yet” or continue without choosing.
 2. Your coaching — Semi-Private Training (two clients), Private
-   Training, Custom Program Design, or “I’m not sure yet”. The last option is the default. Its existing
+   Training, Training Programs, or “I’m not sure yet”. The last option is the default. Its existing
    Web3Forms value is “Not sure yet”.
 3. Let’s connect — review and edit selections, then enter a name, email
    address and phone number. Training availability and message are
@@ -27,7 +28,7 @@ result, including any error. Each question takes focus as its step opens.
 Tab and Shift+Tab remain in the dialog. Escape returns to the opener.
 The strength alias in contact.json maps to Strength, fitness & wellbeing.
 The “Discuss your options” link leaves the format choice open on step two.
-The Training Programs card selects Custom Program Design. Personal Training
+The Training Programs card preselects the matching format. Personal Training
 keeps a private or semi-private choice and clears a prior program selection.
 All choices remain editable.
 

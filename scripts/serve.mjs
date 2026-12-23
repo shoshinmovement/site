@@ -7,14 +7,15 @@ const root = fileURLToPath(new URL(process.argv.includes('--dist') ? '../dist/' 
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.otf': 'font/otf', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
 export const server = http.createServer(async (request, response) => {
   try {
-    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    if (pathname === '/custom-program') {
-      response.writeHead(301, { Location: '/custom-program/' });
+    const url = new URL(request.url, 'http://localhost');
+    const pathname = decodeURIComponent(url.pathname);
+    if (pathname === '/programs' || pathname === '/custom-program') {
+      response.writeHead(301, { Location: pathname + '/' + url.search });
       response.end();
       return;
     }
     const relative = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '');
-    if (!['index.html', 'about.html', 'custom-program/index.html', 'styles.css', 'home.css', 'app.js', 'experience.js', 'robots.txt', 'sitemap.xml'].includes(relative) && !/^assets\/(?:[a-zA-Z0-9_./-]+)$/.test(relative)) throw new Error('Not found');
+    if (!['index.html', 'about.html', 'programs/index.html', 'custom-program/index.html', 'styles.css', 'home.css', 'app.js', 'experience.js', 'robots.txt', 'sitemap.xml'].includes(relative) && !/^assets\/(?:[a-zA-Z0-9_./-]+)$/.test(relative)) throw new Error('Not found');
     if (relative.includes('..')) throw new Error('Not found');
     const file = path.join(root, relative);
     const body = await readFile(file);
