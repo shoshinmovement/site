@@ -381,10 +381,10 @@ assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero mis
 galleryAssets.add(homeImages.hero.src);
 const profile = pages.get('about/index.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.equal((profile.match(/<img\b/g) || []).length, 3);
-const bioPhotos = [...profile.matchAll(/<p><a href="([^"]+)" data-photo="([^"]+)"[^>]*>\s*<img src="\1"[^>]*>\s*<\/a>\s*([^,<]+)/g)];
+const bioPhotos = [...profile.matchAll(/<p><a href="([^"]+)" data-photo="([^"]+)"[^>]*>\s*<img src="\1"[^>]*>\s*<\/a>\s*([^.,<]+)/g)];
 assert.deepEqual(bioPhotos.map(([, , id, intro]) => [id, intro]), [
   ['dave-squat', 'I loved Olympic weightlifting'],
-  ['dave-handstand', 'As I explored different training disciplines']
+  ['dave-handstand', 'I still consider myself a student']
 ]);
 assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
 const portrait = profile.match(/<figure class="profile-image"><img [^>]+><\/figure>/)[0];

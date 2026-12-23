@@ -299,7 +299,7 @@
 .founder-story:not([open]) .hide-story, .founder-story[open] .read-story { display: none; }
 .founder-training { display: flow-root; margin-top: var(--heading-gap); color: var(--muted); }
 .founder-training h3 { color: var(--ink); }
-.founder-training p:has(img), .founder-training p:last-child { clear: both; }
+.founder-training p:has(img) { clear: both; }
 .founder-training a[data-photo] {
   position: relative; overflow: clip; cursor: zoom-in;
   --photo-gap: clamp(14px, 3vw, 28px);
