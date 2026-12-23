@@ -117,6 +117,17 @@ for (const format of formats) {
   assert.equal(flow.requests[0].payload.training_format, format);
   if (format === 'Custom Program Design') assert.equal(flow.requests[0].payload.session_size, 'Independent training');
 }
+// Switching categories should not submit an old program enquiry for personal training.
+for (const format of formats) {
+  const flow = await boot();
+  flow.trigger.dataset = {format};
+  await flow.trigger.fire('click');
+  await flow.nodes['.enquiry-dialog'].fire('close');
+  flow.trigger.dataset = {personalTraining: ''};
+  await flow.trigger.fire('click');
+  const selected = flow.fields.filter(f => f.name === 'format' && f.checked);
+  assert.deepEqual(selected.map(f => f.value), [format === 'Custom Program Design' ? 'Not sure yet' : format]);
+}
 let b=await boot();
 assert.equal(b.form.dataset.step,'0');assert(!b.steps[0].hidden&&b.steps[1].hidden&&b.steps[2].hidden);
 b.interest('movement').checked=true;

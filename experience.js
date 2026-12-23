@@ -132,7 +132,11 @@
             unsure.checked = false;
           }
         }
-        if (format) formats.forEach(field => { field.checked = field.value === format; });
+        // Keep either in-person choice, but don't carry an online program into a personal training enquiry.
+        const switchingToPersonal = trigger.dataset.personalTraining !== undefined &&
+          formats.some(field => field.checked && field.value === 'Custom Program Design');
+        const preset = switchingToPersonal ? 'Not sure yet' : format;
+        if (preset) formats.forEach(field => { field.checked = field.value === preset; });
         setStep(0, false);
       }
       dialog.showModal();

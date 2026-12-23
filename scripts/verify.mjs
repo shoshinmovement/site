@@ -99,14 +99,19 @@ for (const [name, source] of pages) {
     const fragment = new URL(service.url).hash.slice(1);
     const article = source.match(/<article\b[^>]*>[\s\S]*?<\/article>/g).find(item => item.includes('id="' + fragment + '"'));
     assert.equal(service.url, canonical + '#' + fragment);
-    assert(article?.includes('>' + service.name + '</h3>'), name + ': service must match card at #' + fragment);
+    const programs = fragment === 'independent-programming';
+    const heading = programs ? 'Training Programs' : service.name;
+    assert(article?.includes('>' + heading + '</h'), name + ': service must match card at #' + fragment);
     assert(source.includes('name="format" value="' + service.name + '"'), 'Missing enquiry option for ' + service.name);
-    assert.doesNotMatch(article, /data-enquiry|Enquire now/i);
-    if (fragment === 'semi-private') {
-      assert.match(article, /href="#semi-private-sessions" aria-haspopup="dialog">How it works/);
-      assert.match(source, /<dialog class="session-format" id="semi-private-sessions"[^>]*>[\s\S]*?class="session-flow"[\s\S]*?<\/dialog>/);
+    assert.equal((article.match(/data-enquiry/g) || []).length, 1, 'One enquiry action per category');
+    if (programs) {
+      assert.match(article, /Available anywhere/);
+      assert.match(article, /data-enquiry data-format="Custom Program Design"/);
+      assert.equal((article.match(/<li>/g) || []).length, 4);
     } else {
-      assert.doesNotMatch(article, /<(?:a|button)\b/);
+      assert.match(article, /id="personal-training"[\s\S]*Preston, Melbourne/);
+      assert.match(article, /data-enquiry data-personal-training/);
+      assert.doesNotMatch(article, /data-format=/);
     }
     assert.equal(service.provider['@id'], page.publisher['@id']);
     if (service.name === 'Custom Program Design') {
@@ -153,7 +158,10 @@ for (const source of pages.values()) {
   assert(footer?.includes('id="copyright-year"') && footer.includes('href="#top"'));
   assert.doesNotMatch(footer, /Established 2014|Coaching since 2010|href="[^"]*#contact"/i);
 }
-assert(html.indexOf('id="semi-private" aria-labelledby') < html.indexOf('id="private" aria-labelledby'), 'Lead with Semi-Private Training');
+const categories = html.split('class="training-offers"')[1].split('<dialog')[0];
+assert.equal((categories.match(/<article\b/g) || []).length, 2, 'Two coaching categories');
+assert.match(categories, /id="personal-training"[\s\S]*id="private"[\s\S]*id="semi-private"[\s\S]*<\/article>\s*<article [^>]*id="independent-programming"/);
+assert.match(html, /<dialog class="session-format" id="semi-private-sessions"[^>]*>[\s\S]*?class="session-flow"[\s\S]*?<\/dialog>/);
 for (const id of ['experience', 'approach', 'training', 'disciplines', 'coach', 'testimonials', 'location', 'questions', 'contact']) assert(pageIDs.get('index.html').includes(id));
 assert(!html.includes('class="focus-item"'), 'All disciplines must be visible without expanding accordions');
 assert.match(html.replace(/<[^>]*>/g, ''), /A dedicated space to progress\.\s*My independent private and semi-private coaching sessions are held at Awake Gym \+ Wellness/);
@@ -259,6 +267,10 @@ for (const question of ['How does Semi-Private Training work?', 'Will we both fo
 }
 assert.match(faq, /Both Private Training and Semi-Private Training begin with an individual assessment/);
 assert.match(faq, /don’t need to join the gym/);
+const onboarding = html.match(/<section class="coaching-start"[\s\S]*?<\/section>/)?.[0] || '';
+assert.match(onboarding, /individual assessment[\s\S]*questionnaire/i);
+assert.match(onboarding, /href="#contact" data-enquiry/);
+assert.doesNotMatch(onboarding, /data-format=/, 'Getting started must leave the coaching format open');
 assert.match(html, /Your personalised training program, wherever you train\.[\s\S]*?Included with all coaching options\./);
 assert.deepEqual(trainingCards.map(card => card.match(/<h3 id="style-([^"]+)"/)[1]),
   ['strength', 'mobility', 'gymnastics', 'handstands', 'movement', 'prehab']);
@@ -308,8 +320,9 @@ for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="(assets\/images\/(?:archi
 }
 
 assert(!html.includes('data-booking='), 'Only the enquiry flow should be present');
-const semiPrivate = html.match(/<article [^>]*id="semi-private"[^>]*>([\s\S]*?)<\/article>/)[1];
-assert(semiPrivate.includes('2<i>:</i><b>1</b>') && semiPrivate.includes('Two clients. <span>One coach.</span>'));
+const semiPrivate = categories.match(/<section [^>]*id="semi-private"[^>]*>([\s\S]*?)<\/section>/)[1];
+assert.match(semiPrivate, /sessions for two/);
+assert.match(semiPrivate, /href="#semi-private-sessions" aria-haspopup="dialog">How it works/);
 const semiDiagram = semiPrivate.match(/<svg[^>]*class="ratio-map"[^>]*>[\s\S]*?<\/svg>/)[0];
 assert.equal((semiDiagram.match(/<circle cx=/g) || []).length, 2);
 assert.equal((semiDiagram.match(/<circle class="coach-dot"/g) || []).length, 1);

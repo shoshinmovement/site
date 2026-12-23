@@ -26,8 +26,10 @@ If the dialog closed during submission, reopening shows its status or the
 result, including any error. Each question takes focus as its step opens.
 Tab and Shift+Tab remain in the dialog. Escape returns to the opener.
 The strength alias in contact.json maps to Strength, fitness & wellbeing.
-The “Discuss availability” link preselects Semi-Private Training on step two.
-Visitors can change that selection. The coaching cards do not launch the enquiry.
+The “Discuss your options” link leaves the format choice open on step two.
+The Training Programs card selects Custom Program Design. Personal Training
+keeps a private or semi-private choice and clears a prior program selection.
+All choices remain editable.
 
 The JSON POST contains name, email, phone, selected format, every selected
 interest, session size, optional availability and optional message, plus the public access

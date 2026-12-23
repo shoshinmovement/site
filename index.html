@@ -334,31 +334,57 @@
 
   <section class="training-options" id="training" aria-labelledby="training-title">
     <div class="coaching-band"><div class="wrap">
-      <div class="editorial-heading"><div><p class="eyebrow"><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#coaching-options"></use></svg>Coaching options</p><h2 id="training-title" class="desktop-inline-heading">Find your way to train</h2></div><p>Train alongside one other person, work one-on-one with me or follow a program independently.</p></div>
+      <header class="offer-heading">
+        <p class="eyebrow"><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#coaching-options"></use></svg>Coaching options</p>
+        <h2 id="training-title">Find your way to train</h2>
+      </header>
       <div class="training-offers">
-        <article class="training-offer semi-private-offer" id="semi-private" aria-labelledby="semi-private-title">
-          <p class="coaching-ratio"><strong aria-hidden="true">2<i>:</i><b>1</b></strong><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path pathLength="1" stroke="var(--blue)" d="M91 10L25 48L91 86"/>
-            <circle cx="91" cy="10" r="7"/><circle cx="91" cy="86" r="7"/>
-            <circle class="coach-dot" cx="25" cy="48" r="7"/>
-          </svg></p>
-          <h3 id="semi-private-title" class="type-h4">Semi-Private Training</h3>
-          <p class="offer-format">Two clients. <span>One coach.</span></p>
-          <p class="offer-summary">Individualised coaching with a structured, shared training experience.</p>
-          <a class="text-link" href="#semi-private-sessions" aria-haspopup="dialog">How it works <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="training-offer private-offer" id="private" aria-labelledby="private-title">
-          <p class="coaching-ratio"><strong aria-hidden="true">1<i>:</i><b>1</b></strong><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
+        <article class="training-offer" id="personal-training" aria-labelledby="personal-title">
+          <header>
+            <h3 id="personal-title">Personal Training</h3>
+            <p class="offer-location"><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg>Preston, Melbourne</p>
+          </header>
+          <p class="offer-intro">Hands-on coaching, personalised guidance and purposeful progression.</p>
+          <div class="offer-details">
+            <section class="training-format" id="private" aria-labelledby="private-title">
+              <div class="coaching-ratio"><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
             <path pathLength="1" stroke="var(--blue)" d="M25 67L91 29"/>
             <circle cx="91" cy="29" r="7"/>
             <circle class="coach-dot" cx="25" cy="67" r="7"/>
-          </svg></p>
-          <h3 id="private-title" class="type-h4">Private Training</h3>
-          <p class="offer-format">One coach. One client.</p>
-          <p class="offer-summary">Dedicated coaching tailored to your technique, skills and training goals.</p>
+          </svg></div>
+              <div>
+                <h4 id="private-title">Private Training</h4>
+                <p class="offer-summary">Individual one-on-one coaching tailored to your goals.</p>
+              </div>
+            </section>
+            <section class="training-format" id="semi-private" aria-labelledby="semi-private-title">
+              <div class="coaching-ratio"><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path pathLength="1" stroke="var(--blue)" d="M91 10L25 48L91 86"/>
+            <circle cx="91" cy="10" r="7"/><circle cx="91" cy="86" r="7"/>
+            <circle class="coach-dot" cx="25" cy="48" r="7"/>
+          </svg></div>
+              <div>
+                <h4 id="semi-private-title">Semi-Private Training</h4>
+                <p class="offer-summary">Shared training sessions for two with individualised coaching and progression.</p>
+                <a class="text-link" href="#semi-private-sessions" aria-haspopup="dialog">How it works <span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+          </div>
+          <a class="button button-small" href="#contact" data-enquiry data-personal-training aria-label="Get Started with Personal Training">Get Started <span aria-hidden="true">↗</span></a>
         </article>
         <article class="training-offer solo-offer" id="independent-programming" aria-labelledby="independent-title">
-          <p class="coaching-ratio"><strong>Self-paced</strong><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
+          <header>
+            <h3 id="independent-title">Training Programs</h3>
+            <p class="offer-location">
+              <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/>
+              </svg>
+              Available anywhere
+            </p>
+          </header>
+          <p class="offer-intro">Train on your own terms with personalised program design and online coaching tailored to your goals, experience and available equipment.</p>
+          <ul class="offer-details program-benefits" role="list">
+            <li><span class="coaching-ratio"><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
             <defs>
               <linearGradient id="solo-trail" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop stop-color="var(--blue)" stop-opacity="0"/>
@@ -371,10 +397,12 @@
               <circle cx="83.456" cy="22.544" r="7"/>
             </g>
             <g class="orbit-centre"><circle class="coach-dot" cx="58" cy="48" r="7"/></g>
-          </svg></p>
-          <h3 id="independent-title" class="type-h4">Custom Program Design</h3>
-          <p class="offer-format">Train on your own schedule.</p>
-          <p class="offer-summary">A personalised program with video demonstrations and optional private coaching.</p>
+          </svg></span>Custom training programs</li>
+            <li><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#training-phone"></use></svg>Dedicated training app</li>
+            <li><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#demonstration"></use></svg>Exercise video demonstrations</li>
+            <li><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#progress"></use></svg>Progress tracking</li>
+          </ul>
+          <a class="button button-small" href="#contact" data-enquiry data-format="Custom Program Design" aria-label="Get Started with Training Programs">Get Started <span aria-hidden="true">↗</span></a>
         </article>
       </div>
       <dialog class="session-format" id="semi-private-sessions" aria-labelledby="session-label">
@@ -401,12 +429,12 @@
         <div class="onboarding-copy">
           <p class="eyebrow"><svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/icons.svg#progress"></use></svg>How it works</p>
           <h3 id="onboarding-title" class="type-h3">Getting started</h3>
-          <p>Semi-private training begins with a private assessment.</p>
+          <p>Every option includes a personalised program, whether we train together or you train on your own.</p>
           <ol class="coaching-steps" role="list">
-            <li><h4><span>1</span> Connect</h4><p>Discuss your goals and availability.</p></li>
-            <li><h4><span>2</span> Assess</h4><p>Establish your movement and training priorities.</p></li>
-            <li><h4><span>3</span> Personalise</h4><p>Receive your individualised training program.</p></li>
-            <li><h4><span>4</span> Progress</h4><p>Develop your abilities with ongoing coaching.</p></li>
+            <li><h4><span>1</span> Connect</h4><p>Tell me what you want to achieve and how often you can train.</p></li>
+            <li><h4><span>2</span> Assess</h4><p>Private and semi-private training start with an individual assessment. For a custom program, you’ll complete a questionnaire.</p></li>
+            <li><h4><span>3</span> Personalise</h4><p>I’ll build your program around your experience, schedule and equipment.</p></li>
+            <li><h4><span>4</span> Progress</h4><p>Train with me or independently and track your progress in the app.</p></li>
           </ol>
         </div>
         <div class="connected-training">
@@ -429,9 +457,9 @@
           </figure>
         </div>
         <aside class="coaching-availability" aria-labelledby="availability-title">
-          <div><h3 class="type-h4" id="availability-title">Limited coaching availability</h3>
-            <p>Semi-private training is offered to a limited number of clients to ensure a personalised and consistent coaching experience. Let me know your preferred training times and we can discuss availability.</p></div>
-          <a class="text-link" href="#contact" data-enquiry data-format="Semi-Private Training">Discuss availability <span aria-hidden="true">↗</span></a>
+          <div><h3 class="type-h4" id="availability-title">Which option suits you?</h3>
+            <p>If you’re unsure how much coaching you need, I’ll help you choose a format that fits your goals and routine.</p></div>
+          <a class="text-link" href="#contact" data-enquiry>Discuss your options <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
     </section>
@@ -501,16 +529,16 @@ Would definitely recommend.</p></details><a href="https://www.google.com/search?
     <div class="practical-faq-grid">
       <div class="practical-faq-list">
         <details><summary>Do I need any training experience?<span aria-hidden="true"></span></summary><p>No. I’ll show you how to get started and adapt each exercise to your current abilities. If you’re returning to training after an injury, I can work alongside your physiotherapist or treating practitioner.</p></details>
-        <details><summary>How does Semi-Private Training work?<span aria-hidden="true"></span></summary><p>I coach two people at a regular, reserved time. We prepare for training and practise skills together, then I guide you through your own exercises and give you feedback on your technique. <a href="#semi-private-sessions" aria-haspopup="dialog">See how a session works</a>.</p></details>
+        <details><summary>How does Semi-Private Training work?<span aria-hidden="true"></span></summary><p>Semi-private places are limited. I coach two people at a regular, reserved time. We prepare for training and practise skills together, then I guide you through your own exercises and give you feedback on your technique. <a href="#semi-private-sessions" aria-haspopup="dialog">See how a session works</a>.</p></details>
         <details><summary>Will we both follow the same program?<span aria-hidden="true"></span></summary><p>No. You might both practise the same movement, but I’ll adapt the exercise and progression to you. Your strength work and mobility priorities come from your own assessment and goals.</p></details>
-        <details><summary>Do I need an initial assessment?<span aria-hidden="true"></span></summary><p>Yes. Both Private Training and Semi-Private Training begin with an individual assessment. We’ll discuss your goals, try some movements and find a suitable starting point for your program.</p></details>
+        <details><summary>Do I need an initial assessment?<span aria-hidden="true"></span></summary><p>Both Private Training and Semi-Private Training begin with an individual assessment. We’ll discuss your goals and try some movements together. For Custom Program Design, I’ll use your questionnaire to plan your training.</p></details>
         <details><summary>How often should I train?<span aria-hidden="true"></span></summary><p>It depends on your goals, other activities and recovery. We’ll work out a routine you can maintain. For semi-private coaching, we’ll agree on regular times you can attend each week.</p></details>
       </div>
       <div class="practical-faq-list">
         <details><summary>Will I receive my own training program?<span aria-hidden="true"></span></summary><p>Yes. I’ll design your program around your goals, experience and available training time. You can access it in the app, watch demonstrations and record your progress.</p></details>
         <details><summary>Can I train independently between coached sessions?<span aria-hidden="true"></span></summary><p>Yes. We can plan what to practise on your own between sessions. If you prefer to train independently without regular appointments, <a href="#independent-programming">Custom Program Design</a> may suit you.</p></details>
         <details><summary>Do I need to join Awake Gym?<span aria-hidden="true"></span></summary><p>No. You don’t need to join the gym for private or semi-private sessions with me at <a class="venue-reference" href="https://www.awakepreston.com.au/" target="_blank" rel="noopener noreferrer">Awake Gym + Wellness</a> in Preston.</p></details>
-        <details><summary>What happens after I enquire?<span aria-hidden="true"></span></summary><p>Once you <a href="#contact" data-enquiry>send your enquiry</a>, I’ll get in touch to discuss your goals, preferred times and my availability. If semi-private coaching suits you, we’ll arrange your private assessment before you begin.</p></details>
+        <details><summary>What happens after I enquire?<span aria-hidden="true"></span></summary><p>Once you <a href="#contact" data-enquiry>send your enquiry</a>, I’ll get in touch to discuss your goals. For private or semi-private training, we’ll check availability and arrange your assessment. For a custom program, I’ll send you a questionnaire.</p></details>
       </div>
     </div>
   </section>

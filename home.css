@@ -188,65 +188,74 @@
 
 /* Coaching comparison */
 .home-page .coaching-band{width:100%;padding-block:var(--band-space);background:var(--surface-contrast);color:#fff;--muted:#c9ccca;--line:#ffffff30}
-.coaching-band .editorial-heading { margin-bottom: var(--heading-gap); }
-.coaching-band .editorial-heading>p{max-width:850px}
-
+.offer-heading { margin-bottom: var(--heading-gap); }
+/* Both offers share the same header, description, details and action rows. */
 .training-offers {
   display: grid;
-  grid-template-columns: 1.18fr 1fr 1fr;
-  column-gap: clamp(12px, 1.5vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2vw, 30px);
 }
 .training-offer {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
   min-width: 0;
-  padding: clamp(16px, 2vw, 30px);
+  padding: clamp(24px, 3vw, 44px);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
-  background: rgb(255 255 255 / 4%);
+  background: linear-gradient(120deg, #ffffff0d, #ffffff04), var(--ink);
 }
-.training-offer.semi-private-offer {
-  background: var(--ink);
-  border-color: var(--blue);
-  box-shadow: inset 0 3px var(--blue);
-}
-.semi-private-offer .offer-format { color: var(--blue); }
-.coaching-ratio {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1vw, 16px);
-  margin: 0 0 clamp(16px, 1.6vw, 24px);
-}
-.coaching-ratio strong { flex: none; }
-.solo-offer .coaching-ratio { container-type: inline-size; min-height: var(--type-ratio); }
-.offer-format { margin: 0; }
-.offer-format span { display: inline-block; }
-.offer-summary { color: var(--muted); margin: 6px 0 0; }
-.semi-private-offer .offer-summary { margin-bottom: 18px; }
-.training-offer > .text-link {
-  width: fit-content;
-  margin-top: auto;
-  gap: 18px;
-  color: var(--white);
-  border-color: var(--blue);
-}
-.training-offer > .text-link:hover { color: var(--blue); }
-@media (min-width: 761px) {
-  /* Align the headings and actions even when a name wraps on tablet. */
-  @supports (grid-template-rows: subgrid) {
-    .training-offer { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    .training-offer { grid-row: span 4; grid-template-rows: subgrid; }
   }
 }
-@media (min-width: 761px) and (max-width: 1140px) {
-  .training-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.offer-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue);
 }
+.offer-location .ui-icon { width: 18px; height: 18px; flex: none; }
+.offer-intro { margin: var(--subheading-gap) 0 var(--heading-gap); color: var(--muted); max-width: 60ch; }
+.offer-details {
+  border-top: 1px solid var(--line);
+  margin: 0 0 var(--heading-gap);
+  padding: var(--heading-gap) 0 0;
+  display: grid;
+  align-content: space-between;
+  gap: var(--subheading-gap);
+}
+.training-format {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.training-format h4 { margin: 0; }
+.offer-summary { margin-top: 6px; color: var(--muted); }
+.training-format .text-link { gap: 10px; }
+.training-format .text-link:hover { color: var(--blue); }
+.training-format .coaching-ratio {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 14px; background: #38b5ff14;
+}
+.training-format .coaching-ratio .ratio-map { width: 40px; margin: 0; stroke-width: 3; }
+.program-benefits { list-style: none; gap: 12px; }
+.program-benefits li { display: flex; align-items: center; gap: 14px; }
+.program-benefits :is(.ui-icon, .coaching-ratio) {
+  flex: none; display: grid; place-items: center; color: var(--blue);
+  width: 34px; height: 34px; border-radius: 10px; background: #38b5ff14;
+}
+.program-benefits .ui-icon { padding: 7px; }
+.program-benefits .coaching-ratio .ratio-map { width: 29px; margin: 0; stroke-width: 4; }
+.training-offer > .button { place-self: end start; gap: 16px; }
 @media (max-width: 760px) {
-  .training-offers { grid-template-columns: 1fr; gap: 12px; }
-  .training-offer { padding: 14px 16px; border-radius: var(--feature-photo-radius); }
-  .coaching-ratio { margin-bottom: 10px; }
-  .coaching-ratio strong { min-width: 56px; }
-  .training-offer > h3 { margin-bottom: 5px; }
-  .semi-private-offer .offer-summary { margin-bottom: 12px; }
+  .training-offers { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .training-offer { padding: clamp(18px, 5vw, 28px); }
+  .training-format { gap: 12px; }
+  .training-format .coaching-ratio { width: 38px; height: 38px; border-radius: 11px; }
+  .training-format .coaching-ratio .ratio-map { width: 34px; }
+  .training-offer > .button { gap: 12px; padding-inline: 16px; }
 }
 
 /* Dave is an open, light editorial spread, with an unframed portrait. */
