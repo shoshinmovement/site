@@ -14,7 +14,8 @@ export const server = http.createServer(async (request, response) => {
       response.end();
       return;
     }
-    const relative = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '');
+    const target = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '');
+    const relative = target === 'custom-program/index.html' && !process.argv.includes('--dist') ? 'programs.html' : target;
     if (!['index.html', '404.html', 'privacy/index.html', 'about/index.html', 'about.html', 'programs.html', 'programs/index.html', 'custom-program/index.html', 'styles.css', 'home.css', 'app.js', 'experience.js', 'robots.txt', 'sitemap.xml'].includes(relative) && !/^assets\/(?:[a-zA-Z0-9_./-]+)$/.test(relative)) throw new Error('Not found');
     if (relative.includes('..')) throw new Error('Not found');
     const file = path.join(root, relative);

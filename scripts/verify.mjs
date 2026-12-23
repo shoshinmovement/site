@@ -26,9 +26,9 @@ assert.match(program, /<meta name="robots" content="noindex">/);
 for (const source of [...pages.values(), privacy, missing, sitemap]) {
   assert.doesNotMatch(source, /(?:\/|href=")(?:custom-program|programs)[/?#"<]/i, 'Keep the questionnaire unlisted');
 }
-const legacyProgram = await readFile(path.join(root, 'custom-program/index.html'), 'utf8');
+const legacyProgram = await readFile(path.join(root, 'programs.html'), 'utf8');
 assert.match(legacyProgram, /<meta name="robots" content="noindex">/);
-assert(legacyProgram.includes('url=../programs/'));
+assert(legacyProgram.includes("location.replace('/programs/' + location.search + location.hash)"));
 const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');
 assert(robots.includes('Sitemap: https://www.shmv.com.au/sitemap.xml'));
 for (const source of [...published.values(), legacyProgram, sitemap, robots]) {
@@ -104,9 +104,8 @@ for (const [name, source] of published) {
     }
   }
 }
-for (const slug of ['about', 'programs']) {
-  const redirect = await readFile(path.join(root, slug + '.html'), 'utf8');
-  assert(redirect.includes('url=' + slug + '/'));
+for (const [redirect, target] of [[await readFile(path.join(root, 'about.html'), 'utf8'), 'about/'], [legacyProgram, '/programs/']]) {
+  assert(redirect.includes('url=' + target));
   assert(redirect.includes('location.search + location.hash'));
 }
 for (const [name, source] of pages) {
@@ -381,8 +380,12 @@ const galleryAssets = new Set(manifest.flatMap(photo => [photo.src, photo.thumbn
 assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero missing from studio galleries');
 galleryAssets.add(homeImages.hero.src);
 const profile = pages.get('about/index.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
-assert.equal((profile.match(/<img\b/g) || []).length, 2);
-assert(profile.includes('src="../assets/images/archive/grafton-st/smv-486.webp"'));
+assert.equal((profile.match(/<img\b/g) || []).length, 3);
+const bioPhotos = [...profile.matchAll(/<p><a href="([^"]+)" data-photo="([^"]+)"[^>]*>\s*<img src="\1"[^>]*>\s*<\/a>\s*([^,<]+)/g)];
+assert.deepEqual(bioPhotos.map(([, , id, intro]) => [id, intro]), [
+  ['dave-squat', 'I loved Olympic weightlifting'],
+  ['dave-handstand', 'As I explored different training disciplines']
+]);
 assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
 const portrait = profile.match(/<figure class="profile-image"><img [^>]+><\/figure>/)[0];
 for (const [variant] of portrait.matchAll(/assets\/images\/coaching\/[\w.-]+/g)) galleryAssets.add(variant);
@@ -499,7 +502,7 @@ async function boot(sizes = [], nativeDialog = true, year = new Date().getFullYe
   const experience = new Element('span');
   experience.dataset = { coachingSince: '2010' };
   document.querySelector = key => nodes[key];
-  document.querySelectorAll = selector => selector === '.studio-collection' ? collections : selector === '[data-coaching-since]' ? [experience] : [];
+  document.querySelectorAll = selector => selector === '.studio-collection, .founder-training' ? collections : selector === '[data-coaching-since]' ? [experience] : [];
   class TestDate extends Date { getFullYear() { return year; } }
   let scroll;
   const context = vm.createContext({ document, window: {
@@ -630,7 +633,7 @@ assert(venueMedia.includes('<img data-photo-slot="location"'));
 assert(!/<video\b|\.mp4\b/.test(html + about), 'The venue tour is on hold');
 const aboutVenue = venueMedia.replaceAll(/(?<=[" ])assets\//g, '../assets/');
 assert(about.includes(`<figure class="melbourne-photo">${aboutVenue}</figure>`), 'Reuse the homepage venue media in the Melbourne chapter');
-assert.equal((about.match(/data-photo="/g) || []).length, manifest.length);
+assert.equal((about.match(/data-photo="smv-/g) || []).length, manifest.length);
 assert.deepEqual(manifest.map(({ album, id, alt }) => [album, id, alt]),
   albums.flatMap(({ key, photos }) => photos.map(([id, alt]) => [key, 'smv-' + id, alt])),
   'The archive must match the selected studios, photograph order and descriptions');
@@ -671,19 +674,21 @@ for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'dave
 assert(about.indexOf('id="beginnings"') < about.indexOf('id="first-studio"'));
 assert(about.indexOf('id="first-studio"') < about.indexOf('id="grafton"'));
 assert(about.indexOf('id="grafton"') < about.indexOf('id="next-chapter"'));
-const storyOrder = ['top','dave','philosophy-title','credentials-title','history-title','grafton','next-chapter','contact'];
+const storyOrder = ['top','dave','philosophy-title','history-title','grafton','next-chapter','contact'];
 for (const [index,id] of storyOrder.entries()) {
   assert(about.includes('id="' + id + '"'));
   if (index) assert(about.indexOf('id="' + storyOrder[index-1] + '"') < about.indexOf('id="' + id + '"'));
 }
 const biography = about.match(/<div class="founder-copy">([\s\S]*?)<\/div>/)[1];
 assert(biography.includes('Growing up in Melbourne') && biography.includes('2010'), 'Show the opening story through the beginning of Dave’s coaching career');
-assert.match(about, /<details class="about-disclosure founder-story">\s*<summary>.*Read my story.*<\/summary>\s*<div class="founder-training">/);
-const credentials = about.match(/<section class="credentials"[^>]*>([\s\S]*?)<\/section>/)[1];
-assert.equal((credentials.split('<div class="continuing">')[0].match(/<dt>/g) || []).length, 4, 'Show all qualification categories before continuing education');
-assert(credentials.includes('src="../assets/images/coaching/dave-squat-500.webp"'));
-assert.doesNotMatch(credentials, /<details\b/);
-assert.match(credentials, /<div class="continuing">\s*<h3>Continuing education<\/h3>\s*<p>/);
+assert.match(about, /<details class="about-disclosure founder-story">\s*<summary>.*Read more.*<\/summary>\s*<div class="founder-training" data-title="[^"]+">/);
+const extendedBio = profile.match(/<details class="about-disclosure founder-story">([\s\S]*?)<\/details>/)[1];
+const credentials = extendedBio.match(/<dl class="credential-list"[^>]*>([\s\S]*?)<\/dl>/)[1];
+assert.equal((credentials.match(/<dt>/g) || []).length, 4);
+assert.equal((credentials.match(/<dd>/g) || []).length, 7);
+assert.match(extendedBio, /<\/dl>\s*<div class="continuing">\s*<h3>Continuing education<\/h3>\s*<p>/);
+assert.doesNotMatch(about, /class="credentials"|credentials-photo|id="credentials-title"/);
+assert.equal((about.match(/class="credential-list"/g) || []).length, 1);
 const storyHero = about.match(/<section class="about-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert(storyHero?.includes('class="archive-mosaic"') && !storyHero.includes('<a '), 'Static About mosaic');
 assert.equal((about.match(/class="studio-highlights"/g) || []).length, albums.length);

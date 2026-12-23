@@ -53,8 +53,6 @@
   --leading-compact: 1.6;
   --leading-lead: 1.55;
   --tracking-eyebrow: .08em;
-  /* Amsi Pro Narrow space above the capitals, used for photo alignment. */
-  --heading-cap-offset: calc(var(--type-h2) * .31);
   --tracking-heading: -.025em;
   --weight-body: 400;
   --weight-hero-copy: var(--weight-body);
@@ -282,7 +280,7 @@ figcaption, .type-caption{
 @media (max-width: 600px) {
   .approach-text p:not(.eyebrow) { line-height: 1.58; }
 }
-.starting-point li, .session-flow p, .coaching-availability p {
+.starting-point li, .session-flow p {
   font-size: var(--type-small); line-height: var(--leading-compact); text-wrap: pretty;
 }
 .starting-point li { font-weight: var(--weight-ui); line-height: var(--leading-ui); text-align: center; text-wrap: balance; }
@@ -330,17 +328,15 @@ figcaption, .type-caption{
 .studio-year { font-size: var(--type-small); font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1.35; }
 .chapter-copy .lead { font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.45; font-weight: 500; }
 .studio-highlight figcaption { font-size: clamp(.875rem, 2.75cqi, 1.0625rem); line-height: 1.45; }
+@media (min-width: 851px) {
+  .studio-highlight figcaption { font-size: clamp(.8125rem, 2.75cqi - .0625rem, 1rem); }
+}
 .studio-collection .collection-count { font-size: var(--type-small); line-height: var(--leading-compact); }
 .community-thanks {
   font: 500 clamp(1.125rem, 1.45vw, 1.375rem)/1.35 var(--font-body); letter-spacing: var(--tracking-heading); text-wrap: pretty;
 }
-.founder-copy p, .founder-training p, .credentials-layout figcaption { text-wrap: pretty; }
-.continuing h3 { font: inherit; letter-spacing: inherit; }
-.credential-list dt, .continuing h3 { font-weight: var(--weight-ui); }
-@media (max-width: 600px) {
-  #credentials-title { font-size: clamp(var(--type-h2), 9.8vw, 56px); }
-  #credentials-title span::first-letter { text-transform: uppercase; }
-}
+.founder-copy p, .founder-training p, .credential-list dd, .continuing p { text-wrap: pretty; }
+.credential-list dt { font-weight: var(--weight-ui); }
 .about-disclosure summary { font-weight: var(--weight-ui); line-height: var(--leading-ui); }
 @media (max-width: 850px) {
   .archive-title p:last-of-type { font-size: .9375rem; }

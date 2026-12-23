@@ -226,7 +226,7 @@
     reduced.addEventListener('change', reset);
   });
 
-  const collections = document.querySelectorAll('.studio-collection');
+  const collections = document.querySelectorAll('.studio-collection, .founder-training');
   const dialog = document.querySelector('.lightbox');
   if (!collections.length || !dialog || typeof dialog.showModal !== 'function') return;
   const largeImage = document.querySelector('#lightbox-image');
@@ -249,7 +249,7 @@
     if (!motion?.close()) dialog.close();
   }
 
-  // Build just the open studio's filmstrip. Keep one thumbnail in the tab
+  // Build just the open collection's filmstrip. Keep one thumbnail in the tab
   // order and navigate the entire set with arrow keys, Home and End.
   function thumbnail(link, index) {
     const source = link.querySelector('img');

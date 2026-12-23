@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'dist'
 ORIGIN = 'https://www.shmv.com.au/'
 PAGES = {'index.html', 'about/index.html', 'programs/index.html', 'privacy/index.html', '404.html',
-         'about.html', 'programs.html', 'custom-program/index.html'}
+         'about.html', 'programs.html'}
 RUNTIME = {'app.js', 'experience.js', 'styles.css', 'home.css'}
 TYPES = {'.css', '.js', '.svg', '.png', '.webp', '.jpg', '.otf', '.woff2'}
 NOTICES = {'assets/licenses/tabler-icons.txt', 'assets/fonts/DM-Sans-OFL.txt'}
@@ -89,18 +89,20 @@ def public_files():
 
 
 def stage(check=False):
-    files = public_files()
-    size = sum((ROOT / name).stat().st_size for name in files)
+    files = {name: name for name in public_files()}
+    # Reuse the root-relative Programs redirect for the old questionnaire URL.
+    files['custom-program/index.html'] = 'programs.html'
+    size = sum((ROOT / name).stat().st_size for name in files.values())
     if check:
         print(f'Checked {len(files)} public files ({size:,} bytes)')
         return
     if OUTPUT.exists() or OUTPUT.is_symlink():
         raise SystemExit('Move the old dist/ out of the way before staging a fresh copy.')
     OUTPUT.mkdir()
-    for name in files:
+    for name, source in files.items():
         dest = OUTPUT / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(ROOT / name, dest)
+        copyfile(ROOT / source, dest)
     print(f'Staged {len(files)} files ({size:,} bytes) in dist/')
 
 
