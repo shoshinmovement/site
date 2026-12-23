@@ -211,6 +211,8 @@
 .enquiry-review strong { color: var(--ink); }
 .enquiry-review button > span:last-child { color: var(--journey-blue); }
 .enquiry-review button:hover > span:last-child { text-decoration: underline; }
+.form-privacy { color: var(--muted); margin-top: 14px; }
+.form-privacy a { color: var(--blue-ink); white-space: nowrap; }
 .contact-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .contact-field { min-width: 0; }
 .contact-field-name, .contact-field-availability, .contact-field-message { grid-column: 1/-1; }

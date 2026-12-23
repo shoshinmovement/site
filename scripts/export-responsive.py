@@ -46,7 +46,7 @@ for colour in ('black', 'white'):
     export(source, stem, (768,), logo=True)
 
 hero = read_audit('hero-export-audit.json')
-export(ROOT / hero['source'], IMAGES / 'coaching/holly-oahs', (768, 1080, 1600),
+export(ROOT / hero['source'], IMAGES / 'coaching/holly-oahs', (768, 1600),
        expected=hero['source_sha256'])
 archive = {entry['id']: entry for entry in read_audit('studio-gallery-export.json')}
 gallery = json.loads((ROOT / 'content/gallery.json').read_text(encoding='utf-8'))
@@ -68,10 +68,6 @@ with Image.open(master) as image:
     width = image.width
 export(master, IMAGES / 'coaching/dave-squat', (width,))
 
-venue = json.loads((ROOT / 'content/home-images.json').read_text(encoding='utf-8'))['location']
-if venue.get('type') == 'video':
-    poster = ROOT / 'content/source-images/awake-preston-video-poster.jpg'
-    export(poster, IMAGES / 'location' / poster.stem, (1280,))
 (ROOT / '.local/responsive-image-export.json').write_text(
     json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'Exported {len(records)} responsive WebP sizes. All sources unchanged.')

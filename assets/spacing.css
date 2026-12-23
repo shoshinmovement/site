@@ -68,7 +68,7 @@
 
 p + p { margin-top: var(--paragraph-gap); }
 :is(.approach-opening, .venue-copy) > h2, #about-title { margin-bottom: var(--heading-gap); }
-.coaching-band .editorial-heading > p, .coach-experience + p { margin-top: var(--heading-gap); }
+.coach-experience + p { margin-top: var(--heading-gap); }
 :is(.connected-copy, .founder-training, .starting-point, .onboarding-copy) h3 { margin-bottom: var(--subheading-gap); }
 .session-flow h4, .coaching-steps h4 { margin: 0; }
 .session-flow h4, .training-offer h3 { margin-bottom: var(--card-heading-gap); }

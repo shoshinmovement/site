@@ -7,18 +7,34 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const pages = new Map(await Promise.all(['index.html', 'about.html'].map(async name => [name, await readFile(path.join(root, name), 'utf8')])));
+const pages = new Map(await Promise.all(['index.html', 'about/index.html'].map(async name => [name, await readFile(path.join(root, name), 'utf8')])));
 const html = pages.get('index.html');
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 const program = await readFile(path.join(root, 'programs/index.html'), 'utf8');
+const privacy = await readFile(path.join(root, 'privacy/index.html'), 'utf8');
+const missing = await readFile(path.join(root, '404.html'), 'utf8');
+const published = new Map([...pages, ['programs/index.html', program], ['privacy/index.html', privacy], ['404.html', missing]]);
+assert.match(missing, /<meta name="robots" content="noindex">/);
+assert.match(missing, /href="\/">Back to home/);
+const listedURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.deepEqual(listedURLs.sort(), ['https://www.shmv.com.au/', 'https://www.shmv.com.au/about/', 'https://www.shmv.com.au/privacy/'],
+  'List only the www canonical URLs of the public pages in the sitemap');
+assert.match(privacy, /id="privacy-form"/);
+assert(privacy.includes('name="topic" value="Privacy request"'));
+assert.doesNotMatch(privacy, /name="(?:phone|interests|format)"|buy\.stripe\.com/);
 assert.match(program, /<meta name="robots" content="noindex">/);
-for (const source of [...pages.values(), sitemap]) {
+for (const source of [...pages.values(), privacy, missing, sitemap]) {
   assert.doesNotMatch(source, /(?:\/|href=")(?:custom-program|programs)[/?#"<]/i, 'Keep the questionnaire unlisted');
 }
 const legacyProgram = await readFile(path.join(root, 'custom-program/index.html'), 'utf8');
 assert.match(legacyProgram, /<meta name="robots" content="noindex">/);
 assert(legacyProgram.includes('url=../programs/'));
-const programURL = 'https://shmv.com.au/programs/';
+const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');
+assert(robots.includes('Sitemap: https://www.shmv.com.au/sitemap.xml'));
+for (const source of [...published.values(), legacyProgram, sitemap, robots]) {
+  assert.doesNotMatch(source, /https?:\/\/shmv\.com\.au\b/i, 'Use the www hostname for site URLs');
+}
+const programURL = 'https://www.shmv.com.au/programs/';
 assert(program.includes('rel="canonical" href="' + programURL + '"'));
 assert(program.includes('property="og:url" content="' + programURL + '"'));
 assert(program.includes('name="source" value="' + programURL + '"'));
@@ -36,12 +52,12 @@ const checkout = program.match(/<div class="program-checkout" hidden>([\s\S]*?)<
 assert.match(checkout, /\$179 AUD once/);
 assert(checkout?.includes('href="https://buy.stripe.com/8x2cN52MD2tT1XH2dg6J201"'), 'Offer Stripe after the enquiry');
 assert.equal((program.match(/buy\.stripe\.com/g) || []).length, 1);
-const stylesheets = await Promise.all(['styles.css', 'assets/spacing.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
+const stylesheets = await Promise.all(['styles.css', 'assets/spacing.css', 'home.css', 'assets/motion.css', 'assets/approach.css', 'assets/chapters.css', 'assets/archive-viewer.css', 'assets/reviews.css', 'assets/signature.css', 'assets/enquiry.css', 'assets/typography.css', 'assets/site-info.css'].map(async name => ({ name, source: await readFile(path.join(root, name), 'utf8') })));
 const css = stylesheets.map(sheet => sheet.source).join('\n');
 const script = await readFile(path.join(root, 'app.js'), 'utf8');
 const manifest = JSON.parse(await readFile(path.join(root, 'content/gallery.json'), 'utf8'));
 new vm.Script(script);
-for (const asset of ['signature', 'satin-surface', 'wall-light', 'contact-light', 'chapters', 'reviews', 'approach', 'photo-transition', 'panel-transition']) {
+for (const asset of ['form-submit', 'signature', 'satin-surface', 'wall-light', 'contact-light', 'chapters', 'reviews', 'approach', 'photo-transition', 'panel-transition']) {
   const file = 'assets/' + asset + '.js';
   new vm.Script(await readFile(path.join(root, file), 'utf8'), {filename: file});
 }
@@ -52,49 +68,74 @@ for (const card of trainingCards) {
   assert.doesNotMatch(card, /<(?:a|button)\b|aria-haspopup|tabindex|onclick/, 'Training cards are informational');
 }
 assert(html.includes('href="assets/reviews.css"'));
-assert(pages.get('about.html').includes('src="assets/chapters.js"'));
+assert(pages.get('about/index.html').includes('src="../assets/chapters.js"'));
 const pageIDs = new Map([...pages].map(([name, source]) => [name, [...source.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])]));
+// Resolve page links and responsive images from each published directory.
+for (const [name, source] of published) {
+  const isMissing = name === '404.html';
+  const base = new URL(isMissing ? 'missing/nested/link' : name.replace(/index\.html$/, ''), 'https://www.shmv.com.au/');
+  if (!isMissing) {
+    assert(source.includes('rel="canonical" href="' + base.href + '"'));
+    assert(source.includes('property="og:url" content="' + base.href + '"'));
+    if (name !== 'programs/index.html') assert(sitemap.includes('<loc>' + base.href + '</loc>'));
+  }
+  assert.match(source, /<footer\b[\s\S]*?href="\/privacy\/">Privacy policy<\/a>/);
+  assert.equal((source.match(/<h1\b/g) || []).length, 1);
+  if (name === 'privacy/index.html' || name === 'programs/index.html') assert(source.includes('assets/form-submit.js'));
+  const targets = [...source.matchAll(/(?:href|src|data-medium)="([^"]+)"/g)].map(match => match[1]);
+  for (const [, srcset] of source.matchAll(/\bsrcset="([^"]+)"/g)) {
+    targets.push(...srcset.split(',').map(item => item.trim().split(/\s+/)[0]));
+  }
+  for (const target of targets) {
+    const url = new URL(target, base);
+    if (url.origin !== base.origin) continue;
+    assert(!url.pathname.endsWith('.html'), name + ': use a clean URL for ' + target);
+    const destination = isMissing && target.startsWith('#') ? name :
+      url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
+    await access(path.join(root, destination));
+    if (!url.hash) continue;
+    const fragment = url.hash.slice(1);
+    if (destination.endsWith('.svg')) {
+      const sprite = await readFile(path.join(root, destination), 'utf8');
+      assert(sprite.includes('id="' + fragment + '"'), name + ': missing SVG symbol ' + target);
+    } else {
+      const page = published.get(destination);
+      assert(page?.includes('id="' + fragment + '"'), name + ': missing destination ' + target);
+    }
+  }
+}
+for (const slug of ['about', 'programs']) {
+  const redirect = await readFile(path.join(root, slug + '.html'), 'utf8');
+  assert(redirect.includes('url=' + slug + '/'));
+  assert(redirect.includes('location.search + location.hash'));
+}
 for (const [name, source] of pages) {
+  const prefix = name === 'index.html' ? '' : '../';
   const ids = pageIDs.get(name);
-  assert(source.includes('src="assets/signature.js"') && source.includes('href="assets/signature.css"'));
-  assert(source.includes('href="assets/motion.css"'), name + ': shared motion system');
+  assert(source.includes('src="' + prefix + 'assets/signature.js"') && source.includes('href="' + prefix + 'assets/signature.css"'));
+  assert(source.includes('href="' + prefix + 'assets/motion.css"'), name + ': shared motion system');
   const header = source.split('</header>')[0];
-  const prefix = name === 'index.html' ? '' : 'index.html';
   const nav = header.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
   assert.equal((header.match(/<nav\b/g) || []).length, 1, name + ': single navigation in header');
-  const menuLinks = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*><svg [^>]*aria-hidden="true"[^>]*><use href="assets\/icons\.svg#([^"]+)"><\/use><\/svg>([^<]+)<\/a>/g)];
+  const menuLinks = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*><svg [^>]*aria-hidden="true"[^>]*><use href="(?:\.\.\/)?assets\/icons\.svg#([^"]+)"><\/use><\/svg>([^<]+)<\/a>/g)];
   assert.deepEqual(menuLinks.map(link => link.slice(1)), [
     [prefix + '#disciplines', 'training-styles', 'The Training'],
     [prefix + '#training', 'coaching-options', 'How It Works'],
     [prefix + '#coach', 'person-one', 'Meet Dave'],
     [prefix + '#testimonials', 'client-reviews', 'Reviews'],
     [prefix + '#location', 'pin', 'Location'],
-    ['about.html', 'open-book', 'About']
+    [prefix + 'about/', 'open-book', 'About']
   ], name + ': section links and navigation icons');
   assert(header.includes('<div class="header-actions">' + menuLinks.at(-1)[0]),
     name + ': About uses the same open-book icon in the header and phone menu');
   assert.equal((header.match(/\bdata-enquiry\b/g) || []).length, 1, name + ': one shared header enquiry');
   for (const helper of ['panel-transition', 'photo-transition']) {
-    const src = 'src="assets/' + helper + '.js" defer';
-    assert(header.includes(src) && header.indexOf(src) < header.indexOf('src="app.js"'), name + ': ' + helper + ' loads before the viewers');
+    const src = 'src="' + prefix + 'assets/' + helper + '.js" defer';
+    assert(header.includes(src) && header.indexOf(src) < header.indexOf('src="' + prefix + 'app.js"'), name + ': ' + helper + ' loads before the viewers');
   }
   assert.equal(ids.length, new Set(ids).size, name + ': duplicate IDs');
   assert.equal((source.match(/<h1\b/g) || []).length, 1, name + ': exactly one h1');
   assert.match(source, /lang="en-AU"/);
-  for (const match of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    const target = match[1];
-    if (/^[a-z]+:/i.test(target)) continue;
-    const [file, fragment] = target.split('#');
-    const destination = file || name;
-    if (file) await access(path.join(root, file));
-    if (fragment && destination.endsWith('.svg')) {
-      const sprite = await readFile(path.join(root, destination), 'utf8');
-      assert(sprite.includes('id="' + fragment + '"'), name + ': missing SVG symbol ' + target);
-    } else if (fragment) assert(pageIDs.get(destination)?.includes(fragment), name + ': missing destination ' + target);
-  }
-  for (const match of source.matchAll(/\bsrcset="([^"]+)"/g)) {
-    for (const candidate of match[1].split(',')) await access(path.join(root, candidate.trim().split(/\s+/)[0]));
-  }
   for (const match of source.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) {
     for (const id of match[1].split(' ')) assert(ids.includes(id), name + ': missing ARIA target ' + id);
   }
@@ -105,7 +146,7 @@ for (const [name, source] of pages) {
       assert.match(match[0], /\bheight="\d+"/);
     }
   }
-  const socialImage = source.match(/property="og:image" content="https:\/\/shmv\.com\.au\/([^"]+)"/)?.[1];
+  const socialImage = source.match(/property="og:image" content="https:\/\/www\.shmv\.com\.au\/([^"]+)"/)?.[1];
   assert(socialImage && source.includes('property="og:image:alt"'));
   await access(path.join(root, socialImage));
   const canonical = source.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -169,15 +210,16 @@ for (const sheet of stylesheets) {
   }
 }
 for (const [name, source] of pages) {
+  const prefix = name === 'index.html' ? '' : '../';
   for (const file of ['spacing', 'typography']) {
-    assert.equal(source.split('href="assets/' + file + '.css"').length, 2, name + ': load the shared ' + file + ' stylesheet once');
+    assert.equal(source.split('href="' + prefix + 'assets/' + file + '.css"').length, 2, name + ': load the shared ' + file + ' stylesheet once');
   }
 }
 assert.match(css, /prefers-reduced-motion/);
 assert(!/Lora|Georgia|serif|italic|cursive/i.test(css.replaceAll('sans-serif', 'sans').replaceAll('Sans-serif', 'sans')), 'Sans-serif styling only');
 assert(!html.includes('id="history"') && !html.includes('id="gallery"'), 'Full story and archive belong on About');
-assert(pages.get('about.html').includes('id="gallery"'));
-assert(!pages.get('about.html').includes('about-section-nav'));
+assert(pages.get('about/index.html').includes('id="gallery"'));
+assert(!pages.get('about/index.html').includes('about-section-nav'));
 for (const phrase of ['Strength &amp; Fitness', 'Gymnastics &amp; Calisthenics', 'Handbalancing', 'Mobility &amp; Flexibility', 'Movement &amp; Coordination', 'Joint Strength &amp; Prehab']) assert(html.includes(phrase), 'Missing training area: ' + phrase);
 assert.match(html, /twelve years/i);
 assert.match(html, /"foundingDate":\s*"2014"/);
@@ -266,7 +308,7 @@ for (const lane of lanes) {
 const frames = [...approach.matchAll(/class="approach-frame" href="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(frames).size, approachPhotos.length);
 assert(approach.includes('id="story"') && !html.includes('class="section origin-feature'), 'Old story links reach the combined introduction');
-assert(approach.includes('href="about.html">Discover the Shoshin story'));
+assert(approach.includes('href="about/">Discover the Shoshin story'));
 assert(approach.includes('former Cairns studios') && approach.includes('Preston, Melbourne'));
 assert(frames[0].endsWith('/smv-092.webp') && frames.includes('assets/images/archive/grafton-st/smv-158.webp'), 'Holly opens the introduction and the juggling photograph is included');
 assert(frames.every(src => manifest.some(photo => photo.src === src)));
@@ -338,9 +380,9 @@ for (const [slot, image] of Object.entries(homeImages)) {
 const galleryAssets = new Set(manifest.flatMap(photo => [photo.src, photo.thumbnail]));
 assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero missing from studio galleries');
 galleryAssets.add(homeImages.hero.src);
-const profile = pages.get('about.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
+const profile = pages.get('about/index.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.equal((profile.match(/<img\b/g) || []).length, 2);
-assert(profile.includes('src="assets/images/archive/grafton-st/smv-486.webp"'));
+assert(profile.includes('src="../assets/images/archive/grafton-st/smv-486.webp"'));
 assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
 const portrait = profile.match(/<figure class="profile-image"><img [^>]+><\/figure>/)[0];
 for (const [variant] of portrait.matchAll(/assets\/images\/coaching\/[\w.-]+/g)) galleryAssets.add(variant);
@@ -367,7 +409,7 @@ for (const area of JSON.parse(await readFile(path.join(root, 'content/training.j
   assert(html.includes('id="style-' + area.id + '"'), 'Each informational training card has a labelled heading');
 }
 assert(!html.includes('data-goal=') && !html.includes('Choose this style') && !html.includes('training-style-label'), 'Training styles are informational');
-for (const phrase of ['Certificate III &amp; IV in Fitness', 'ASCA', 'AWF', 'Powerlifting Australia', 'Functional Movement Screen']) assert(pages.get('about.html').includes(phrase));
+for (const phrase of ['Certificate III &amp; IV in Fitness', 'ASCA', 'AWF', 'Powerlifting Australia', 'Functional Movement Screen']) assert(pages.get('about/index.html').includes(phrase));
 assert(Array.isArray(manifest));
 for (const photo of manifest) {
   assert(typeof photo.id === 'string' && photo.id.trim() && typeof photo.alt === 'string' && photo.alt.trim(), 'Photo IDs and alt text must be nonempty strings');
@@ -446,7 +488,7 @@ async function boot(sizes = [], nativeDialog = true, year = new Date().getFullYe
       return figure;
     });
     collection.selectors = { '.collection-more': more, '.collection-count': status };
-    collection.querySelectorAll = selector => selector === '.studio-gallery a' ? figures.map(figure => figure.querySelector('a')) : [];
+    collection.querySelectorAll = selector => selector === 'a[data-photo]' ? figures.map(figure => figure.querySelector('a')) : [];
     collection.figures = figures;
     return collection;
   });
@@ -503,7 +545,7 @@ for (const collection of [first, second, third]) {
   assert.equal(collection.querySelector('.collection-count').textContent, `${collection.figures.length} photos`);
   assert.equal(collection.querySelector('.collection-more').getAttribute('aria-label'),
     `View full gallery, ${collection.figures.length} photos from ${collection.dataset.title}`);
-  for (const tile of collection.querySelectorAll('.studio-gallery a')) {
+  for (const tile of collection.querySelectorAll('a[data-photo]')) {
     assert.equal(tile.getAttribute('aria-haspopup'), 'dialog');
   }
 }
@@ -574,20 +616,20 @@ assert.equal(nodes['#lightbox-count'].textContent, `1 of ${grafton}`);
 nodes['.lightbox'].close();
 assert(thirdOpener.focused);
 const fallback = await boot([fusion], false);
-for (const link of fallback.collections[0].querySelectorAll('.studio-gallery a')) {
+for (const link of fallback.collections[0].querySelectorAll('a[data-photo]')) {
   assert(!link.getAttribute('aria-haspopup'));
   link.fire('click', { preventDefault: () => assert.fail('No dialog support must leave native links available') });
 }
 assert(fallback.collections[0].querySelector('.collection-more').hidden);
 
 // The readable, linked archive must exist before JavaScript runs.
-const about = pages.get('about.html');
-const venueMedia = html.match(/<figure>(<div class="venue-video-frame">[\s\S]*?)<\/figure>/)?.[1];
-const usesTour = homeImages.location.type === 'video';
+const about = pages.get('about/index.html');
+const venueMedia = html.match(/<figure>(<div class="venue-photo-frame">[\s\S]*?)<\/figure>/)?.[1];
 assert(venueMedia?.includes('venue-logo-link') && venueMedia.includes('src="' + homeImages.location.src + '"'));
-assert(venueMedia.includes(usesTour ? '<video data-photo-slot="location"' : '<img data-photo-slot="location"'));
-if (!usesTour) assert(!/<video\b|\.mp4\b/.test(html + about), 'The venue tour is on hold');
-assert(about.includes(`<figure class="melbourne-photo">${venueMedia}</figure>`), 'Reuse the homepage venue media in the Melbourne chapter');
+assert(venueMedia.includes('<img data-photo-slot="location"'));
+assert(!/<video\b|\.mp4\b/.test(html + about), 'The venue tour is on hold');
+const aboutVenue = venueMedia.replaceAll(/(?<=[" ])assets\//g, '../assets/');
+assert(about.includes(`<figure class="melbourne-photo">${aboutVenue}</figure>`), 'Reuse the homepage venue media in the Melbourne chapter');
 assert.equal((about.match(/data-photo="/g) || []).length, manifest.length);
 assert.deepEqual(manifest.map(({ album, id, alt }) => [album, id, alt]),
   albums.flatMap(({ key, photos }) => photos.map(([id, alt]) => [key, 'smv-' + id, alt])),
@@ -599,19 +641,33 @@ for (const [, album, collection] of galleries) {
   assert(collection.includes(`<span class="collection-count">${photos.length} photos</span>`), 'Incorrect photo count for ' + album);
   const grid = collection.match(/<div class="studio-gallery">([\s\S]*?)<\/div>/)?.[1];
   assert(grid, 'Missing photo grid for ' + album);
-  const tiles = [...grid.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)];
+  const { highlights } = albums.find(item => item.key === album);
+  const leads = [...collection.matchAll(/<figure class="studio-highlight">([\s\S]*?)<\/figure>/g)];
+  assert.equal(leads.length, highlights.length, 'Member achievements for ' + album);
+  const featured = highlights.flatMap(highlight => highlight.ids);
+  assert.equal(new Set(featured).size, featured.length);
+  assert.deepEqual(photos.slice(0, featured.length).map(p => p.id), featured.map(id => 'smv-' + id));
+  highlights.forEach(({ ids, name, achievement }, index) => {
+    const lead = leads[index][1];
+    assert.deepEqual([...lead.matchAll(/data-photo="smv-(\d+)"/g)].map(m => m[1]), ids);
+    assert(lead.includes('<figcaption><strong>' + escape(name) + '</strong> ' + escape(achievement) + '</figcaption>'));
+  });
+  const tiles = [...collection.matchAll(/(<a [^>]*data-photo="[^"]+"[^>]*>[\s\S]*?<\/a>)/g)];
+  assert.equal((grid.match(/<figure>/g) || []).length, photos.length - featured.length);
   assert.equal(tiles.length, photos.length, 'Every photograph gets one tile in ' + album);
   photos.forEach((photo, index) => {
     const tile = tiles[index][1];
+    const folder = album === 'fusion' ? album : album + '-st';
+    assert.equal(photo.src, 'assets/images/archive/' + folder + '/' + photo.id + '.webp');
     assert(tile.includes('data-full-width="' + photo.width + '"'));
     const medium = tile.match(/data-medium="([^"]+)"/)?.[1];
-    assert.equal(medium, photo.width > 1280 ? photo.src.replace(/\.webp$/, '-1080.webp') : undefined);
-    assert(tile.includes(`href="${photo.src}" data-photo="${photo.id}"`));
-    assert(tile.includes(`src="${photo.thumbnail}"`));
+    assert.equal(medium, photo.width > 1280 ? '../' + photo.src.replace(/\.webp$/, '-1080.webp') : undefined);
+    assert(tile.includes(`href="../${photo.src}" data-photo="${photo.id}"`));
+    assert(tile.includes(`src="../${photo.thumbnail}"`));
     assert(tile.includes(`alt="${escape(photo.alt)}"`), 'Incorrect alt text for ' + photo.id);
   });
 }
-for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'dave']) assert(pageIDs.get('about.html').includes(id));
+for (const id of ['beginnings', 'first-studio', 'grafton', 'next-chapter', 'dave']) assert(pageIDs.get('about/index.html').includes(id));
 assert(about.indexOf('id="beginnings"') < about.indexOf('id="first-studio"'));
 assert(about.indexOf('id="first-studio"') < about.indexOf('id="grafton"'));
 assert(about.indexOf('id="grafton"') < about.indexOf('id="next-chapter"'));
@@ -625,12 +681,12 @@ assert(biography.includes('Growing up in Melbourne') && biography.includes('2010
 assert.match(about, /<details class="about-disclosure founder-story">\s*<summary>.*Read my story.*<\/summary>\s*<div class="founder-training">/);
 const credentials = about.match(/<section class="credentials"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.equal((credentials.split('<div class="continuing">')[0].match(/<dt>/g) || []).length, 4, 'Show all qualification categories before continuing education');
-assert(credentials.includes('src="assets/images/coaching/dave-squat-500.webp"'));
+assert(credentials.includes('src="../assets/images/coaching/dave-squat-500.webp"'));
 assert.doesNotMatch(credentials, /<details\b/);
 assert.match(credentials, /<div class="continuing">\s*<h3>Continuing education<\/h3>\s*<p>/);
 const storyHero = about.match(/<section class="about-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert(storyHero?.includes('class="archive-mosaic"') && !storyHero.includes('<a '), 'Static About mosaic');
-assert(!about.includes('class="chapter-feature"'));
+assert.equal((about.match(/class="studio-highlights"/g) || []).length, albums.length);
 assert.equal((about.match(/class="studio-timeline"/g) || []).length, 1);
 const journey = about.match(/<nav class="studio-timeline"[^>]*>([\s\S]+?)<\/nav>/)[1];
 const chapters = [...about.matchAll(/<article class="studio-chapter" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
@@ -640,8 +696,8 @@ assert.deepEqual([...journey.matchAll(/class="studio-year">([^<]+)</g)].map(m =>
   ['2014–2017', '2018–2019', '2019–2026', '2027 onwards']);
 assert(chapters.slice(0,3).every(c => c[2].includes('class="studio-gallery"')));
 assert.match(chapters[3][2], /independent private and semi-private coaching[\s\S]*?one-on-one coaching, training alongside another person or following a program independently[\s\S]*?individual assessment for coached sessions/);
-assert.match(chapters[3][2], /<a [^>]*href="index\.html#contact"[^>]*data-enquiry[^>]*>Enquire now/);
-assert(chapters[3][2].includes(venueMedia) && !chapters[3][2].includes('studio-gallery'));
+assert.match(chapters[3][2], /<a [^>]*href="\.\.\/#contact"[^>]*data-enquiry[^>]*>Enquire now/);
+assert(chapters[3][2].includes(aboutVenue) && !chapters[3][2].includes('studio-gallery'));
 const graftonCopy = chapters[2][2].match(/<div class="chapter-copy">([\s\S]*?)<\/div>/)[1];
 assert(graftonCopy.includes('In 2019, we moved'));
 assert(graftonCopy.includes('The heart of Shoshin') && graftonCopy.includes('14 February 2026'));
@@ -653,11 +709,12 @@ assert(about.indexOf('class="chapter-controls"') > about.indexOf(chapters[3][0])
 assert.match(chapterControls, /data-previous>[\s\S]*Previous chapter[\s\S]*data-next>\s*Next chapter/);
 assert.equal((about.match(/data-photo-slot="location"/g) || []).length, 1);
 assert(!about.includes('class="studio-frames"'));
-assert(about.includes('class="contact-signal"') && about.includes('src="assets/contact-light.js"'));
+assert(about.includes('class="contact-signal"') && about.includes('src="../assets/contact-light.js"'));
 
 new vm.Script(await readFile(path.join(root, 'experience.js'), 'utf8'));
 for (const [name, source] of pages) {
-  assert(source.includes('src="experience.js"') && source.includes('id="enquiry-form"') && source.includes('id="enquiry-title"'), name + ': missing enquiry dialog');
+  const prefix = name === 'index.html' ? '' : '../';
+  assert(source.includes('src="' + prefix + 'experience.js"') && source.includes('id="enquiry-form"') && source.includes('id="enquiry-title"'), name + ': missing enquiry dialog');
   const closing = source.match(/<section[^>]*id="contact"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert(closing?.includes('data-enquiry'), name + ': closing action must open the enquiry form');
 }
@@ -668,7 +725,9 @@ assert(html.includes('name="botcheck"') && html.includes('name="access_key"'));
 const contactConfig = JSON.parse(await readFile(path.join(root, 'content/contact.json'), 'utf8'));
 assert(contactConfig.accessKey.trim() && contactConfig.programAccessKey.trim(), 'Both Web3Forms keys are required');
 assert.notEqual(contactConfig.programAccessKey, contactConfig.accessKey, 'Keep program questionnaires separate from general enquiries');
-for (const [name, source] of [...pages, ['programs/index.html', program]]) {
+assert(privacy.includes('name="subject" value="' + contactConfig.subject + '"'));
+for (const [name, source] of [...pages, ['programs/index.html', program], ['privacy/index.html', privacy]]) {
+  if (name !== 'privacy/index.html') assert.match(source, /<form\b[\s\S]*?href="\/privacy\/" target="_blank" rel="noopener"/);
   const key = name === 'programs/index.html' ? contactConfig.programAccessKey : contactConfig.accessKey;
   const keys = [...source.matchAll(/name="access_key" value="([^"]*)"/g)].map(match => match[1]);
   assert.deepEqual(keys, [key], name + ': unexpected Web3Forms routing');
@@ -677,5 +736,5 @@ const interests = JSON.parse(await readFile(path.join(root, 'content/training.js
   .filter(item => !(contactConfig.excludedInterestIds || []).includes(item.id));
 assert.equal((html.match(/data-interest-id="/g) || []).length, interests.length);
 for (const interest of interests) assert(html.includes('data-interest-id="' + interest.id + '"'));
-console.log(`PASS: both pages, links, assets, ARIA, metadata, shared spacing and typography, timeline order, ${manifest.length} static gallery links and credentials.`);
+console.log(`PASS: public pages, privacy, 404, questionnaire, links, assets, ARIA, metadata, shared spacing and typography, timeline order, ${manifest.length} static gallery links and credentials.`);
 console.log('PASS: mobile menu, grid and gallery entry, filmstrip, keyboard, swipe, drag, studio boundaries, focus return and native-link fallback.');

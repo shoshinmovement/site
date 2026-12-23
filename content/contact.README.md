@@ -2,7 +2,7 @@
 
 Author the dialog in enquiry-dialog.html and public delivery settings in
 contact.json, then run scripts/build-contact.py. The builder uses `accessKey` for
-the shared dialog in index.html and about.html, including Training Programs
+the shared dialog in index.html and about/index.html, including Training Programs
 enquiries. Only the questionnaire in programs/index.html uses `programAccessKey`.
 Both keys are public submission identifiers. The site does not display recipient addresses.
 

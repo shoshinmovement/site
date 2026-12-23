@@ -150,6 +150,52 @@
 .chapter-copy .lead { color: var(--ink); }
 .chapter-copy .lead + p { margin-top: var(--subheading-gap); }
 .studio-collection { min-width: 0; container-type: inline-size; }
+.studio-highlights {
+  display: grid; gap: clamp(10px, 2cqi, 14px);
+  margin-bottom: clamp(14px, 3cqi, 20px);
+}
+.studio-highlight {
+  display: grid; grid-template-columns: 46% minmax(0, 1fr); align-items: center;
+  background: #ffffff08;
+  border-radius: 12px;
+}
+.studio-highlight a {
+  display: block; position: relative; overflow: clip; cursor: zoom-in;
+  width: 100%; aspect-ratio: 3 / 2; border-radius: 12px;
+}
+.studio-highlight figcaption {
+  padding: 10px clamp(12px, 3.4cqi, 22px); color: var(--ink);
+}
+.studio-highlight strong { color: var(--blue-ink); }
+.studio-highlight a::after {
+  content: ""; position: absolute; top: 6px; right: 6px;
+  width: clamp(18px, 4cqi, 24px); aspect-ratio: 1; border-radius: 50%;
+  background: rgb(255 255 255 / .84) url('expand.svg') center / 65% no-repeat;
+}
+/* Paired spotlights share one row when there is room for both captions. */
+@container (min-width: 460px) {
+  .studio-highlights:has(figure + figure) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-highlights:has(figure + figure) .studio-highlight {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr;
+  }
+  .studio-highlights:has(figure + figure) figcaption { padding: 12px 16px; }
+}
+/* Give Holly’s two photos the same height and preserve both handstands. */
+.studio-highlight:has(a + a) {
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.443fr) minmax(0, 1.65fr);
+  column-gap: 4px;
+}
+.studio-highlight a:has(+ a) { aspect-ratio: 3 / 4; border-radius: 12px 3px 3px 12px; }
+.studio-highlight a:has(+ a)::after { right: auto; left: 6px; }
+.studio-highlight a + a { aspect-ratio: 1920 / 1331; border-radius: 3px 12px 12px 3px; }
+.studio-highlight:has(a + a) img { object-fit: contain; }
+@container (max-width: 390px) {
+  .studio-highlight:has(a + a) {
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.443fr);
+    padding: 12px 9% 0;
+  }
+  .studio-highlight:has(a + a) figcaption { grid-column: 1 / -1; padding-inline: 0; }
+}
 .studio-gallery {
   display: grid; grid-template-columns: repeat(5, minmax(0,1fr));
   gap: clamp(6px, 1.6cqi, 12px);
@@ -426,7 +472,7 @@
   }
 }
 @media (hover:hover) {
-  .studio-collection a:is(:hover,:focus-visible) img { transform: scale(1.035); }
+  .studio-gallery a:is(:hover,:focus-visible) img { transform: scale(1.035); }
 }
 @keyframes archive-line {
   from { opacity: 0; clip-path: inset(65% 0 0 0); translate: 0 .18em; }

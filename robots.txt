@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shmv.com.au/sitemap.xml
+Sitemap: https://www.shmv.com.au/sitemap.xml

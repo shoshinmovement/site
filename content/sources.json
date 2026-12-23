@@ -8,9 +8,9 @@
       "status": "Owner confirmed usage rights."
     },
     {
-      "file": "images/coaching/dave-squat.jpg",
+      "file": "images/coaching/dave-squat-500.webp",
       "source": "https://images.squarespace-cdn.com/content/v1/61da6b85d1c0c53ea8733539/42f9481e-1213-4ad7-9116-e89abe91f414/dave_squat.jpg",
-      "description": "Dave’s double-bodyweight back squat on the original Shoshin Movement About Dave page. Used at its original 500 by 363 pixels without recompression."
+      "description": "Dave’s double-bodyweight back squat on the original Shoshin Movement About Dave page. Exported as a 500 × 363 WebP from the approved master."
     },
     {
       "file": "favicon.png",
@@ -20,7 +20,7 @@
     {
       "file": "images/location/awake-logo-transparent.svg",
       "source": "https://images.squarespace-cdn.com/content/v1/6207251fbe661101f5e27eae/29c4381f-ada6-4f74-bd76-0cf3a4c51cb3/AWAKE-06.png",
-      "description": "Original Awake brand artwork embedded unchanged in an SVG. A declarative alpha filter removes the black background at render time. No lettering was redrawn. Displayed over the venue photo with a compact top-right overlay on touch screens."
+      "description": "Original Awake brand artwork embedded unchanged in an SVG. A declarative alpha filter removes the black background at render time. No lettering was redrawn. Centred over the venue photo."
     }
   ],
   "fonts": [

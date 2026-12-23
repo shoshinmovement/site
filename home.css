@@ -4,7 +4,7 @@
   .home-page .site-footer { padding-top: 34px; }
 }
 .editorial-heading { margin-bottom: var(--subheading-gap); }
-.editorial-heading > p, .training-menu-intro { color: var(--muted); }
+.training-menu-intro { color: var(--muted); }
 @media (max-width: 850px) {
   .disciplines-section .editorial-heading { display: flex; }
 }
@@ -308,7 +308,7 @@
 .training-location { display: grid; align-items: center; }
 .training-location img { width: 100%; height: auto; border-radius: 14px; }
 .training-location > .venue-copy { grid-area: copy; }
-.training-location > figure { grid-area: video; }
+.training-location > figure { grid-area: photo; }
 .training-location p:not(.eyebrow) { color: var(--muted); }
 .training-location address { margin-top: var(--paragraph-gap); border-left: 2px solid var(--blue); padding-left: 12px; }
 .venue-actions { grid-area: actions; align-self: start; display: flex; align-items: center; flex-wrap: wrap; }
@@ -377,7 +377,7 @@
     margin-inline: auto;
     padding: 0;
     border: 0;
-    grid-template-areas: "video copy" "video actions";
+    grid-template-areas: "photo copy" "photo actions";
     grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
     row-gap: 20px;
     column-gap: var(--venue-gap);
@@ -391,7 +391,6 @@
     padding: 0 var(--spread-pad) var(--spread-pad) 0;
     gap: 10px clamp(18px, 2vw, 32px);
   }
-  .venue-band h2 .venue-reference { display: inline-block; text-decoration: none; }
   .venue-band .venue-reference, .venue-band .text-link { color: var(--ink); }
   .venue-band :is(.venue-reference,.text-link):is(:hover,:focus-visible) { color: var(--blue-ink); }
   .venue-band .text-link { gap: clamp(12px, 1.5vw, 22px); }
@@ -401,7 +400,7 @@
     align-self: stretch;
     border-radius: var(--spread-radius) 0 0 var(--spread-radius);
   }
-  .venue-band .venue-video-frame { display: grid; align-items: center; }
+  .venue-band .venue-photo-frame { display: grid; align-items: center; }
   /* Inset the venue photo when the location details are taller. */
   @media (min-width: 851px) and (max-width: 1240px) {
     .home-page .training-location.venue-band {
@@ -419,7 +418,7 @@
   @media (max-width: 850px) {
     .home-page .training-location.venue-band {
       grid-template-columns: 1fr;
-      grid-template-areas: "copy" "video" "actions";
+      grid-template-areas: "copy" "photo" "actions";
       row-gap: 22px;
     }
     .home-page .venue-band > figure { border-radius: 0; }
@@ -441,7 +440,7 @@
 }
 @media print {
   .home-page .training-location.venue-band {
-    grid-template-areas: "video copy" "video actions";
+    grid-template-areas: "photo copy" "photo actions";
     padding-inline: 0;
   }
 }

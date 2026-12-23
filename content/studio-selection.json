@@ -1,10 +1,33 @@
 {
-  "features": {},
   "albums": [
     {
       "key": "fusion",
       "title": "Fusion Fight & Fitness",
+      "highlights": [
+        {
+          "ids": [
+            "259"
+          ],
+          "name": "Jarrod",
+          "achievement": "winning a powerlifting competition with a triple-bodyweight deadlift."
+        },
+        {
+          "ids": [
+            "372"
+          ],
+          "name": "Patrick",
+          "achievement": "unlocking a front lever on the rings."
+        }
+      ],
       "photos": [
+        [
+          "259",
+          "Jarrod standing with the barbell at the top of his competition deadlift"
+        ],
+        [
+          "372",
+          "Patrick holding a straddle front lever on the gymnastics rings"
+        ],
         [
           "435",
           "A member balancing in a straddle handstand against the studio sign"
@@ -96,10 +119,6 @@
         [
           "409",
           "Two members practising bent-arm balances on the green mats"
-        ],
-        [
-          "372",
-          "A member leaning back on the rings with legs extended apart"
         ],
         [
           "254",
@@ -674,10 +693,6 @@
           "Reaching to the floor in a weighted windmill"
         ],
         [
-          "259",
-          "A lifter completing a deadlift on a competition platform"
-        ],
-        [
           "346",
           "Two members pulling a loaded sled outside the gym"
         ],
@@ -870,7 +885,31 @@
     {
       "key": "mcleod",
       "title": "McLeod St, Cairns",
+      "highlights": [
+        {
+          "ids": [
+            "074"
+          ],
+          "name": "Giulia",
+          "achievement": "achieving a middle split."
+        },
+        {
+          "ids": [
+            "068"
+          ],
+          "name": "Annina",
+          "achievement": "unlocking chin-up strength on the rings."
+        }
+      ],
       "photos": [
+        [
+          "074",
+          "Giulia smiling as she holds a middle split on the studio floor"
+        ],
+        [
+          "068",
+          "Annina performing a chin-up on the gymnastics rings with her legs extended in front of her"
+        ],
         [
           "094",
           "A member balancing in a wide straddle handstand"
@@ -880,16 +919,8 @@
           "A member holding an L-sit on gymnastics rings"
         ],
         [
-          "074",
-          "A smiling member holding the middle splits on the studio floor"
-        ],
-        [
           "107",
           "A coach supporting a member’s hips during an inverted tuck on the gymnastics rings"
-        ],
-        [
-          "262",
-          "A member at the bottom of a barbell back squat on a wooden platform"
         ],
         [
           "077",
@@ -912,20 +943,12 @@
           "Members balancing along a low yellow rail"
         ],
         [
-          "171",
-          "A member balancing in a wide straddle handstand beside the studio entrance"
-        ],
-        [
           "283",
           "A member practising front splits with one foot raised on the wall bars"
         ],
         [
           "086",
           "Members warming up their wrists on the training floor"
-        ],
-        [
-          "261",
-          "Three members pressing kettlebells overhead from a deep squat"
         ],
         [
           "091",
@@ -972,16 +995,8 @@
           "A coach guiding a member’s torso position as he hangs from a bar, in black and white"
         ],
         [
-          "068",
-          "Pulling up on the rings with both legs extended forward"
-        ],
-        [
           "079",
           "Three members practising juggling with small balls"
-        ],
-        [
-          "313",
-          "A member leaning backwards beneath a wooden pole held by her partner"
         ],
         [
           "054",
@@ -992,20 +1007,12 @@
           "A partner supporting a member at the hips as she lifts her chest and arms off the mat"
         ],
         [
-          "302",
-          "A member practising a dip on parallel bars with blocks under her knees"
-        ],
-        [
           "075",
           "Sharing a laugh during seated mobility practice"
         ],
         [
           "083",
           "Seated members practising shoulder mobility in the studio on McLeod St, Cairns"
-        ],
-        [
-          "189",
-          "Two members holding freestanding handstands beside the training rig"
         ],
         [
           "291",
@@ -1022,10 +1029,6 @@
         [
           "080",
           "Members kicking up into handstands in the bright studio"
-        ],
-        [
-          "311",
-          "A member pressing two kettlebells overhead while seated on a bench"
         ],
         [
           "100",
@@ -1060,14 +1063,6 @@
           "Practising juggling beside the studio curtains"
         ],
         [
-          "175",
-          "Three members reaching towards their feet on blue mats beside the kettlebell rack"
-        ],
-        [
-          "312",
-          "A member pulling her chin above a green bar"
-        ],
-        [
           "280",
           "A member balancing in a pike handstand with both legs parallel to the floor"
         ],
@@ -1082,10 +1077,6 @@
         [
           "297",
           "Three members holding handstands spaced along a white wall"
-        ],
-        [
-          "317",
-          "A barefoot member squatting with a loaded barbell beside the squat rack"
         ],
         [
           "105",
@@ -1104,16 +1095,8 @@
           "Reaching overhead with resistance bands on the mats"
         ],
         [
-          "286",
-          "A partner watching a member hold a handstand against the wall"
-        ],
-        [
           "301",
           "Members folding forwards in a seated straddle stretch"
-        ],
-        [
-          "310",
-          "Three members practising pike push-ups with their legs supported on boxes"
         ],
         [
           "071",
@@ -1124,24 +1107,12 @@
           "A close view of members’ hands on the mats during handstand practice"
         ],
         [
-          "112",
-          "Members hanging side by side from green pull-up bars"
-        ],
-        [
-          "264",
-          "Three pairs practising handstands with partners supporting their legs"
-        ],
-        [
           "093",
           "Bent-knee handstand with feet supported against the wall"
         ],
         [
           "306",
           "A close view of a member folding forwards over her outstretched legs"
-        ],
-        [
-          "287",
-          "A member holding the front splits with her arms outstretched as others watch"
         ],
         [
           "097",
@@ -1156,10 +1127,6 @@
           "A member seated cross-legged with blocks supporting a stretch"
         ],
         [
-          "318",
-          "Two members holding tucked positions on the gymnastics rings"
-        ],
-        [
           "078",
           "Close-up of a low travelling drill across the studio floor"
         ],
@@ -1172,24 +1139,12 @@
           "Members stretching in low lunges, with one reaching back to hold her foot"
         ],
         [
-          "263",
-          "A smiling member giving two thumbs up beside the kettlebell rack"
-        ],
-        [
           "055",
           "Using a small ball to release the upper back"
         ],
         [
-          "209",
-          "Members kneeling in two rows and stretching their arms across benches"
-        ],
-        [
           "322",
           "Two members using the wall bars for a hanging L-sit and a supported backbend"
-        ],
-        [
-          "266",
-          "Two views of a member at the start and finish of a barbell deadlift"
         ],
         [
           "104",
@@ -1198,10 +1153,6 @@
         [
           "299",
           "Members standing in a circle practising arm movements beneath the rings"
-        ],
-        [
-          "186",
-          "Three members balancing wooden poles upright as they step across the floor"
         ],
         [
           "082",
@@ -1260,10 +1211,6 @@
           "A member balancing a long wooden pole on one hand while squatting"
         ],
         [
-          "309",
-          "Members lying on their backs in a wide circle with their arms outstretched"
-        ],
-        [
           "057",
           "Tucked handstand with the feet resting against the wall"
         ],
@@ -1284,10 +1231,6 @@
           "Folding sideways towards an extended leg on the mat"
         ],
         [
-          "267",
-          "Members facing each other in wide stances on either side of padded boxes"
-        ],
-        [
           "284",
           "Partners holding hands as they stretch backwards over padded boxes"
         ],
@@ -1304,10 +1247,6 @@
           "A member stretching backwards over a wooden wheel on the training floor"
         ],
         [
-          "326",
-          "Members stretching on the floor with one arm extended to the side"
-        ],
-        [
           "059",
           "Pike handstand with both legs extended horizontally"
         ],
@@ -1320,20 +1259,8 @@
           "Members crouching in a circle with their hands close to the floor"
         ],
         [
-          "265",
-          "Two people smiling with their arms around each other beside the gymnastics rings"
-        ],
-        [
           "063",
           "Split handstand beside the pull-up rig"
-        ],
-        [
-          "316",
-          "Two rows of smiling members posing against the white studio wall"
-        ],
-        [
-          "315",
-          "Members kneeling and standing together for a photo on the green turf"
         ],
         [
           "282",
@@ -1366,16 +1293,38 @@
         [
           "474",
           "Two views of the McLeod Street shopfront with the Shoshin Movement sign"
+        ],
+        [
+          "092",
+          "Holly performing a rope row with her feet supported on a box"
+        ],
+        [
+          "111",
+          "An elevated bridge with feet supported on a bench"
         ]
       ]
     },
     {
       "key": "grafton",
       "title": "Grafton St, Cairns",
+      "highlights": [
+        {
+          "ids": [
+            "491",
+            "230"
+          ],
+          "name": "Holly",
+          "achievement": "couldn’t do a handstand when she started. Here she is unlocking the one-arm handstand."
+        }
+      ],
       "photos": [
         [
-          "092",
-          "Holly performing a rope row with her feet supported on a box"
+          "491",
+          "Holly at age 12 practising a handstand with a coach supporting her legs"
+        ],
+        [
+          "230",
+          "Holly holding a one-arm handstand with her free arm extended at Grafton Street"
         ],
         [
           "088",
@@ -1398,16 +1347,16 @@
           "Four members balancing on a narrow rail at different squat depths"
         ],
         [
-          "230",
-          "A member balancing on one hand with her legs bent overhead and her free arm extended"
-        ],
-        [
           "240",
           "A member smiling while holding a support position on the rings"
         ],
         [
           "158",
           "Shoshin members smiling and juggling together on the training floor at Grafton St, Cairns"
+        ],
+        [
+          "482",
+          "Newspaper clipping showing Shoshin members practising handstands in Cairns"
         ],
         [
           "144",
@@ -1480,10 +1429,6 @@
         [
           "090",
           "Wide view of Holly’s one-arm handstand beside the wall bars"
-        ],
-        [
-          "111",
-          "An elevated bridge with feet supported on a bench"
         ],
         [
           "120",
@@ -1926,10 +1871,6 @@
           "Balancing along a narrow beam in a deep squat"
         ],
         [
-          "065",
-          "Two members practising straight-leg support holds on the floor"
-        ],
-        [
           "237",
           "A row of kettlebells beside the training floor at Grafton St, Cairns"
         ],
@@ -1950,18 +1891,124 @@
           "Handstand sequence with both legs stretching out horizontally"
         ],
         [
-          "482",
-          "Newspaper clipping showing Shoshin members practising handstands in Cairns"
-        ],
-        [
           "164",
           "Handstand sequence with knees folded and feet together"
         ],
         [
           "165",
           "Handstand sequence with one knee bent in a wide split"
+        ],
+        [
+          "262",
+          "A member at the bottom of a barbell back squat on a wooden platform"
+        ],
+        [
+          "261",
+          "Three members pressing kettlebells overhead from a deep squat"
+        ],
+        [
+          "171",
+          "A member balancing in a wide straddle handstand beside the studio entrance"
+        ],
+        [
+          "311",
+          "A member pressing two kettlebells overhead while seated on a bench"
+        ],
+        [
+          "175",
+          "Three members reaching towards their feet on blue mats beside the kettlebell rack"
+        ],
+        [
+          "317",
+          "A barefoot member squatting with a loaded barbell beside the squat rack"
+        ],
+        [
+          "310",
+          "Three members practising pike push-ups with their legs supported on boxes"
+        ],
+        [
+          "112",
+          "Members hanging side by side from green pull-up bars"
+        ],
+        [
+          "264",
+          "Three pairs practising handstands with partners supporting their legs"
+        ],
+        [
+          "287",
+          "A member holding the front splits with her arms outstretched as others watch"
+        ],
+        [
+          "318",
+          "Two members holding tucked positions on the gymnastics rings"
+        ],
+        [
+          "263",
+          "A smiling member giving two thumbs up beside the kettlebell rack"
+        ],
+        [
+          "209",
+          "Members kneeling in two rows and stretching their arms across benches"
+        ],
+        [
+          "266",
+          "Two views of a member at the start and finish of a barbell deadlift"
+        ],
+        [
+          "186",
+          "Three members balancing wooden poles upright as they step across the floor"
+        ],
+        [
+          "267",
+          "Members facing each other in wide stances on either side of padded boxes"
+        ],
+        [
+          "326",
+          "Members stretching on the floor with one arm extended to the side"
+        ],
+        [
+          "315",
+          "Members kneeling and standing together for a photo on the green turf"
+        ],
+        [
+          "316",
+          "Two rows of smiling members posing against the white studio wall"
+        ],
+        [
+          "309",
+          "Members lying on their backs in a wide circle with their arms outstretched"
+        ],
+        [
+          "265",
+          "Two people smiling with their arms around each other beside the gymnastics rings"
+        ],
+        [
+          "313",
+          "A member leaning backwards beneath a wooden pole held by her partner"
+        ],
+        [
+          "302",
+          "A member practising a dip on parallel bars with blocks under her knees"
+        ],
+        [
+          "189",
+          "Two members holding freestanding handstands beside the training rig"
+        ],
+        [
+          "312",
+          "A member pulling her chin above a green bar"
+        ],
+        [
+          "286",
+          "A partner watching a member hold a handstand against the wall"
         ]
       ]
     }
-  ]
+  ],
+  "galleryOriginals": {
+    "491": {
+      "source": "photos/grafton-st/holly-assisted-handstand.png",
+      "sha256": "f35a054521a8299af223eee220a3f6d2430922fce98a11e2e2023fffd621ad62"
+    }
+  }
 }

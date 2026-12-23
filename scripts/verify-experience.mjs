@@ -13,7 +13,7 @@ const interests = [...JSON.parse(await readFile(path.join(root, 'content/trainin
 const formats = ['Semi-Private Training', 'Private Training', 'Training Programs', 'Not sure yet'];
 
 // The controller follows DOM order, so check the actual generated steps on both pages.
-for (const page of ['index.html', 'about.html']) {
+for (const page of ['index.html', 'about/index.html']) {
   const html = await readFile(path.join(root, page), 'utf8');
   const labels = [...html.matchAll(/<li data-step-indicator>(.*?)<\/li>/gs)]
     .map(([,text]) => text.replace(/<[^>]+>/g, ''));
@@ -29,7 +29,8 @@ for (const page of ['index.html', 'about.html']) {
   assert.deepEqual([...panels[2][2].matchAll(/<label for="enquiry-([^"]+)"/g)].map(match => match[1]),
     ['name', 'email', 'phone', 'availability', 'message'], page + ' contact field order');
   assert(dialogue.includes('type="submit"'));
-  assert(html.includes('href="assets/enquiry.css"'));
+  const prefix = page === 'index.html' ? '' : '../';
+  assert(html.includes('href="' + prefix + 'assets/enquiry.css"'));
   assert.equal((panels[0][2].match(/data-discipline="/g)||[]).length,6);
   assert.equal((panels[0][2].match(/<img /g)||[]).length,6);
   assert.equal((panels[1][2].match(/class="ratio-map"/g)||[]).length,formats.length);

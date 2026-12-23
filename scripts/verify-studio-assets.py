@@ -63,16 +63,27 @@ for row in retired.values():
 audit = read_json('.local/studio-gallery-export.json')
 # A tile in the hero mosaic alone does not make a photo individually browsable.
 studio_ids = {key for key, entry in entries.items() if not entry['path'].startswith('portraits/')}
+assert set(read_json('.local/shoshin-mosaic/about-layout.json')) == set(library), 'Rebuild the About mosaic'
+for key, original in read_json('content/studio-selection.json')['galleryOriginals'].items():
+    assert key not in library
+    source = original['source']
+    master_hashes[source] = digest(ROOT / source)
+    assert master_hashes[source] == original['sha256'], source
+    library[key] = source
+    studio_ids.add(key)
 exported_ids = {p['id'] for p in audit}
-assert exported_ids == studio_ids, ('Studio coverage', studio_ids ^ exported_ids)
-assert len(audit) == len(studio_ids)
+# Some historical IDs refer to the same master. Publish each photograph once.
+studio_sources = {library[key] for key in studio_ids}
+assert exported_ids <= studio_ids
+assert {item['source'] for item in audit} == studio_sources, 'Missing studio photograph'
+assert len(audit) == len(studio_sources), 'Duplicate gallery photograph'
+assert exported_ids == {photo['id'].removeprefix('smv-') for photo in read_json('content/gallery.json')}
 assert all(item['source'] == library[item['id']] for item in audit)
 masters = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'photos').rglob('*') if p.is_file()
            and p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff'}}
 current = read_json('content/sources.json')['currentPortrait']
 assert masters == set(library.values()) | {current['source']}, 'Unregistered or missing masters'
 assert set(library.values()) == set(master_hashes), 'Unverified archive master'
-assert set(read_json('.local/shoshin-mosaic/about-layout.json')) == set(library), 'Rebuild the About mosaic'
 profile = 'assets/' + current['web']
 assert portrait['master'] == library['489']
 for output in portrait['outputs']:
@@ -126,15 +137,21 @@ profile_images = []
 
 
 class Images(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.base = (ROOT / page).parent
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == 'img' and attrs.get('src') in (profile, squat):
-            profile_images.append(attrs['src'])
+        if tag == 'img' and attrs.get('src'):
+            src = (self.base / attrs['src']).resolve().relative_to(ROOT).as_posix()
+            if src in (profile, squat):
+                profile_images.append(src)
         if attrs.get('data-full-width'):
-            with Image.open(ROOT / attrs['href']) as full:
+            with Image.open(self.base / attrs['href']) as full:
                 assert full.width == int(attrs['data-full-width']), attrs['href']
             if 'data-medium' in attrs:
-                with Image.open(ROOT / attrs['data-medium']) as medium:
+                with Image.open(self.base / attrs['data-medium']) as medium:
                     assert medium.width == 1080, attrs['data-medium']
         for source in (attrs.get('srcset'), attrs.get('data-srcset')):
             if not source:
@@ -142,12 +159,12 @@ class Images(HTMLParser):
             seen = set()
             for candidate in source.split(','):
                 src, descriptor = candidate.split()
-                with Image.open(ROOT / src) as im:
+                with Image.open(self.base / src) as im:
                     assert descriptor == f'{im.width}w' and im.width not in seen, candidate
                     seen.add(im.width)
         if tag != 'img' or not attrs.get('src'):
             return
-        path = ROOT / attrs['src']
+        path = self.base / attrs['src']
         expected = int(attrs['width']), int(attrs['height'])
         if path.suffix.lower() == '.svg':
             svg = ET.parse(path).getroot()
@@ -161,13 +178,17 @@ class Images(HTMLParser):
                 assert im.size == expected, attrs['src']
 
 
-for page in ['index.html', 'about.html']:
-    Images().feed((ROOT / page).read_text(encoding='utf-8'))
-    assert profile_images == ([profile, squat] if page == 'about.html' else [profile]), (page, profile_images)
+for page, expected_profile in {
+    'index.html': [profile],
+    'about/index.html': [profile, squat],
+    'programs/index.html': [profile],
+}.items():
+    Images(page).feed((ROOT / page).read_text(encoding='utf-8'))
+    assert profile_images == expected_profile, (page, profile_images)
     profile_images.clear()
 report = {'originals_verified': verified_inputs,
           'profile_photographs': 2,
-          'browsable_photographs': len(studio_ids),
+          'browsable_photographs': len(studio_sources),
           'retired_originals': sum(not (ROOT / p).exists() for p in retired),
           'edited_masters_verified': len(master_hashes),
           'gallery_photographs': len(audit), 'hero_exports_verified': len(hero['outputs']),

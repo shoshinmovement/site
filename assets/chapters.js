@@ -65,7 +65,7 @@
     change(panel.querySelector('.chapter-heading'), [{opacity: .3}, {opacity: 1}]);
     change(panel.querySelector('.chapter-copy'), [{opacity: .12}, {opacity: 1}], 35);
     // Reveal the gallery or venue photograph as one surface.
-    change(panel.querySelector('.studio-gallery, .melbourne-photo'), [
+    change(panel.querySelector('.studio-collection, .melbourne-photo'), [
       { opacity: .3, clipPath: forward ? 'inset(0 4% 0 0)' : 'inset(0 0 0 4%)' },
       { opacity: 1, clipPath: 'inset(0)' }
     ]);
@@ -151,26 +151,27 @@
   reduced.addEventListener('change', settle);
 
   // app.js has already bound the viewer in the curated source order. Move
-  // the real figures into five strips without duplicating images or links.
+  // the remaining figures into two strips below the featured photograph.
   function rollingGallery(panel) {
     const gallery = panel.querySelector('.studio-gallery');
     const toggle = panel.querySelector('.studio-playback');
     const photos = [...gallery.querySelectorAll('figure')];
     const size = 5;
-    if (photos.length < size * (size + 1) || !window.IntersectionObserver ||
+    const speeds = [1, -1.14];
+    if (photos.length < speeds.length * (size + 1) || !window.IntersectionObserver ||
         !window.HTMLDialogElement?.prototype.showModal) return;
 
-    const rows = Array.from({length: size}, (_, i) => {
+    const rows = speeds.map((speed, i) => {
       const strip = document.createElement('div');
       strip.className = 'studio-strip';
       const first = photos.slice(i * size, (i + 1) * size);
-      const rest = photos.slice(size * size + i).filter((_, n) => n % size === 0);
+      const rest = photos.slice(size * speeds.length + i).filter((_, n) => n % speeds.length === 0);
       // For right-moving strips the first new photo enters from the tail.
       const items = first.concat(i % 2 ? rest.reverse() : rest);
       strip.append(...items);
       const links = items.map(item => item.querySelector('a'));
       links.forEach((link, n) => { link.tabIndex = n ? -1 : 0; });
-      return {strip, items, links, offset: 0, split: 0, speed: [1, -1.14, .94, -1.06, 1.1][i]};
+      return {strip, items, links, offset: 0, split: 0, speed};
     });
     gallery.replaceChildren(...rows.map(row => row.strip));
     gallery.classList.add('is-rolling');

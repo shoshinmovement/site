@@ -20,7 +20,7 @@ def responsive_attrs(image, source_width, default_sizes):
     source = Path(image['src'])
     thumbnail = image.get('thumbnail') or gallery.get(image['src'], {}).get('thumbnail')
     stem = source.stem.removesuffix(f'-{source_width}')
-    candidates = []
+    candidates = [Path(src) for src in image.get('responsiveSources', [])]
     if thumbnail:
         candidates.append(Path(thumbnail))
     for width in image.get('responsiveWidths', []):
@@ -40,18 +40,6 @@ def responsive_attrs(image, source_width, default_sizes):
 
 def image_tag(slot):
     image = images[slot]
-    if image.get('type') == 'video':
-        video = (ROOT / image['src']).resolve()
-        poster = (ROOT / image['poster']).resolve()
-        assert video.is_relative_to(ROOT / 'assets/videos') and video.is_file()
-        assert poster.is_relative_to(ROOT / 'assets/images') and poster.is_file()
-        assert image['alt'].strip() and image['width'] > 0 and image['height'] > 0
-        esc = html.escape
-        return (f'<video data-photo-slot="{slot}" data-venue-video width="{image["width"]}" height="{image["height"]}" '
-                f'poster="{esc(image["poster"], quote=True)}" aria-label="{esc(image["alt"], quote=True)}" '
-                'muted loop playsinline controls preload="none" loading="lazy">'
-                f'<source src="{esc(image["src"], quote=True)}" type="video/mp4">'
-                f'<a href="{esc(image["src"], quote=True)}">Watch the venue video</a></video>')
     path = (ROOT / image['src']).resolve()
     assert path.is_relative_to(ROOT / 'assets/images'), 'Use an asset image inside the project'
     assert image['alt'].strip(), 'Each image needs descriptive alt text'
@@ -94,7 +82,7 @@ platforms = {
 }
 assert len({r['archiveId'] for r in reviews}) == len(reviews), 'Duplicate review ID'
 assert len({r['quote'].strip() for r in reviews}) == len(reviews), 'Duplicate review text'
-review_cards = {'all': []}
+review_cards = []
 for index, review in enumerate(reviews):
     tags = review['topics']
     assert tags and set(tags) <= topics.keys() and len(set(tags)) == len(tags), 'Check review categories'
@@ -109,10 +97,9 @@ for index, review in enumerate(reviews):
     assert source.scheme == 'https' and source.netloc == host, 'Link to the original review platform'
     assert review['sourceLabel'] == f'View on {platform}'
     assert review.get('placement') in ['coach', 'progress'], 'Identify the review theme'
-    placement = 'all'
     esc = html.escape
     author = review.get('displayName', review['author'])
-    card_id = f'review-{placement}-{len(review_cards[placement]) + 1}'
+    card_id = f'review-all-{len(review_cards) + 1}'
     stamp = ''
     if review.get('date'):
         published = date.fromisoformat(review['date'])
@@ -131,7 +118,7 @@ for index, review in enumerate(reviews):
         assert review['quote'] in passage and passage != review['quote'], 'The longer passage must include the original excerpt'
         more = (f'<details class="review-more"><summary>Read more</summary>'
                 f'<p>{esc(passage)}</p></details>')
-    review_cards[placement].append(
+    review_cards.append(
         f'<article class="review-card" data-topics="{topic_list}" aria-labelledby="{card_id}">'
         f'<div class="review-card-header">{badge}'
         f'<div class="review-person"><strong id="{card_id}">{esc(author)}</strong>{stamp}</div>'
@@ -219,11 +206,10 @@ def platform_pair():
             '<img src="assets/google-g.svg" width="24" height="24" alt="">'
             '<img src="assets/facebook.svg" width="24" height="24" alt=""></span>')
 
-def testimonial_section(placement):
-    cards = review_cards[placement]
+def testimonial_section(cards):
     if not cards:
         return '<section id="testimonials" hidden></section>'
-    return f'''<section class="section testimonials-section review-carousel review-band" data-review-carousel id="testimonials" aria-labelledby="testimonials-title">
+    return f'''<section class="section review-carousel review-band" data-review-carousel id="testimonials" aria-labelledby="testimonials-title">
     <div class="wrap">
       <header class="review-heading">
         <p class="eyebrow">{site_icon('client-reviews')}Client reviews</p>
@@ -255,8 +241,7 @@ main = main.replace('<!-- review-link -->', hero_reviews)
 main = main.replace('<!-- approach-frames -->', approach_frames())
 for action, icon in [('previous', previous_icon), ('next', next_icon), ('pause', pause_icon), ('play', play_icon)]:
     main = main.replace(f'<!-- {action} -->', icon)
-for placement in review_cards:
-    main = main.replace(f'<!-- testimonials:{placement} -->', testimonial_section(placement))
+main = main.replace('<!-- testimonials:all -->', testimonial_section(review_cards))
 main = re.sub(r'<!-- icon:([a-z0-9-]+) -->', lambda match: site_icon(match[1]), main)
 main = re.sub(r'<!-- image:([a-z-]+) -->', lambda match: image_tag(match[1]), main)
 main = re.sub(r'(<(?:span|strong) data-coaching-since="2010">)\d+(</(?:span|strong)>)', lambda match: f'{match[1]}{date.today().year - 2010}{match[2]}', main)
@@ -276,15 +261,17 @@ page = re.sub(r'<img\b[^>]+>', dimensions, page)
 # Keep the About invitation linked to the homepage enquiry fallback.
 invitation = re.search(r'<section\b[^>]* id="contact"[^>]*>.*?</section>', main, re.S)
 assert invitation and 'class="contact-signal"' in invitation[0], 'Missing shared closing section'
-closing = invitation[0].replace('href="#contact" data-enquiry', 'href="index.html#contact" data-enquiry')
-about_file = ROOT / 'about.html'
+closing = invitation[0].replace('href="#contact" data-enquiry', 'href="../#contact" data-enquiry')
+closing = closing.replace('"assets/', '"../assets/')
+about_file = ROOT / 'about/index.html'
 about = about_file.read_bytes().decode('utf-8')
 # Keep the Melbourne chapter in sync with the homepage venue media and logo.
-tour = re.search(r'<figure>(<div class="venue-video-frame">.*?)</figure>', main, re.S)
-assert tour, 'Missing homepage venue tour'
-about, tour_count = re.subn(r'<figure class="melbourne-photo">.*?</figure>',
-                             lambda _: f'<figure class="melbourne-photo">{tour[1]}</figure>', about, flags=re.S)
-assert tour_count == 1, 'Expected one Melbourne chapter figure'
+venue = re.search(r'<figure>(<div class="venue-photo-frame">.*?)</figure>', main, re.S)
+assert venue, 'Missing homepage venue photo'
+venue_markup = re.sub(r'(?<=[" ])assets/', '../assets/', venue[1])
+about, venue_count = re.subn(r'<figure class="melbourne-photo">.*?</figure>',
+                             lambda _: f'<figure class="melbourne-photo">{venue_markup}</figure>', about, flags=re.S)
+assert venue_count == 1, 'Expected one Melbourne chapter figure'
 newline = '\r\n' if '\r\n' in about else '\n'
 start, end = '<!-- shared:invitation -->', '<!-- /shared:invitation -->'
 assert about.count(start) == about.count(end) == 1, 'Missing About invitation markers'

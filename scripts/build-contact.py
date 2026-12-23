@@ -1,4 +1,4 @@
-"""Build the shared enquiry dialog and configure the separate Programs questionnaire."""
+"""Build the shared enquiry dialog and configure the Privacy and Programs forms."""
 from pathlib import Path
 import html, json, re
 
@@ -53,20 +53,27 @@ for key, service in [('SEMI_MAP', 'semi-private'), ('PRIVATE_MAP', 'private'),
     markup = diagram.group().replace('solo-trail', 'enquiry-solo-trail')
     dialog = dialog.replace('{{' + key + '}}', markup)
 assert '{{' not in dialog, 'Unresolved enquiry template token'
-for name in ('index.html', 'about.html'):
+for name in ('index.html', 'about/index.html'):
     page = ROOT / name
     source = page.read_bytes().decode('utf-8')
     newline = '\r\n' if '\r\n' in source else '\n'
     markup = dialog.strip().replace('\n', newline)
+    if name == 'about/index.html':
+        markup = re.sub(r'(?<=[" ])assets/', '../assets/', markup)
     source, count = re.subn(r'<dialog class="enquiry-dialog"[\s\S]*?</dialog>', lambda _: markup, source)
     assert count == 1, f'Expected one enquiry dialog in {name}'
     page.write_bytes(source.encode('utf-8'))
-# The Programs questionnaire has its own Web3Forms key and subject.
-page = ROOT / 'programs/index.html'
-source = page.read_bytes().decode('utf-8')
-for field, value in [('access_key', settings['programAccessKey']), ('from_name', settings['fromName'])]:
-    tag = f'<input type="hidden" name="{field}" value="'
-    source, count = re.subn(re.escape(tag) + '[^"]*', lambda _: tag + html.escape(value, quote=True), source)
-    assert count == 1, f'Expected one {field} field in {page}'
-page.write_bytes(source.encode('utf-8'))
-print('Built the shared enquiry dialogs and updated the separate Programs form.')
+# Privacy requests go to the regular contact inbox. Programs has a separate key.
+for name, fields in [
+    ('privacy/index.html', {'access_key': settings['accessKey'], 'subject': settings['subject']}),
+    ('programs/index.html', {'access_key': settings['programAccessKey']}),
+]:
+    page = ROOT / name
+    source = page.read_bytes().decode('utf-8')
+    fields['from_name'] = settings['fromName']
+    for field, value in fields.items():
+        tag = f'<input type="hidden" name="{field}" value="'
+        source, count = re.subn(re.escape(tag) + '[^"]*', lambda _: tag + html.escape(value, quote=True), source)
+        assert count == 1, f'Expected one {field} field in {page}'
+    page.write_bytes(source.encode('utf-8'))
+print('Built the shared enquiry dialogs and updated the Privacy and Programs forms.')

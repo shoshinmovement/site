@@ -80,9 +80,9 @@ def build():
     audit.parent.mkdir(exist_ok=True, parents=True)
     audit.write_text(json.dumps({p: [x,y,w,h]
                                  for p,x,y,w,h in layout}, indent=2), encoding='utf8')
-    for size in (768, 1280, 1800, 2560, WIDTH):
+    for size in (768, 1280, 1800, 2560):
         output = wall.resize((size, round(height*size/WIDTH)), LANCZOS)
-        output.save(ARCHIVE / f'blue-light-wall-{size}.webp', quality=88 if size == WIDTH else 83)
+        output.save(ARCHIVE / f'blue-light-wall-{size}.webp', quality=83)
         print(len(layout), 'photos', output.size, flush=True)
 
 

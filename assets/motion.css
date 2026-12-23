@@ -32,7 +32,7 @@
     transition: transform var(--settle) var(--ease-out);
   }
   .main-nav a[aria-current]::after { transform: scaleX(1); }
-  .enquiry-close span, .lightbox-close span {
+  .lightbox-close span {
     transition: transform var(--settle) var(--ease-out);
   }
   @media (min-width:1051px) {
@@ -101,7 +101,7 @@
     }
     .button:hover:not(:disabled) { box-shadow: 0 5px 15px -6px #0004; transform: translateY(-1px); }
     .lightbox button:hover:not(:disabled), .enquiry-close:hover { background: var(--ink); color: var(--blue); }
-    .enquiry-close:hover span, .lightbox-close:hover span { transform: rotate(12deg); }
+    .lightbox-close:hover span { transform: rotate(12deg); }
     .review-prev:hover:enabled svg { transform: translateX(-2px); }
     .review-next:hover:enabled svg { transform: translateX(2px); }
     .practical-faq summary:hover > span, .practical-faq summary:focus-visible > span { background: var(--ink); color: white; }
@@ -132,10 +132,7 @@
   .discipline-card:nth-child(even) .discipline-media.entered img { animation-delay: 46ms; }
 
   .coach-feature figure.entered img { animation: portrait-settle .85s var(--ease-out); transform-origin: 50% 34%; }
-  .venue-video-frame.entered .venue-logo-overlay { animation: venue-focus .72s var(--ease-out); }
-  .coaching-ratio.entered ~ .offer-format {
-    animation: arrive var(--settle) 75ms var(--ease-out) backwards;
-  }
+  .venue-photo-frame.entered .venue-logo-overlay { animation: venue-focus .72s var(--ease-out); }
   .stat-track { animation: roll var(--reveal) var(--ease-out); }
   .enquiry-dialog[open] [data-enquiry-step]:not([hidden]) { animation: change-step var(--settle) var(--ease-out); }
   form[data-direction="back"] { --step-offset: -5%; }
@@ -163,7 +160,6 @@
 @keyframes portrait-settle { from { transform: scale(1.048); opacity: .84; } }
 @keyframes venue-focus { from { opacity: .2; transform: scale(.94); } }
 @keyframes arrive { from { opacity: .66; transform: translateY(9px); } }
-@keyframes mark { from { opacity: .55; transform: translateX(-12px); } }
 @keyframes roll { from { transform: translateY(300%); } }
 @keyframes change-step { from { opacity: .5; transform: translateX(var(--step-offset,5%)); } }
 @keyframes send { to { transform: rotate(1turn); } }
@@ -212,7 +208,7 @@
   .button:hover, .button:active, .text-link:active, .site-header.compact .brand-logo,
   .review-controls button:active, .enquiry-close:active, .lightbox button:active, .collection-more:active,
   .review-controls button:hover svg, .lightbox button:hover span,
-  .enquiry-close:hover span, :is(.button,.text-link) > span[aria-hidden] {
+  :is(.button,.text-link) > span[aria-hidden] {
     transform: none !important;
   }
 }

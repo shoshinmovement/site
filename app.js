@@ -1,6 +1,14 @@
 (() => {
   'use strict';
 
+  // Keep bookmarked index files on the same clean URLs used by navigation.
+  if (window.location?.pathname.endsWith('/index.html') && window.location.protocol !== 'file:' &&
+      !document.body.classList.contains('error-page')) {
+    const url = new URL(window.location.href);
+    url.pathname = url.pathname.slice(0, -'index.html'.length);
+    window.history.replaceState(window.history.state, '', url);
+  }
+
   // Shared compact header and reading progress on both pages.
   const header = document.querySelector('.site-header');
   const progress = document.querySelector('.reading-progress');
@@ -130,47 +138,6 @@
     followSessionLink();
   }
 
-  // The venue tour uses native controls; automatic playback is silent and in view only.
-  document.querySelectorAll('[data-venue-video]').forEach(video => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const saveData = navigator.connection?.saveData;
-    const chapter = video.closest('.studio-chapter');
-    let inView = false;
-    let automaticPause = false;
-    let userPaused = false;
-    video.muted = true;
-    const pause = () => {
-      if (video.paused) return;
-      automaticPause = true;
-      video.pause();
-    };
-    const syncPlayback = () => {
-      if (chapter?.hidden || !inView || document.hidden || document.querySelector('dialog[open]')) { pause(); return; }
-      if (!reduceMotion.matches && !saveData && !userPaused) video.play().catch(() => {});
-    };
-    video.addEventListener('pause', () => {
-      if (!automaticPause && inView && !document.hidden) userPaused = true;
-      automaticPause = false;
-    });
-    video.addEventListener('play', () => { userPaused = false; });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        inView = entries[0].isIntersecting && entries[0].intersectionRatio >= .25;
-        syncPlayback();
-      }, { threshold: [0, .25] });
-      observer.observe(video);
-    }
-    document.addEventListener('visibilitychange', syncPlayback);
-    const playbackObserver = new MutationObserver(syncPlayback);
-    if (chapter) playbackObserver.observe(chapter, { attributeFilter: ['hidden'] });
-    document.querySelectorAll('dialog').forEach(dialog =>
-      playbackObserver.observe(dialog, { attributeFilter: ['open'] }));
-    reduceMotion.addEventListener('change', () => {
-      if (reduceMotion.matches) pause();
-      else syncPlayback();
-    });
-  });
-
   // Each stat keeps its actual value in the accessibility tree. The three
   // preceding values are decorative and move together, without a timer.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -234,7 +201,7 @@
         if (target.id === 'experience') target.querySelectorAll('strong:not(.experience-word)').forEach(rollNumber);
       }
     }, { rootMargin: '0px 0px -20px', threshold: .08 });
-    document.querySelectorAll('#experience, .discipline-media, .coaching-ratio, .training-offers, .app-preview, .coaching-steps, .coach-feature figure, .venue-video-frame, .profile-image, .brand-conversion')
+    document.querySelectorAll('#experience, .discipline-media, .coaching-ratio, .training-offers, .app-preview, .coaching-steps, .coach-feature figure, .venue-photo-frame, .profile-image, .brand-conversion')
       .forEach(element => arrivals.observe(element));
   }
 
@@ -339,7 +306,7 @@
   }
 
   for (const collection of collections) {
-    const links = [...collection.querySelectorAll('.studio-gallery a')];
+    const links = [...collection.querySelectorAll('a[data-photo]')];
     if (!links.length) continue;
     const more = collection.querySelector('.collection-more');
     function openGallery(index, trigger) {
