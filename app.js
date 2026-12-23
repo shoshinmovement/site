@@ -88,6 +88,48 @@
     }
   });
 
+  // The coaching card and FAQ share the same session walkthrough.
+  const session = document.querySelector('#semi-private-sessions');
+  if (session?.showModal) {
+    const panel = window.shoshinPanel?.(session);
+    const dismiss = () => panel ? panel.dismiss() : session.close();
+    const links = document.querySelectorAll('a[href="#semi-private-sessions"]');
+    let opener;
+    function openSession(link) {
+      if (session.open) return;
+      opener = link;
+      session.showModal();
+      session.scrollTop = 0;
+      document.body.classList.add('modal-open');
+      panel?.expand(link);
+    }
+    links.forEach(link => link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openSession(link);
+    }));
+    session.querySelector('button').addEventListener('click', dismiss);
+    session.addEventListener('click', event => {
+      if (event.target !== session) return;
+      const rect = session.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
+    });
+    session.addEventListener('close', () => {
+      if (session.open) return;
+      document.body.classList.remove('modal-open');
+      opener.focus({ preventScroll: true });
+    });
+    // Preserve existing bookmarks to the former inline section.
+    function followSessionLink() {
+      if (location.hash !== '#semi-private-sessions') return;
+      links[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      openSession(links[0]);
+    }
+    window.addEventListener('hashchange', followSessionLink);
+    followSessionLink();
+  }
+
   // The venue tour uses native controls; automatic playback is silent and in view only.
   document.querySelectorAll('[data-venue-video]').forEach(video => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

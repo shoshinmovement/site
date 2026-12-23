@@ -195,7 +195,6 @@
   display: grid;
   grid-template-columns: 1.18fr 1fr 1fr;
   column-gap: clamp(12px, 1.5vw, 24px);
-  margin-bottom: var(--band-space);
 }
 .training-offer {
   display: flex;
@@ -222,7 +221,8 @@
 .solo-offer .coaching-ratio { container-type: inline-size; min-height: var(--type-ratio); }
 .offer-format { margin: 0; }
 .offer-format span { display: inline-block; }
-.offer-summary { color: var(--muted); margin: 6px 0 18px; }
+.offer-summary { color: var(--muted); margin: 6px 0 0; }
+.semi-private-offer .offer-summary { margin-bottom: 18px; }
 .training-offer > .text-link {
   width: fit-content;
   margin-top: auto;
@@ -246,7 +246,7 @@
   .coaching-ratio { margin-bottom: 10px; }
   .coaching-ratio strong { min-width: 56px; }
   .training-offer > h3 { margin-bottom: 5px; }
-  .offer-summary { margin-bottom: 12px; }
+  .semi-private-offer .offer-summary { margin-bottom: 12px; }
 }
 
 /* Dave is an open, light editorial spread, with an unframed portrait. */
@@ -514,7 +514,37 @@
 /* How It Works — primary formats, independent training and shared support */
 @media screen {
   /* A continuous, illustrated session sequence. */
-  .session-format { padding-top: var(--band-space); border-top: 1px solid var(--line); }
+  .session-format {
+    --inset: clamp(18px, 3vw, 40px);
+    width: min(1240px, 100% - 2 * var(--gutter));
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0 var(--inset) var(--inset);
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .session-format::backdrop { background: var(--backdrop); }
+  .session-toolbar {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-block: 14px; border-bottom: 1px solid var(--line);
+    background: var(--ink); margin-bottom: var(--heading-gap);
+  }
+  .session-toolbar .eyebrow { margin: 0; }
+  .session-toolbar button {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+    border-radius: 50%; border: 1px solid #ffffff49; background: transparent; color: inherit;
+  }
+  .session-toolbar button:is(:hover,:focus-visible) { background: var(--blue); color: var(--ink); }
+  @media (scripting: none) {
+    .session-format:target { display: block; position: static; max-height: none; margin-top: var(--heading-gap); }
+    .session-toolbar button { display: none; }
+  }
   .session-intro { margin-bottom: var(--heading-gap); }
   .session-intro h3 span { color: var(--blue); }
   .session-flow p { color: var(--muted); }

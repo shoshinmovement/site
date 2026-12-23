@@ -8,8 +8,13 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 export const server = http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
-    if (!['index.html', 'about.html', 'styles.css', 'home.css', 'app.js', 'experience.js', 'robots.txt', 'sitemap.xml'].includes(relative) && !/^assets\/(?:[a-zA-Z0-9_./-]+)$/.test(relative)) throw new Error('Not found');
+    if (pathname === '/custom-program') {
+      response.writeHead(301, { Location: '/custom-program/' });
+      response.end();
+      return;
+    }
+    const relative = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '');
+    if (!['index.html', 'about.html', 'custom-program/index.html', 'styles.css', 'home.css', 'app.js', 'experience.js', 'robots.txt', 'sitemap.xml'].includes(relative) && !/^assets\/(?:[a-zA-Z0-9_./-]+)$/.test(relative)) throw new Error('Not found');
     if (relative.includes('..')) throw new Error('Not found');
     const file = path.join(root, relative);
     const body = await readFile(file);
@@ -38,4 +43,4 @@ export const server = http.createServer(async (request, response) => {
     response.writeHead(404, { 'Content-Type': 'text/plain' });
     response.end('Page not found');
   }
-}).listen(process.argv.includes('--dist') ? 4177 : 4176, '127.0.0.1', () => console.log('Shoshin Movement: http://127.0.0.1:' + server.address().port));
+}).listen(Number(process.env.PORT) || (process.argv.includes('--dist') ? 4177 : 4176), '127.0.0.1', () => console.log('Shoshin Movement: http://127.0.0.1:' + server.address().port));

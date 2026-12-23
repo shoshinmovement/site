@@ -99,7 +99,15 @@ for (const [name, source] of pages) {
     const fragment = new URL(service.url).hash.slice(1);
     const article = source.match(/<article\b[^>]*>[\s\S]*?<\/article>/g).find(item => item.includes('id="' + fragment + '"'));
     assert.equal(service.url, canonical + '#' + fragment);
-    assert(article?.includes('data-format="' + service.name + '"'), name + ': service must match enquiry option at #' + fragment);
+    assert(article?.includes('>' + service.name + '</h3>'), name + ': service must match card at #' + fragment);
+    assert(source.includes('name="format" value="' + service.name + '"'), 'Missing enquiry option for ' + service.name);
+    assert.doesNotMatch(article, /data-enquiry|Enquire now/i);
+    if (fragment === 'semi-private') {
+      assert.match(article, /href="#semi-private-sessions" aria-haspopup="dialog">How it works/);
+      assert.match(source, /<dialog class="session-format" id="semi-private-sessions"[^>]*>[\s\S]*?class="session-flow"[\s\S]*?<\/dialog>/);
+    } else {
+      assert.doesNotMatch(article, /<(?:a|button)\b/);
+    }
     assert.equal(service.provider['@id'], page.publisher['@id']);
     if (service.name === 'Custom Program Design') {
       assert(!service.availableChannel?.serviceLocation, 'Independent programs are not venue-only');

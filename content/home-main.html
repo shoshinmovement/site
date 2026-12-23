@@ -140,7 +140,7 @@
           <h3 id="semi-private-title" class="type-h4">Semi-Private Training</h3>
           <p class="offer-format">Two clients. <span>One coach.</span></p>
           <p class="offer-summary">Individualised coaching with a structured, shared training experience.</p>
-          <a class="text-link" href="#contact" data-enquiry data-format="Semi-Private Training" aria-label="Enquire now about Semi-Private Training">Enquire now <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#semi-private-sessions" aria-haspopup="dialog">How it works <span aria-hidden="true">↗</span></a>
         </article>
         <article class="training-offer private-offer" id="private" aria-labelledby="private-title">
           <p class="coaching-ratio"><strong aria-hidden="true">1<i>:</i><b>1</b></strong><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -151,7 +151,6 @@
           <h3 id="private-title" class="type-h4">Private Training</h3>
           <p class="offer-format">One coach. One client.</p>
           <p class="offer-summary">Dedicated coaching tailored to your technique, skills and training goals.</p>
-          <a class="text-link" href="#contact" data-enquiry data-format="Private Training" aria-label="Enquire now about Private Training">Enquire now <span aria-hidden="true">↗</span></a>
         </article>
         <article class="training-offer solo-offer" id="independent-programming" aria-labelledby="independent-title">
           <p class="coaching-ratio"><strong>Self-paced</strong><svg viewBox="0 0 116 96" aria-hidden="true" class="ratio-map" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -171,21 +170,25 @@
           <h3 id="independent-title" class="type-h4">Custom Program Design</h3>
           <p class="offer-format">Train on your own schedule.</p>
           <p class="offer-summary">A personalised program with video demonstrations and optional private coaching.</p>
-          <a class="text-link" href="#contact" data-enquiry data-format="Custom Program Design" aria-label="Enquire now about Custom Program Design">Enquire now <span aria-hidden="true">↗</span></a>
         </article>
       </div>
-      <section class="session-format" id="semi-private-sessions" aria-labelledby="session-title">
-        <header class="session-intro">
-          <p class="eyebrow"><!-- icon:coaching-options -->Inside a semi-private session</p>
-          <h3 class="type-h3" id="session-title">Train together. <span>Progress individually.</span></h3>
+      <dialog class="session-format" id="semi-private-sessions" aria-labelledby="session-label">
+        <header class="session-toolbar">
+          <p class="eyebrow" id="session-label"><!-- icon:coaching-options -->Inside a semi-private session</p>
+          <button type="button" aria-label="Close session details" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </header>
+        <div class="session-intro">
+          <h3 class="type-h3" id="session-title">Train together. <span>Progress individually.</span></h3>
+        </div>
         <ol class="session-flow" role="list">
           <li><!-- image:session-prepare --><div><h4><span>01</span> Prepare</h4><p>Guided movement and joint preparation.</p></div></li>
           <li><!-- image:session-learn --><div><h4><span>02</span> Learn</h4><p>Skill development suited to your abilities.</p></div></li>
           <li><!-- image:session-strengthen --><div><h4><span>03</span> Strengthen</h4><p>Your individual strength program, with personal coaching.</p></div></li>
           <li><!-- image:session-move --><div><h4><span>04</span> Mobilise</h4><p>Targeted mobility, flexibility and joint strengthening.</p></div></li>
         </ol>
-      </section>
+      </dialog>
     </div></div>
 
     <section class="coaching-start" id="getting-started" aria-labelledby="onboarding-title">
@@ -265,7 +268,7 @@
     <div class="practical-faq-grid">
       <div class="practical-faq-list">
         <details><summary>Do I need any training experience?<span aria-hidden="true"></span></summary><p>No. I’ll show you how to get started and adapt each exercise to your current abilities. If you’re returning to training after an injury, I can work alongside your physiotherapist or treating practitioner.</p></details>
-        <details><summary>How does Semi-Private Training work?<span aria-hidden="true"></span></summary><p>I coach two people at a regular, reserved time. We prepare for training and practise skills together, then I guide you through your own exercises and give you feedback on your technique. <a href="#semi-private-sessions">See how a session works</a>.</p></details>
+        <details><summary>How does Semi-Private Training work?<span aria-hidden="true"></span></summary><p>I coach two people at a regular, reserved time. We prepare for training and practise skills together, then I guide you through your own exercises and give you feedback on your technique. <a href="#semi-private-sessions" aria-haspopup="dialog">See how a session works</a>.</p></details>
         <details><summary>Will we both follow the same program?<span aria-hidden="true"></span></summary><p>No. You might both practise the same movement, but I’ll adapt the exercise and progression to you. Your strength work and mobility priorities come from your own assessment and goals.</p></details>
         <details><summary>Do I need an initial assessment?<span aria-hidden="true"></span></summary><p>Yes. Both Private Training and Semi-Private Training begin with an individual assessment. We’ll discuss your goals, try some movements and find a suitable starting point for your program.</p></details>
         <details><summary>How often should I train?<span aria-hidden="true"></span></summary><p>It depends on your goals, other activities and recovery. We’ll work out a routine you can maintain. For semi-private coaching, we’ll agree on regular times you can attend each week.</p></details>

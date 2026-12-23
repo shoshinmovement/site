@@ -4,7 +4,7 @@ from shutil import copyfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'dist'
-ENTRIES = ('index.html', 'about.html', 'app.js', 'experience.js', 'styles.css',
+ENTRIES = ('index.html', 'about.html', 'custom-program/index.html', 'app.js', 'experience.js', 'styles.css',
            'home.css', 'robots.txt', 'sitemap.xml')
 TYPES = {'.css', '.js', '.svg', '.png', '.webp', '.jpg', '.mp4', '.otf', '.woff2'}
 NOTICES = {'assets/licenses/tabler-icons.txt', 'assets/fonts/DM-Sans-OFL.txt'}

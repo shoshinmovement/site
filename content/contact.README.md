@@ -13,10 +13,9 @@ photography comes from the three journey-frame elements in enquiry-dialog.html.
 
 1. Your goals — six photographic choices and four additional interests.
    Choose several, select “I’m not sure yet” or continue without choosing.
-2. Your coaching — Semi-Private Training (up to three clients), Private
+2. Your coaching — Semi-Private Training (two clients), Private
    Training, Custom Program Design, or “I’m not sure yet”. The last option is the default. Its existing
-   Web3Forms value is “Not sure yet”. The three service links preselect the
-   matching radio button. Keep data-format and the radio values in sync.
+   Web3Forms value is “Not sure yet”.
 3. Let’s connect — review and edit selections, then enter a name, email
    address and phone number. Training availability and message are
    optional. Native validation links each inline error to its field.
@@ -27,8 +26,8 @@ If the dialog closed during submission, reopening shows its status or the
 result, including any error. Each question takes focus as its step opens.
 Tab and Shift+Tab remain in the dialog. Escape returns to the opener.
 The strength alias in contact.json maps to Strength, fitness & wellbeing.
-All three service links preselect their format on step two. Visitors can
-change that selection.
+The “Discuss availability” link preselects Semi-Private Training on step two.
+Visitors can change that selection. The coaching cards do not launch the enquiry.
 
 The JSON POST contains name, email, phone, selected format, every selected
 interest, session size, optional availability and optional message, plus the public access
