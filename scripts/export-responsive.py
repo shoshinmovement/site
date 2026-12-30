@@ -58,9 +58,10 @@ for ident in sorted(large):
     export(ROOT / item['source'], base.with_suffix(''), widths,
            expected=item['source_sha256'])
 
-# The current portrait is supplied separately from the historical collection.
-portrait = json.loads((ROOT / 'content/sources.json').read_text(encoding='utf-8'))['currentPortrait']
-export(ROOT / portrait['source'], IMAGES / 'coaching/dave', (640, 1086))
+# The profile and Programs portraits are separate from the historical collection.
+sources = json.loads((ROOT / 'content/sources.json').read_text(encoding='utf-8'))
+export(ROOT / sources['currentPortrait']['source'], IMAGES / 'coaching/dave-sm', (640, 1155))
+export(ROOT / sources['programsPortrait']['source'], IMAGES / 'coaching/dave', (640, 1086))
 
 library = json.loads((ROOT / 'content/photo-library.json').read_text(encoding='utf-8'))
 master = ROOT / library['488']

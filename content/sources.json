@@ -34,7 +34,7 @@
   "currentWebsitePhotography": {
     "source": "Approved edited masters indexed by content/photo-library.json",
     "approach": "content/approach-gallery.json",
-    "portrait": "images/coaching/dave-1086.webp",
+    "portrait": "images/coaching/dave-sm-1155.webp",
     "disciplines": "content/training.json",
     "historicalArchive": "content/gallery.json",
     "venue": {
@@ -85,10 +85,16 @@
     "usage": "Full-frame WebP variants for the hero, training, introduction, story, studio chapters, gallery, enquiry, and wordmarks."
   },
   "currentPortrait": {
+    "source": "photos/portraits/dave-sm.jpg",
+    "web": "images/coaching/dave-sm-1155.webp",
+    "thumbnail": "images/coaching/dave-sm-640.webp",
+    "usage": "Homepage and About coach profiles"
+  },
+  "programsPortrait": {
     "source": "photos/portraits/dave.jpg",
     "web": "images/coaching/dave-1086.webp",
     "thumbnail": "images/coaching/dave-640.webp",
-    "usage": "Homepage and About coach profiles, and enquiry contact step"
+    "usage": "Programs page and enquiry contact step"
   },
   "testimonials": {
     "configuration": "content/testimonials.json",

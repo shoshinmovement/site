@@ -345,8 +345,11 @@ html { scroll-padding-top: calc(var(--header-height) + 20px); }
 
 @media print{.site-header .main-nav{display:none!important}}
 
-/* Leave headroom when the bio sets a wide crop of the vertical portrait. */
-.home-page .coach-feature figure img, .profile-image img, .journey-frame:nth-child(3) img {
+/* Frame the seated portrait across tall desktop and wide mobile panels. */
+.home-page .coach-feature figure img, .coach-profile .profile-image img {
+  object-position: 46% 35%;
+}
+.journey-frame:nth-child(3) img {
   object-position: 50% 6%;
 }
 @media screen {

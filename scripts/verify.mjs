@@ -379,6 +379,9 @@ for (const [slot, image] of Object.entries(homeImages)) {
 const galleryAssets = new Set(manifest.flatMap(photo => [photo.src, photo.thumbnail]));
 assert(manifest.some(photo => photo.id === homeImages.hero.galleryId), 'Hero missing from studio galleries');
 galleryAssets.add(homeImages.hero.src);
+const { programsPortrait } = JSON.parse(await readFile(path.join(root, 'content/sources.json'), 'utf8'));
+// The shared enquiry dialog uses the Programs portrait.
+galleryAssets.add('assets/' + programsPortrait.thumbnail);
 const profile = pages.get('about/index.html').match(/<section [^>]*id="dave"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.equal((profile.match(/<img\b/g) || []).length, 3);
 const bioPhotos = [...profile.matchAll(/<p><a href="([^"]+)" data-photo="([^"]+)"[^>]*>\s*<img src="\1"[^>]*>\s*<\/a>\s*([^.,<]+)/g)];
@@ -388,6 +391,7 @@ assert.deepEqual(bioPhotos.map(([, , id, intro]) => [id, intro]), [
 ]);
 assert(!profile.includes('profile-photo') && !profile.includes('gallery'));
 const portrait = profile.match(/<figure class="profile-image"><img [^>]+><\/figure>/)[0];
+assert(portrait.includes('src="../' + homeImages.coach.src + '"'), 'Home and About portraits must match');
 for (const [variant] of portrait.matchAll(/assets\/images\/coaching\/[\w.-]+/g)) galleryAssets.add(variant);
 for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="(assets\/images\/(?:archive|coaching)\/[^"]+)"/g)) {
   assert(galleryAssets.has(src), 'Homepage photo missing from About galleries: ' + src);

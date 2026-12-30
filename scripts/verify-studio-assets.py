@@ -81,10 +81,12 @@ assert exported_ids == {photo['id'].removeprefix('smv-') for photo in read_json(
 assert all(item['source'] == library[item['id']] for item in audit)
 masters = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'photos').rglob('*') if p.is_file()
            and p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff'}}
-current = read_json('content/sources.json')['currentPortrait']
-assert masters == set(library.values()) | {current['source']}, 'Unregistered or missing masters'
+sources = read_json('content/sources.json')
+current, programs = sources['currentPortrait'], sources['programsPortrait']
+assert masters == set(library.values()) | {current['source'], programs['source']}, 'Unregistered or missing masters'
 assert set(library.values()) == set(master_hashes), 'Unverified archive master'
 profile = 'assets/' + current['web']
+programs_profile = 'assets/' + programs['web']
 assert portrait['master'] == library['489']
 for output in portrait['outputs']:
     assert digest(ROOT / output['src']) == output['sha256'], output['src']
@@ -115,8 +117,9 @@ for item in hero['outputs']:
     assert digest(ROOT / item['src']) == item['sha256'], item['src']
 
 responsive = read_json('.local/responsive-image-export.json')
-assert {r['output'] for r in responsive if r['source'] == current['source']} == {
-    profile, 'assets/' + current['thumbnail']}
+for photo in (current, programs):
+    assert {r['output'] for r in responsive if r['source'] == photo['source']} == {
+        'assets/' + photo['web'], 'assets/' + photo['thumbnail']}
 for record in responsive:
     source = ROOT / record['source']
     dest = ROOT / record['output']
@@ -145,7 +148,7 @@ class Images(HTMLParser):
         attrs = dict(attrs)
         if tag == 'img' and attrs.get('src'):
             src = (self.base / attrs['src']).resolve().relative_to(ROOT).as_posix()
-            if src in (profile, squat):
+            if src in (profile, programs_profile, squat):
                 profile_images.append(src)
         if attrs.get('data-full-width'):
             with Image.open(self.base / attrs['href']) as full:
@@ -181,13 +184,13 @@ class Images(HTMLParser):
 for page, expected_profile in {
     'index.html': [profile],
     'about/index.html': [profile, squat],
-    'programs/index.html': [profile],
+    'programs/index.html': [programs_profile],
 }.items():
     Images(page).feed((ROOT / page).read_text(encoding='utf-8'))
     assert profile_images == expected_profile, (page, profile_images)
     profile_images.clear()
 report = {'originals_verified': verified_inputs,
-          'profile_photographs': 2,
+          'profile_photographs': 3,
           'browsable_photographs': len(studio_sources),
           'retired_originals': sum(not (ROOT / p).exists() for p in retired),
           'edited_masters_verified': len(master_hashes),
