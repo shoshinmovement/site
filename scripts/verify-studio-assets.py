@@ -134,7 +134,7 @@ for record in responsive:
     total_bytes += dest.stat().st_size
 
 
-squat = 'assets/images/coaching/dave-squat-500.webp'
+squat = 'assets/images/coaching/dd-squat-500.webp'
 assert any(r['source'] == library['488'] and r['output'] == squat for r in responsive)
 profile_images = []
 

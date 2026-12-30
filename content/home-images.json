@@ -14,8 +14,8 @@
     ]
   },
   "coach": {
-    "src": "assets/images/coaching/dave-sm-1155.webp",
-    "thumbnail": "assets/images/coaching/dave-sm-640.webp",
+    "src": "assets/images/coaching/dd-sm-1155.webp",
+    "thumbnail": "assets/images/coaching/dd-sm-640.webp",
     "sizes": "auto, (max-width:600px) calc(100vw - 36px), (max-width:767px) calc(100vw - 52px), min(44vw, 670px)",
     "alt": "Dave D’Amore, founder and coach at Shoshin Movement, seated with his arms resting on his knees"
   },

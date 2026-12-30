@@ -8,7 +8,7 @@
       "status": "Owner confirmed usage rights."
     },
     {
-      "file": "images/coaching/dave-squat-500.webp",
+      "file": "images/coaching/dd-squat-500.webp",
       "source": "https://images.squarespace-cdn.com/content/v1/61da6b85d1c0c53ea8733539/42f9481e-1213-4ad7-9116-e89abe91f414/dave_squat.jpg",
       "description": "Dave’s double-bodyweight back squat on the original Shoshin Movement About Dave page. Exported as a 500 × 363 WebP from the approved master."
     },
@@ -34,7 +34,7 @@
   "currentWebsitePhotography": {
     "source": "Approved edited masters indexed by content/photo-library.json",
     "approach": "content/approach-gallery.json",
-    "portrait": "images/coaching/dave-sm-1155.webp",
+    "portrait": "images/coaching/dd-sm-1155.webp",
     "disciplines": "content/training.json",
     "historicalArchive": "content/gallery.json",
     "venue": {
@@ -86,14 +86,14 @@
   },
   "currentPortrait": {
     "source": "photos/portraits/dave-sm.jpg",
-    "web": "images/coaching/dave-sm-1155.webp",
-    "thumbnail": "images/coaching/dave-sm-640.webp",
+    "web": "images/coaching/dd-sm-1155.webp",
+    "thumbnail": "images/coaching/dd-sm-640.webp",
     "usage": "Homepage and About coach profiles"
   },
   "programsPortrait": {
     "source": "photos/portraits/dave.jpg",
-    "web": "images/coaching/dave-1086.webp",
-    "thumbnail": "images/coaching/dave-640.webp",
+    "web": "images/coaching/dd-1086.webp",
+    "thumbnail": "images/coaching/dd-640.webp",
     "usage": "Programs page and enquiry contact step"
   },
   "testimonials": {

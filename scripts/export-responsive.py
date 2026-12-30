@@ -60,14 +60,14 @@ for ident in sorted(large):
 
 # The profile and Programs portraits are separate from the historical collection.
 sources = json.loads((ROOT / 'content/sources.json').read_text(encoding='utf-8'))
-export(ROOT / sources['currentPortrait']['source'], IMAGES / 'coaching/dave-sm', (640, 1155))
-export(ROOT / sources['programsPortrait']['source'], IMAGES / 'coaching/dave', (640, 1086))
+export(ROOT / sources['currentPortrait']['source'], IMAGES / 'coaching/dd-sm', (640, 1155))
+export(ROOT / sources['programsPortrait']['source'], IMAGES / 'coaching/dd', (640, 1086))
 
 library = json.loads((ROOT / 'content/photo-library.json').read_text(encoding='utf-8'))
 master = ROOT / library['488']
 with Image.open(master) as image:
     width = image.width
-export(master, IMAGES / 'coaching/dave-squat', (width,))
+export(master, IMAGES / 'coaching/dd-squat', (width,))
 
 (ROOT / '.local/responsive-image-export.json').write_text(
     json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
